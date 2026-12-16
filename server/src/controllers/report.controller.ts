@@ -23,7 +23,7 @@ export async function handleExportFullReportCsv(req: Request, res: Response): Pr
       return;
     }
 
-    const audit = await getAuditDetails(req.user.id, req.params.id);
+    const audit = await getAuditDetails(req.user.id, String(req.params.id));
     if (!audit) {
       res.status(404).json({ message: 'Audit not found' });
       return;
@@ -106,7 +106,7 @@ export async function handleExportFullReportPdf(req: Request, res: Response): Pr
     }
 
     const [audit, owner] = await Promise.all([
-      getAuditDetails(req.user.id, req.params.id),
+      getAuditDetails(req.user.id, String(req.params.id)),
       prisma.user.findUnique({
         where: { id: req.user.id },
         select: {
@@ -129,7 +129,7 @@ export async function handleExportFullReportPdf(req: Request, res: Response): Pr
       ? `<img src="${escapeHtml(owner.agencyLogoUrl)}" style="max-height:38px;max-width:160px;object-fit:contain;margin-bottom:8px;display:block;" />`
       : '';
     const footerNote =
-      owner?.reportFooterText?.trim() || `Prepared by ${brandName} • Automated Technical SEO & Performance Audit`;
+      owner?.reportFooterText?.trim() || `Prepared by ${brandName} â€¢ Automated Technical SEO & Performance Audit`;
 
     const confirmedSeo = audit.seoIssues.filter((i) => !i.isInconclusive);
     const htmlContent = `<!doctype html>
@@ -156,17 +156,17 @@ export async function handleExportFullReportPdf(req: Request, res: Response): Pr
 <body>
   <div class="header">
     ${logoHtml}
-    <h1>${escapeHtml(brandName)} — Website Audit Report</h1>
+    <h1>${escapeHtml(brandName)} â€” Website Audit Report</h1>
     <p>Target URL: ${escapeHtml(audit.targetUrl)} | Generated: ${new Date().toUTCString()}</p>
   </div>
 
   <div class="grid">
-    <div class="card"><div class="label">Overall Health Score</div><div class="val">${audit.overallScore ?? '—'} / 100</div></div>
-    <div class="card"><div class="label">SEO Health (30%)</div><div class="val">${audit.seoScore ?? '—'} / 100</div></div>
-    <div class="card"><div class="label">Performance (25%)</div><div class="val">${audit.performanceScore ?? '—'} / 100</div></div>
-    <div class="card"><div class="label">Technical SEO (25%)</div><div class="val">${audit.technicalSeoScore ?? '—'} / 100</div></div>
-    <div class="card"><div class="label">Accessibility (10%)</div><div class="val">${audit.accessibilityScore ?? '—'} / 100</div></div>
-    <div class="card"><div class="label">Link Health (10%)</div><div class="val">${audit.linkHealthScore ?? '—'} / 100</div></div>
+    <div class="card"><div class="label">Overall Health Score</div><div class="val">${audit.overallScore ?? 'â€”'} / 100</div></div>
+    <div class="card"><div class="label">SEO Health (30%)</div><div class="val">${audit.seoScore ?? 'â€”'} / 100</div></div>
+    <div class="card"><div class="label">Performance (25%)</div><div class="val">${audit.performanceScore ?? 'â€”'} / 100</div></div>
+    <div class="card"><div class="label">Technical SEO (25%)</div><div class="val">${audit.technicalSeoScore ?? 'â€”'} / 100</div></div>
+    <div class="card"><div class="label">Accessibility (10%)</div><div class="val">${audit.accessibilityScore ?? 'â€”'} / 100</div></div>
+    <div class="card"><div class="label">Link Health (10%)</div><div class="val">${audit.linkHealthScore ?? 'â€”'} / 100</div></div>
   </div>
 
   <h2>1. Technical SEO Diagnostics (${audit.technicalSeoResults.length})</h2>
@@ -260,7 +260,7 @@ export async function handleToggleShareReport(req: Request, res: Response): Prom
       return;
     }
 
-    const audit = await getAuditDetails(req.user.id, req.params.id);
+    const audit = await getAuditDetails(req.user.id, String(req.params.id));
     if (!audit) {
       res.status(404).json({ message: 'Audit not found' });
       return;
@@ -293,7 +293,7 @@ export async function handleGetSharedReport(req: Request, res: Response): Promis
   try {
     const shareToken = req.params.shareToken;
     const report = await prisma.report.findUnique({
-      where: { shareToken },
+      where: { shareToken: String(shareToken) },
       include: {
         audit: {
           include: {
@@ -327,7 +327,7 @@ export async function handleGetSharedReport(req: Request, res: Response): Promis
       return;
     }
 
-    res.status(200).json({ audit: report.audit, sharedAt: report.createdAt });
+    res.status(200).json({ audit: ((report as any).audit ?? report.summaryJson), sharedAt: report.createdAt });
   } catch (err) {
     console.error('Get shared report error:', err);
     res.status(500).json({ message: 'Failed to retrieve shared report' });

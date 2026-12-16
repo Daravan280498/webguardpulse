@@ -96,7 +96,7 @@ export async function handleGetAudit(req: Request, res: Response): Promise<void>
       res.status(401).json({ message: 'Unauthorized' });
       return;
     }
-    const audit = await getAuditDetails(req.user.id, req.params.id);
+    const audit = await getAuditDetails(req.user.id, String(req.params.id));
     if (!audit) {
       res.status(404).json({ message: 'Audit not found' });
       return;
@@ -114,7 +114,7 @@ export async function handleGetAuditProgress(req: Request, res: Response): Promi
       res.status(401).json({ message: 'Unauthorized' });
       return;
     }
-    const progress = await getAuditProgress(req.user.id, req.params.id);
+    const progress = await getAuditProgress(req.user.id, String(req.params.id));
     if (!progress) {
       res.status(404).json({ message: 'Audit not found' });
       return;
@@ -132,7 +132,7 @@ export async function handleInspectAuditImages(req: Request, res: Response): Pro
       res.status(401).json({ message: 'Unauthorized' });
       return;
     }
-    const audit = await getAuditDetails(req.user.id, req.params.id);
+    const audit = await getAuditDetails(req.user.id, String(req.params.id));
     if (!audit) {
       res.status(404).json({ message: 'Audit not found' });
       return;
@@ -416,7 +416,7 @@ export async function handleExportBrokenLinksCsv(req: Request, res: Response): P
       res.status(401).json({ message: 'Unauthorized' });
       return;
     }
-    const audit = await getAuditDetails(req.user.id, req.params.id);
+    const audit = await getAuditDetails(req.user.id, String(req.params.id));
     if (!audit) {
       res.status(404).json({ message: 'Audit not found' });
       return;
@@ -467,7 +467,7 @@ export async function handleDeleteAudit(req: Request, res: Response): Promise<vo
       res.status(401).json({ message: 'Unauthorized' });
       return;
     }
-    const deleted = await deleteUserAudit(req.user.id, req.params.id);
+    const deleted = await deleteUserAudit(req.user.id, String(req.params.id));
     if (!deleted) {
       res.status(404).json({ message: 'Audit not found' });
       return;
