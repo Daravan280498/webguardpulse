@@ -27,6 +27,7 @@ interface CrawledPageItem {
 }
 
 interface AuditDetail {
+  maxPages?: number;
   id: string;
   targetUrl: string;
   status: 'QUEUED' | 'CRAWLING' | 'AUDITING' | 'COMPLETED' | 'FAILED';
@@ -290,7 +291,7 @@ export const WebsiteAuditPage: React.FC = () => {
                         <td className="p-3 text-slate-600">
                           {page.internalLinks} / {page.externalLinks}
                         </td>
-                        <td className="p-3 text-slate-500">{page.responseTimeMs ?? '—'} ms</td>
+                        <td className="p-3 text-slate-500">{page.responseTimeMs ?? 'â€”'} ms</td>
                       </tr>
                     ))}
                   </tbody>
