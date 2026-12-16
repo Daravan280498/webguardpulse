@@ -1,0 +1,51 @@
+{
+    "name":  "website-audit-saas-server",
+    "version":  "1.0.0",
+    "main":  "dist/index.js",
+    "scripts":  {
+                    "dev":  "tsx watch src/index.ts",
+                    "build":  "tsc",
+                    "start":  "node dist/index.js",
+                    "prisma:generate":  "npx prisma generate --schema=prisma/schema.prisma",
+                    "prisma:migrate":  "npx prisma migrate dev --schema=prisma/schema.prisma",
+                    "prisma:seed":  "tsx src/seed.ts",
+                    "test":  "vitest run --root .."
+                },
+    "keywords":  [
+
+                 ],
+    "author":  "",
+    "license":  "ISC",
+    "type":  "commonjs",
+    "dependencies":  {
+                         "@axe-core/playwright":  "^4.14.1",
+                         "@prisma/client":  "^6.19.0",
+                         "bcryptjs":  "^3.0.3",
+                         "cheerio":  "^1.2.0",
+                         "cookie-parser":  "^1.4.7",
+                         "cors":  "^2.8.6",
+                         "dotenv":  "^18.0.10",
+                         "express":  "^5.3.0",
+                         "express-rate-limit":  "^8.7.6",
+                         "helmet":  "^9.0.0",
+                         "jsonwebtoken":  "^9.0.3",
+                         "lighthouse":  "^13.8.0",
+                         "p-limit":  "^7.3.3",
+                         "playwright":  "^1.66.0",
+                         "robots-parser":  "^3.1.2",
+                         "zod":  "^4.6.7"
+                     },
+    "devDependencies":  {
+                            "@types/bcryptjs":  "^2.4.6",
+                            "@types/cookie-parser":  "^1.4.10",
+                            "@types/cors":  "^2.8.19",
+                            "@types/express":  "^5.0.6",
+                            "@types/jsonwebtoken":  "^9.0.10",
+                            "@types/node":  "^26.6.12",
+                            "prisma":  "^6.19.0",
+                            "ts-node-dev":  "^2.0.0",
+                            "tsx":  "^4.23.15",
+                            "typescript":  "^7.0.2",
+                            "vitest":  "^5.1.2"
+                        }
+}
