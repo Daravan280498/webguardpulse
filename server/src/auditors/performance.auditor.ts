@@ -135,10 +135,19 @@ export async function runPerformanceAudit(
 ): Promise<PerformanceAuditSummary> {
   await assertSafePublicUrl(targetUrl);
 
+  const chromePath = process.env.CHROME_PATH || process.env.PUPPETEER_EXECUTABLE_PATH || undefined;
+
   let chrome;
   try {
     chrome = await launchChrome({
-      chromeFlags: ['--headless=new', '--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage'],
+      chromePath,
+      chromeFlags: [
+        '--headless=new',
+        '--no-sandbox',
+        '--disable-setuid-sandbox',
+        '--disable-gpu',
+        '--disable-dev-shm-usage',
+      ],
       maxConnectionRetries: 15,
     });
   } catch (launchErr) {

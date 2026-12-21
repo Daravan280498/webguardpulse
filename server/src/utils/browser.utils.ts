@@ -1,24 +1,16 @@
-import { Browser, chromium } from 'playwright';
+import { chromium, Browser } from 'playwright';
 
-export async function launchAuditBrowser(extraArgs: string[] = []): Promise<Browser> {
-  const baseArgs = ['--no-sandbox', '--disable-dev-shm-usage', ...extraArgs];
-  const attempts: Array<{ channel?: 'msedge' | 'chrome' }> = [
-    {},
-    { channel: 'msedge' },
-    { channel: 'chrome' },
-  ];
+export async function launchAuditBrowser(): Promise<Browser> {
+  const executablePath = process.env.CHROME_PATH || undefined;
 
-  let lastError: unknown;
-  for (const opt of attempts) {
-    try {
-      return await chromium.launch({
-        headless: true,
-        channel: opt.channel,
-        args: baseArgs,
-      });
-    } catch (err) {
-      lastError = err;
-    }
-  }
-  throw lastError;
+  return chromium.launch({
+    headless: true,
+    ...(executablePath ? { executablePath } : { channel: 'chrome' }),
+    args: [
+      '--no-sandbox',
+      '--disable-setuid-sandbox',
+      '--disable-dev-shm-usage',
+      '--disable-gpu',
+    ],
+  });
 }
