@@ -4,7 +4,7 @@
     "main":  "dist/index.js",
     "scripts":  {
                     "dev":  "tsx watch src/index.ts",
-                    "build":  "tsc",
+                    "build":  "tsc \u0026\u0026 node -e \"require(\u0027fs\u0027).cpSync(\u0027src/generated\u0027,\u0027dist/generated\u0027,{recursive:true})\"",
                     "start":  "node dist/index.js",
                     "prisma:generate":  "npx prisma generate --schema=prisma/schema.prisma",
                     "prisma:migrate":  "npx prisma migrate dev --schema=prisma/schema.prisma",
