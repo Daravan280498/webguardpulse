@@ -46,41 +46,7 @@ const OPPORTUNITY_AUDIT_IDS = [
   'mainthread-work-breakdown',
 ];
 
-async function runSingleLighthousePass(
-  targetUrl: string,
-  port: number,
-  formFactor: DeviceFormFactor
-): Promise<PerformanceRunSummary> {
-  const lighthouseModule = await import('lighthouse');
-  const lighthouse = lighthouseModule.default || lighthouseModule;
-  const isDesktop = formFactor === 'DESKTOP';
-
-  const runnerResult = await lighthouse(targetUrl, {
-    port,
-    output: 'json',
-    logLevel: 'error',
-    onlyCategories: ['performance', 'accessibility', 'best-practices', 'seo'],
-    formFactor: isDesktop ? 'desktop' : 'mobile',
-    screenEmulation: isDesktop
-      ? { mobile: false, width: 1350, height: 940, deviceScaleFactor: 1, disabled: false }
-      : { mobile: true, width: 412, height: 823, deviceScaleFactor: 1.75, disabled: false },
-    throttling: isDesktop
-      ? {
-          rttMs: 40,
-          throughputKbps: 10240,
-          cpuSlowdownMultiplier: 1,
-          requestLatencyMs: 0,
-          downloadThroughputKbps: 0,
-          uploadThroughputKbps: 0,
-        }
-      : undefined,
-  });
-
-  const lhr = runnerResult?.lhr;
-  if (!lhr) {
-    throw new Error(`Lighthouse returned empty report for ${formFactor}`);
-  }
-
+function extractRunSummary(lhr: any, formFactor: DeviceFormFactor): PerformanceRunSummary {
   const toPercent = (score: number | null | undefined) =>
     typeof score === 'number' ? Math.round(score * 100) : null;
 
@@ -129,38 +95,84 @@ async function runSingleLighthousePass(
   };
 }
 
+async function runPageSpeedApiPass(
+  targetUrl: string,
+  formFactor: DeviceFormFactor
+): Promise<PerformanceRunSummary> {
+  const strategy = formFactor === 'DESKTOP' ? 'desktop' : 'mobile';
+  const params = new URLSearchParams({ url: targetUrl, strategy });
+  for (const cat of ['performance', 'accessibility', 'best-practices', 'seo']) {
+    params.append('category', cat);
+  }
+  if (process.env.PAGESPEED_API_KEY) {
+    params.set('key', process.env.PAGESPEED_API_KEY);
+  }
+
+  const res = await fetch(`https://www.googleapis.com/pagespeedonline/v5/runPagespeed?${params.toString()}`);
+  if (!res.ok) {
+    throw new Error(`PageSpeed API returned ${res.status} for ${strategy}`);
+  }
+
+  const data: any = await res.json();
+  if (!data?.lighthouseResult) {
+    throw new Error(`PageSpeed API returned empty lighthouseResult for ${formFactor}`);
+  }
+
+  return extractRunSummary(data.lighthouseResult, formFactor);
+}
+
+async function runLocalLighthousePass(
+  targetUrl: string,
+  port: number,
+  formFactor: DeviceFormFactor
+): Promise<PerformanceRunSummary> {
+  const lighthouseModule = await import('lighthouse');
+  const lighthouse = lighthouseModule.default || lighthouseModule;
+  const isDesktop = formFactor === 'DESKTOP';
+
+  const runnerResult = await lighthouse(targetUrl, {
+    port,
+    output: 'json',
+    logLevel: 'error',
+    onlyCategories: ['performance', 'accessibility', 'best-practices', 'seo'],
+    formFactor: isDesktop ? 'desktop' : 'mobile',
+    screenEmulation: isDesktop
+      ? { mobile: false, width: 1350, height: 940, deviceScaleFactor: 1, disabled: false }
+      : { mobile: true, width: 412, height: 823, deviceScaleFactor: 1.75, disabled: false },
+    throttling: isDesktop
+      ? {
+          rttMs: 40,
+          throughputKbps: 10240,
+          cpuSlowdownMultiplier: 1,
+          requestLatencyMs: 0,
+          downloadThroughputKbps: 0,
+          uploadThroughputKbps: 0,
+        }
+      : undefined,
+  });
+
+  if (!runnerResult?.lhr) {
+    throw new Error(`Lighthouse returned empty report for ${formFactor}`);
+  }
+
+  return extractRunSummary(runnerResult.lhr, formFactor);
+}
+
 export async function runPerformanceAudit(
   auditId: string,
   targetUrl: string
 ): Promise<PerformanceAuditSummary> {
   await assertSafePublicUrl(targetUrl);
 
-  const chromePath = process.env.CHROME_PATH || process.env.PUPPETEER_EXECUTABLE_PATH || undefined;
-
-  let chrome;
-  try {
-    chrome = await launchChrome({
-      chromePath,
-      chromeFlags: [
-        '--headless=new',
-        '--no-sandbox',
-        '--disable-setuid-sandbox',
-        '--disable-gpu',
-        '--disable-dev-shm-usage',
-      ],
-      maxConnectionRetries: 15,
-    });
-  } catch (launchErr) {
-    console.warn('chrome-launcher could not start Chrome/Edge; skipping Lighthouse pass:', launchErr);
-    return { results: [], combinedPerformanceScore: 70 };
-  }
+  const usePageSpeed =
+    process.env.USE_PAGESPEED_API === 'true' || process.env.NODE_ENV === 'production';
 
   const results: PerformanceRunSummary[] = [];
 
-  try {
+  if (usePageSpeed) {
     for (const formFactor of ['MOBILE', 'DESKTOP'] as DeviceFormFactor[]) {
       try {
-        const run = await runSingleLighthousePass(targetUrl, chrome.port, formFactor);
+        const run = await runPageSpeedApiPass(targetUrl, formFactor);
         results.push(run);
 
         await prisma.performanceResult.create({
@@ -182,18 +194,72 @@ export async function runPerformanceAudit(
             opportunities: run.opportunities as unknown as object,
             diagnostics: {
               userAgentFormFactor: run.formFactor,
-              note: 'Measured via live headless Chromium Lighthouse execution.',
+              note: 'Measured via Google PageSpeed Insights API (Lighthouse).',
             },
           },
         });
       } catch (passErr) {
-        console.warn(`Lighthouse ${formFactor} pass failed for ${targetUrl}:`, passErr);
+        console.warn(`PageSpeed API ${formFactor} pass failed for ${targetUrl}:`, passErr);
       }
     }
-  } finally {
+  } else {
+    const chromePath = process.env.CHROME_PATH || process.env.PUPPETEER_EXECUTABLE_PATH || undefined;
+    let chrome;
     try {
-      await chrome.kill();
-    } catch {}
+      chrome = await launchChrome({
+        chromePath,
+        chromeFlags: [
+          '--headless=new',
+          '--no-sandbox',
+          '--disable-setuid-sandbox',
+          '--disable-gpu',
+          '--disable-dev-shm-usage',
+        ],
+        maxConnectionRetries: 15,
+      });
+    } catch (launchErr) {
+      console.warn('chrome-launcher could not start Chrome/Edge; skipping Lighthouse pass:', launchErr);
+      return { results: [], combinedPerformanceScore: 70 };
+    }
+
+    try {
+      for (const formFactor of ['MOBILE', 'DESKTOP'] as DeviceFormFactor[]) {
+        try {
+          const run = await runLocalLighthousePass(targetUrl, chrome.port, formFactor);
+          results.push(run);
+
+          await prisma.performanceResult.create({
+            data: {
+              auditId,
+              testedUrl: targetUrl,
+              formFactor: run.formFactor,
+              performanceScore: run.performanceScore,
+              accessibilityScore: run.accessibilityScore,
+              bestPracticesScore: run.bestPracticesScore,
+              seoScore: run.seoScore,
+              fcpMs: run.fcpMs,
+              lcpMs: run.lcpMs,
+              speedIndexMs: run.speedIndexMs,
+              tbtMs: run.tbtMs,
+              cls: run.cls,
+              pageWeightBytes: run.pageWeightBytes,
+              networkRequests: run.networkRequests,
+              opportunities: run.opportunities as unknown as object,
+              diagnostics: {
+                userAgentFormFactor: run.formFactor,
+                note: 'Measured via live headless Chromium Lighthouse execution.',
+              },
+            },
+          });
+        } catch (passErr) {
+          console.warn(`Lighthouse ${formFactor} pass failed for ${targetUrl}:`, passErr);
+        }
+      }
+    } finally {
+      try {
+        await chrome.kill();
+      } catch {}
+    }
   }
 
   const validPerfScores = results
