@@ -29,7 +29,7 @@ export function App() {
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/shared-report/:shareToken" element={<SharedReportPage />} />
-          <Route path="/dashboard/alerts" element={<AlertsPage/>} />
+          <Route path="alerts" element={<AlertsPage/>} />
 
           <Route
             path="/dashboard"

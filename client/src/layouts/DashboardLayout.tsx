@@ -17,6 +17,7 @@ import {
   Sparkles,
   X,
   Zap,
+  Bell,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { BRANDING } from '../config/branding';
@@ -34,6 +35,7 @@ const NAV_ITEMS = [
   { label: 'Audit History', path: '/dashboard/history', icon: History },
   { label: 'Reports', path: '/dashboard/reports', icon: FileBarChart2 },
   { label: 'Settings', path: '/dashboard/settings', icon: Settings },
+  { label: 'Alerts', path: '/dashboard/alerts', icon: Bell }
 ];
 
 export const DashboardLayout: React.FC = () => {
