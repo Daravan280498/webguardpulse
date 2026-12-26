@@ -299,3 +299,37 @@ model Report {
   @@index([shareToken])
 }
 
+enum AlertSeverity {
+  CRITICAL
+  WARNING
+  INFO
+}
+
+enum AlertType {
+  SCORE_DROP
+  BROKEN_LINKS
+  PERFORMANCE_DROP
+  ACCESSIBILITY_DROP
+  SSL_MISSING
+  NEW_AUDIT_ERROR
+}
+
+model Alert {
+  id          String        @id @default(uuid())
+  userId      String
+  auditId     String?
+  domain      String
+  type        AlertType
+  severity    AlertSeverity @default(WARNING)
+  title       String
+  message     String
+  metricDelta String?
+  isRead      Boolean       @default(false)
+  createdAt   DateTime      @default(now())
+
+  user  User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  audit Audit? @relation(fields: [auditId], references: [id], onDelete: SetNull)
+
+  @@index([userId, isRead])
+  @@index([domain, createdAt])
+}

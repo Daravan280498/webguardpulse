@@ -5,6 +5,7 @@ import { runTechnicalSeoAudit } from '../auditors/technicalSeo.auditor';
 import { runBrokenLinksAudit } from '../auditors/brokenLinks.auditor';
 import { runPerformanceAudit } from '../auditors/performance.auditor';
 import { runAccessibilityAudit } from '../auditors/accessibility.auditor';
+import { evaluateAuditAlerts } from '../services/alert.service';
 
 const activeJobs = new Set<string>();
 
@@ -94,7 +95,12 @@ export function enqueueAuditJob(auditId: string): void {
           progress: 86,
           currentStage: 'Running WCAG accessibility checks (axe-core)',
         },
-      });
+      });     
+      try {
+  await evaluateAuditAlerts(auditId);
+} catch (err) {
+  console.warn('Alert evaluation failed:', err);
+}
       const htmlUrls = crawlResult.pages
         .filter((p) => p.parsed !== null)
         .map((p) => p.fetchResult.finalUrl);

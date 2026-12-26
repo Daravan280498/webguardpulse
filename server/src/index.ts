@@ -1,4 +1,4 @@
-import express from 'express';
+﻿import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import cookieParser from 'cookie-parser';
@@ -11,7 +11,7 @@ import auditRoutes from './routes/audit.routes';
 import reportRoutes from './routes/report.routes';
 import aiRoutes from './routes/ai.routes';
 import { globalErrorHandler } from './middleware/error.middleware';
-
+import alertRoutes from './routes/alert.routes';
 const app = express();
 
 app.set('trust proxy', 1);
@@ -35,6 +35,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/audits', auditRoutes);
 app.use('/api/reports', reportRoutes);
 app.use('/api/ai', aiRoutes);
+app.use('/api/alerts', alertRoutes);
 
 // Serve built React frontend in production
 const clientDistPath = path.resolve(__dirname, '../../client/dist');
