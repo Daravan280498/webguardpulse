@@ -19,13 +19,13 @@ export async function evaluateAuditAlerts(auditId: string): Promise<void> {
 
   if (!current) return;
 
-  const domain = getDomain(current.url);
+  const domain = getDomain(current.targetUrl);
 
   const previous = await prisma.audit.findFirst({
     where: {
       userId: current.userId,
       id: { not: current.id },
-      url: { contains: domain },
+      targetUrl: { contains: domain },
       status: 'COMPLETED',
     },
     orderBy: { createdAt: 'desc' },
@@ -45,7 +45,7 @@ export async function evaluateAuditAlerts(auditId: string): Promise<void> {
     metricDelta?: string;
   }> = [];
 
-  if (current.url.startsWith('http://')) {
+  if (current.targetUrl.startsWith('http://')) {
     alertsToCreate.push({
       userId: current.userId,
       auditId: current.id,
@@ -53,7 +53,7 @@ export async function evaluateAuditAlerts(auditId: string): Promise<void> {
       type: 'SSL_MISSING',
       severity: 'CRITICAL',
       title: 'Missing HTTPS on audited URL',
-      message: `${current.url} is served over insecure HTTP instead of HTTPS.`,
+      message: `${current.targetUrl} is served over insecure HTTP instead of HTTPS.`,
     });
   }
 

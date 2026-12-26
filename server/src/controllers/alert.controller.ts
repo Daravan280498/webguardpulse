@@ -23,7 +23,7 @@ export async function listAlerts(req: Request, res: Response) {
 
 export async function markAlertRead(req: Request, res: Response) {
   const userId = (req as any).user?.id || (req as any).userId;
-  const { id } = req.params;
+  const id = Array.isArray(req.params.id) ? req.params.id[0] : req.params.id;
 
   const updated = await prisma.alert.updateMany({
     where: { id, userId },
@@ -51,7 +51,7 @@ export async function markAllAlertsRead(req: Request, res: Response) {
 
 export async function deleteAlert(req: Request, res: Response) {
   const userId = (req as any).user?.id || (req as any).userId;
-  const { id } = req.params;
+  const id = Array.isArray(req.params.id) ? req.params.id[0] : req.params.id;
 
   await prisma.alert.deleteMany({
     where: { id, userId },
