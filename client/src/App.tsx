@@ -19,6 +19,7 @@ import { ReportPage } from './pages/ReportPage';
 import { SharedReportPage } from './pages/SharedReportPage';
 import { SettingsPage } from './pages/SettingsPage';
 import  AlertsPage  from './pages/AlertsPage'
+import CompetitorsPage from './pages/CompetitorsPage';
 
 export function App() {
   return (
@@ -30,6 +31,8 @@ export function App() {
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/shared-report/:shareToken" element={<SharedReportPage />} />
           <Route path="alerts" element={<AlertsPage/>} />
+          <Route path="competitors" element={<CompetitorsPage />} />
+          
 
           <Route
             path="/dashboard"
