@@ -52,9 +52,10 @@ model User {
   createdAt         DateTime @default(now())
   updatedAt         DateTime @updatedAt
 
-  websites Website[]
-  audits   Audit[]
-  alerts   Alert[]
+  websites    Website[]
+  audits      Audit[]
+  alerts      Alert[]
+  competitors Competitor[]
 
   @@index([email])
 }
@@ -334,4 +335,19 @@ model Alert {
 
   @@index([userId, isRead])
   @@index([domain, createdAt])
+}
+
+model Competitor {
+  id         String   @id @default(uuid())
+  userId     String
+  name       String
+  domain     String
+  primaryUrl String
+  notes      String?
+  createdAt  DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, domain])
+  @@index([userId, createdAt])
 }

@@ -52,8 +52,10 @@ model User {
   createdAt         DateTime @default(now())
   updatedAt         DateTime @updatedAt
 
-  websites Website[]
-  audits   Audit[]
+  websites    Website[]
+  audits      Audit[]
+  alerts      Alert[]
+  competitors Competitor[]
 
   @@index([email])
 }
@@ -120,6 +122,7 @@ model Audit {
   accessibilityIssues AccessibilityIssue[]
   auditHistory        AuditHistory?
   report              Report?
+  alerts              Alert[]
 
   @@index([userId, createdAt])
   @@index([websiteId])
@@ -297,4 +300,54 @@ model Report {
   audit Audit @relation(fields: [auditId], references: [id], onDelete: Cascade)
 
   @@index([shareToken])
+}
+
+enum AlertSeverity {
+  CRITICAL
+  WARNING
+  INFO
+}
+
+enum AlertType {
+  SCORE_DROP
+  BROKEN_LINKS
+  PERFORMANCE_DROP
+  ACCESSIBILITY_DROP
+  SSL_MISSING
+  NEW_AUDIT_ERROR
+}
+
+model Alert {
+  id          String        @id @default(uuid())
+  userId      String
+  auditId     String?
+  domain      String
+  type        AlertType
+  severity    AlertSeverity @default(WARNING)
+  title       String
+  message     String
+  metricDelta String?
+  isRead      Boolean       @default(false)
+  createdAt   DateTime      @default(now())
+
+  user  User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  audit Audit? @relation(fields: [auditId], references: [id], onDelete: SetNull)
+
+  @@index([userId, isRead])
+  @@index([domain, createdAt])
+}
+
+model Competitor {
+  id         String   @id @default(uuid())
+  userId     String
+  name       String
+  domain     String
+  primaryUrl String
+  notes      String?
+  createdAt  DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, domain])
+  @@index([userId, createdAt])
 }

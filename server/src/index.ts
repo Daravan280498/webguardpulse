@@ -12,6 +12,7 @@ import reportRoutes from './routes/report.routes';
 import aiRoutes from './routes/ai.routes';
 import { globalErrorHandler } from './middleware/error.middleware';
 import alertRoutes from './routes/alert.routes';
+import competitorRoutes from './routes/competitor.routes';
 const app = express();
 
 app.set('trust proxy', 1);
@@ -36,6 +37,7 @@ app.use('/api/audits', auditRoutes);
 app.use('/api/reports', reportRoutes);
 app.use('/api/ai', aiRoutes);
 app.use('/api/alerts', alertRoutes);
+app.use('/api/competitors', competitorRoutes);
 
 // Serve built React frontend in production
 const clientDistPath = path.resolve(__dirname, '../../client/dist');

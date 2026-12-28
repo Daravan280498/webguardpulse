@@ -307,6 +307,30 @@ exports.Prisma.ReportScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
+exports.Prisma.AlertScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  auditId: 'auditId',
+  domain: 'domain',
+  type: 'type',
+  severity: 'severity',
+  title: 'title',
+  message: 'message',
+  metricDelta: 'metricDelta',
+  isRead: 'isRead',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.CompetitorScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  name: 'name',
+  domain: 'domain',
+  primaryUrl: 'primaryUrl',
+  notes: 'notes',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -368,6 +392,21 @@ exports.CheckStatus = exports.$Enums.CheckStatus = {
   NOT_CHECKED: 'NOT_CHECKED'
 };
 
+exports.AlertType = exports.$Enums.AlertType = {
+  SCORE_DROP: 'SCORE_DROP',
+  BROKEN_LINKS: 'BROKEN_LINKS',
+  PERFORMANCE_DROP: 'PERFORMANCE_DROP',
+  ACCESSIBILITY_DROP: 'ACCESSIBILITY_DROP',
+  SSL_MISSING: 'SSL_MISSING',
+  NEW_AUDIT_ERROR: 'NEW_AUDIT_ERROR'
+};
+
+exports.AlertSeverity = exports.$Enums.AlertSeverity = {
+  CRITICAL: 'CRITICAL',
+  WARNING: 'WARNING',
+  INFO: 'INFO'
+};
+
 exports.Prisma.ModelName = {
   User: 'User',
   Website: 'Website',
@@ -379,7 +418,9 @@ exports.Prisma.ModelName = {
   TechnicalSEOResult: 'TechnicalSEOResult',
   AccessibilityIssue: 'AccessibilityIssue',
   AuditHistory: 'AuditHistory',
-  Report: 'Report'
+  Report: 'Report',
+  Alert: 'Alert',
+  Competitor: 'Competitor'
 };
 
 /**

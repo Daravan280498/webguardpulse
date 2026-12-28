@@ -68,6 +68,16 @@ export type AuditHistory = $Result.DefaultSelection<Prisma.$AuditHistoryPayload>
  * 
  */
 export type Report = $Result.DefaultSelection<Prisma.$ReportPayload>
+/**
+ * Model Alert
+ * 
+ */
+export type Alert = $Result.DefaultSelection<Prisma.$AlertPayload>
+/**
+ * Model Competitor
+ * 
+ */
+export type Competitor = $Result.DefaultSelection<Prisma.$CompetitorPayload>
 
 /**
  * Enums
@@ -119,6 +129,27 @@ export const DeviceFormFactor: {
 
 export type DeviceFormFactor = (typeof DeviceFormFactor)[keyof typeof DeviceFormFactor]
 
+
+export const AlertSeverity: {
+  CRITICAL: 'CRITICAL',
+  WARNING: 'WARNING',
+  INFO: 'INFO'
+};
+
+export type AlertSeverity = (typeof AlertSeverity)[keyof typeof AlertSeverity]
+
+
+export const AlertType: {
+  SCORE_DROP: 'SCORE_DROP',
+  BROKEN_LINKS: 'BROKEN_LINKS',
+  PERFORMANCE_DROP: 'PERFORMANCE_DROP',
+  ACCESSIBILITY_DROP: 'ACCESSIBILITY_DROP',
+  SSL_MISSING: 'SSL_MISSING',
+  NEW_AUDIT_ERROR: 'NEW_AUDIT_ERROR'
+};
+
+export type AlertType = (typeof AlertType)[keyof typeof AlertType]
+
 }
 
 export type AuditStatus = $Enums.AuditStatus
@@ -140,6 +171,14 @@ export const LinkType: typeof $Enums.LinkType
 export type DeviceFormFactor = $Enums.DeviceFormFactor
 
 export const DeviceFormFactor: typeof $Enums.DeviceFormFactor
+
+export type AlertSeverity = $Enums.AlertSeverity
+
+export const AlertSeverity: typeof $Enums.AlertSeverity
+
+export type AlertType = $Enums.AlertType
+
+export const AlertType: typeof $Enums.AlertType
 
 /**
  * ##  Prisma Client ʲˢ
@@ -368,6 +407,26 @@ export class PrismaClient<
     * ```
     */
   get report(): Prisma.ReportDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.alert`: Exposes CRUD operations for the **Alert** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Alerts
+    * const alerts = await prisma.alert.findMany()
+    * ```
+    */
+  get alert(): Prisma.AlertDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.competitor`: Exposes CRUD operations for the **Competitor** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Competitors
+    * const competitors = await prisma.competitor.findMany()
+    * ```
+    */
+  get competitor(): Prisma.CompetitorDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -819,7 +878,9 @@ export namespace Prisma {
     TechnicalSEOResult: 'TechnicalSEOResult',
     AccessibilityIssue: 'AccessibilityIssue',
     AuditHistory: 'AuditHistory',
-    Report: 'Report'
+    Report: 'Report',
+    Alert: 'Alert',
+    Competitor: 'Competitor'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -838,7 +899,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "website" | "audit" | "crawledPage" | "sEOIssue" | "brokenLink" | "performanceResult" | "technicalSEOResult" | "accessibilityIssue" | "auditHistory" | "report"
+      modelProps: "user" | "website" | "audit" | "crawledPage" | "sEOIssue" | "brokenLink" | "performanceResult" | "technicalSEOResult" | "accessibilityIssue" | "auditHistory" | "report" | "alert" | "competitor"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1656,6 +1717,154 @@ export namespace Prisma {
           }
         }
       }
+      Alert: {
+        payload: Prisma.$AlertPayload<ExtArgs>
+        fields: Prisma.AlertFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.AlertFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AlertPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.AlertFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AlertPayload>
+          }
+          findFirst: {
+            args: Prisma.AlertFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AlertPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.AlertFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AlertPayload>
+          }
+          findMany: {
+            args: Prisma.AlertFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AlertPayload>[]
+          }
+          create: {
+            args: Prisma.AlertCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AlertPayload>
+          }
+          createMany: {
+            args: Prisma.AlertCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.AlertCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AlertPayload>[]
+          }
+          delete: {
+            args: Prisma.AlertDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AlertPayload>
+          }
+          update: {
+            args: Prisma.AlertUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AlertPayload>
+          }
+          deleteMany: {
+            args: Prisma.AlertDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.AlertUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.AlertUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AlertPayload>[]
+          }
+          upsert: {
+            args: Prisma.AlertUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AlertPayload>
+          }
+          aggregate: {
+            args: Prisma.AlertAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateAlert>
+          }
+          groupBy: {
+            args: Prisma.AlertGroupByArgs<ExtArgs>
+            result: $Utils.Optional<AlertGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.AlertCountArgs<ExtArgs>
+            result: $Utils.Optional<AlertCountAggregateOutputType> | number
+          }
+        }
+      }
+      Competitor: {
+        payload: Prisma.$CompetitorPayload<ExtArgs>
+        fields: Prisma.CompetitorFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.CompetitorFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CompetitorPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.CompetitorFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CompetitorPayload>
+          }
+          findFirst: {
+            args: Prisma.CompetitorFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CompetitorPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.CompetitorFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CompetitorPayload>
+          }
+          findMany: {
+            args: Prisma.CompetitorFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CompetitorPayload>[]
+          }
+          create: {
+            args: Prisma.CompetitorCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CompetitorPayload>
+          }
+          createMany: {
+            args: Prisma.CompetitorCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.CompetitorCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CompetitorPayload>[]
+          }
+          delete: {
+            args: Prisma.CompetitorDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CompetitorPayload>
+          }
+          update: {
+            args: Prisma.CompetitorUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CompetitorPayload>
+          }
+          deleteMany: {
+            args: Prisma.CompetitorDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.CompetitorUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.CompetitorUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CompetitorPayload>[]
+          }
+          upsert: {
+            args: Prisma.CompetitorUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CompetitorPayload>
+          }
+          aggregate: {
+            args: Prisma.CompetitorAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateCompetitor>
+          }
+          groupBy: {
+            args: Prisma.CompetitorGroupByArgs<ExtArgs>
+            result: $Utils.Optional<CompetitorGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.CompetitorCountArgs<ExtArgs>
+            result: $Utils.Optional<CompetitorCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -1763,6 +1972,8 @@ export namespace Prisma {
     accessibilityIssue?: AccessibilityIssueOmit
     auditHistory?: AuditHistoryOmit
     report?: ReportOmit
+    alert?: AlertOmit
+    competitor?: CompetitorOmit
   }
 
   /* Types for Logging */
@@ -1845,11 +2056,15 @@ export namespace Prisma {
   export type UserCountOutputType = {
     websites: number
     audits: number
+    alerts: number
+    competitors: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     websites?: boolean | UserCountOutputTypeCountWebsitesArgs
     audits?: boolean | UserCountOutputTypeCountAuditsArgs
+    alerts?: boolean | UserCountOutputTypeCountAlertsArgs
+    competitors?: boolean | UserCountOutputTypeCountCompetitorsArgs
   }
 
   // Custom InputTypes
@@ -1875,6 +2090,20 @@ export namespace Prisma {
    */
   export type UserCountOutputTypeCountAuditsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: AuditWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountAlertsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AlertWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountCompetitorsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CompetitorWhereInput
   }
 
 
@@ -1929,6 +2158,7 @@ export namespace Prisma {
     performanceResults: number
     technicalSeoResults: number
     accessibilityIssues: number
+    alerts: number
   }
 
   export type AuditCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -1938,6 +2168,7 @@ export namespace Prisma {
     performanceResults?: boolean | AuditCountOutputTypeCountPerformanceResultsArgs
     technicalSeoResults?: boolean | AuditCountOutputTypeCountTechnicalSeoResultsArgs
     accessibilityIssues?: boolean | AuditCountOutputTypeCountAccessibilityIssuesArgs
+    alerts?: boolean | AuditCountOutputTypeCountAlertsArgs
   }
 
   // Custom InputTypes
@@ -1991,6 +2222,13 @@ export namespace Prisma {
    */
   export type AuditCountOutputTypeCountAccessibilityIssuesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: AccessibilityIssueWhereInput
+  }
+
+  /**
+   * AuditCountOutputType without action
+   */
+  export type AuditCountOutputTypeCountAlertsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AlertWhereInput
   }
 
 
@@ -2235,6 +2473,8 @@ export namespace Prisma {
     updatedAt?: boolean
     websites?: boolean | User$websitesArgs<ExtArgs>
     audits?: boolean | User$auditsArgs<ExtArgs>
+    alerts?: boolean | User$alertsArgs<ExtArgs>
+    competitors?: boolean | User$competitorsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -2281,6 +2521,8 @@ export namespace Prisma {
   export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     websites?: boolean | User$websitesArgs<ExtArgs>
     audits?: boolean | User$auditsArgs<ExtArgs>
+    alerts?: boolean | User$alertsArgs<ExtArgs>
+    competitors?: boolean | User$competitorsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -2291,6 +2533,8 @@ export namespace Prisma {
     objects: {
       websites: Prisma.$WebsitePayload<ExtArgs>[]
       audits: Prisma.$AuditPayload<ExtArgs>[]
+      alerts: Prisma.$AlertPayload<ExtArgs>[]
+      competitors: Prisma.$CompetitorPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -2699,6 +2943,8 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     websites<T extends User$websitesArgs<ExtArgs> = {}>(args?: Subset<T, User$websitesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WebsitePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     audits<T extends User$auditsArgs<ExtArgs> = {}>(args?: Subset<T, User$auditsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AuditPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    alerts<T extends User$alertsArgs<ExtArgs> = {}>(args?: Subset<T, User$alertsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AlertPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    competitors<T extends User$competitorsArgs<ExtArgs> = {}>(args?: Subset<T, User$competitorsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CompetitorPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3171,6 +3417,54 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: AuditScalarFieldEnum | AuditScalarFieldEnum[]
+  }
+
+  /**
+   * User.alerts
+   */
+  export type User$alertsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Alert
+     */
+    select?: AlertSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Alert
+     */
+    omit?: AlertOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AlertInclude<ExtArgs> | null
+    where?: AlertWhereInput
+    orderBy?: AlertOrderByWithRelationInput | AlertOrderByWithRelationInput[]
+    cursor?: AlertWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: AlertScalarFieldEnum | AlertScalarFieldEnum[]
+  }
+
+  /**
+   * User.competitors
+   */
+  export type User$competitorsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Competitor
+     */
+    select?: CompetitorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Competitor
+     */
+    omit?: CompetitorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CompetitorInclude<ExtArgs> | null
+    where?: CompetitorWhereInput
+    orderBy?: CompetitorOrderByWithRelationInput | CompetitorOrderByWithRelationInput[]
+    cursor?: CompetitorWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: CompetitorScalarFieldEnum | CompetitorScalarFieldEnum[]
   }
 
   /**
@@ -4778,6 +5072,7 @@ export namespace Prisma {
     accessibilityIssues?: boolean | Audit$accessibilityIssuesArgs<ExtArgs>
     auditHistory?: boolean | Audit$auditHistoryArgs<ExtArgs>
     report?: boolean | Audit$reportArgs<ExtArgs>
+    alerts?: boolean | Audit$alertsArgs<ExtArgs>
     _count?: boolean | AuditCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["audit"]>
 
@@ -4887,6 +5182,7 @@ export namespace Prisma {
     accessibilityIssues?: boolean | Audit$accessibilityIssuesArgs<ExtArgs>
     auditHistory?: boolean | Audit$auditHistoryArgs<ExtArgs>
     report?: boolean | Audit$reportArgs<ExtArgs>
+    alerts?: boolean | Audit$alertsArgs<ExtArgs>
     _count?: boolean | AuditCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type AuditIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -4911,6 +5207,7 @@ export namespace Prisma {
       accessibilityIssues: Prisma.$AccessibilityIssuePayload<ExtArgs>[]
       auditHistory: Prisma.$AuditHistoryPayload<ExtArgs> | null
       report: Prisma.$ReportPayload<ExtArgs> | null
+      alerts: Prisma.$AlertPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -5344,6 +5641,7 @@ export namespace Prisma {
     accessibilityIssues<T extends Audit$accessibilityIssuesArgs<ExtArgs> = {}>(args?: Subset<T, Audit$accessibilityIssuesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccessibilityIssuePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     auditHistory<T extends Audit$auditHistoryArgs<ExtArgs> = {}>(args?: Subset<T, Audit$auditHistoryArgs<ExtArgs>>): Prisma__AuditHistoryClient<$Result.GetResult<Prisma.$AuditHistoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     report<T extends Audit$reportArgs<ExtArgs> = {}>(args?: Subset<T, Audit$reportArgs<ExtArgs>>): Prisma__ReportClient<$Result.GetResult<Prisma.$ReportPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    alerts<T extends Audit$alertsArgs<ExtArgs> = {}>(args?: Subset<T, Audit$alertsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AlertPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -5975,6 +6273,30 @@ export namespace Prisma {
      */
     include?: ReportInclude<ExtArgs> | null
     where?: ReportWhereInput
+  }
+
+  /**
+   * Audit.alerts
+   */
+  export type Audit$alertsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Alert
+     */
+    select?: AlertSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Alert
+     */
+    omit?: AlertOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AlertInclude<ExtArgs> | null
+    where?: AlertWhereInput
+    orderBy?: AlertOrderByWithRelationInput | AlertOrderByWithRelationInput[]
+    cursor?: AlertWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: AlertScalarFieldEnum | AlertScalarFieldEnum[]
   }
 
   /**
@@ -15677,6 +15999,2253 @@ export namespace Prisma {
 
 
   /**
+   * Model Alert
+   */
+
+  export type AggregateAlert = {
+    _count: AlertCountAggregateOutputType | null
+    _min: AlertMinAggregateOutputType | null
+    _max: AlertMaxAggregateOutputType | null
+  }
+
+  export type AlertMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    auditId: string | null
+    domain: string | null
+    type: $Enums.AlertType | null
+    severity: $Enums.AlertSeverity | null
+    title: string | null
+    message: string | null
+    metricDelta: string | null
+    isRead: boolean | null
+    createdAt: Date | null
+  }
+
+  export type AlertMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    auditId: string | null
+    domain: string | null
+    type: $Enums.AlertType | null
+    severity: $Enums.AlertSeverity | null
+    title: string | null
+    message: string | null
+    metricDelta: string | null
+    isRead: boolean | null
+    createdAt: Date | null
+  }
+
+  export type AlertCountAggregateOutputType = {
+    id: number
+    userId: number
+    auditId: number
+    domain: number
+    type: number
+    severity: number
+    title: number
+    message: number
+    metricDelta: number
+    isRead: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type AlertMinAggregateInputType = {
+    id?: true
+    userId?: true
+    auditId?: true
+    domain?: true
+    type?: true
+    severity?: true
+    title?: true
+    message?: true
+    metricDelta?: true
+    isRead?: true
+    createdAt?: true
+  }
+
+  export type AlertMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    auditId?: true
+    domain?: true
+    type?: true
+    severity?: true
+    title?: true
+    message?: true
+    metricDelta?: true
+    isRead?: true
+    createdAt?: true
+  }
+
+  export type AlertCountAggregateInputType = {
+    id?: true
+    userId?: true
+    auditId?: true
+    domain?: true
+    type?: true
+    severity?: true
+    title?: true
+    message?: true
+    metricDelta?: true
+    isRead?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type AlertAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Alert to aggregate.
+     */
+    where?: AlertWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Alerts to fetch.
+     */
+    orderBy?: AlertOrderByWithRelationInput | AlertOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: AlertWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Alerts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Alerts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Alerts
+    **/
+    _count?: true | AlertCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: AlertMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: AlertMaxAggregateInputType
+  }
+
+  export type GetAlertAggregateType<T extends AlertAggregateArgs> = {
+        [P in keyof T & keyof AggregateAlert]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateAlert[P]>
+      : GetScalarType<T[P], AggregateAlert[P]>
+  }
+
+
+
+
+  export type AlertGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AlertWhereInput
+    orderBy?: AlertOrderByWithAggregationInput | AlertOrderByWithAggregationInput[]
+    by: AlertScalarFieldEnum[] | AlertScalarFieldEnum
+    having?: AlertScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: AlertCountAggregateInputType | true
+    _min?: AlertMinAggregateInputType
+    _max?: AlertMaxAggregateInputType
+  }
+
+  export type AlertGroupByOutputType = {
+    id: string
+    userId: string
+    auditId: string | null
+    domain: string
+    type: $Enums.AlertType
+    severity: $Enums.AlertSeverity
+    title: string
+    message: string
+    metricDelta: string | null
+    isRead: boolean
+    createdAt: Date
+    _count: AlertCountAggregateOutputType | null
+    _min: AlertMinAggregateOutputType | null
+    _max: AlertMaxAggregateOutputType | null
+  }
+
+  type GetAlertGroupByPayload<T extends AlertGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<AlertGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof AlertGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], AlertGroupByOutputType[P]>
+            : GetScalarType<T[P], AlertGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type AlertSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    auditId?: boolean
+    domain?: boolean
+    type?: boolean
+    severity?: boolean
+    title?: boolean
+    message?: boolean
+    metricDelta?: boolean
+    isRead?: boolean
+    createdAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    audit?: boolean | Alert$auditArgs<ExtArgs>
+  }, ExtArgs["result"]["alert"]>
+
+  export type AlertSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    auditId?: boolean
+    domain?: boolean
+    type?: boolean
+    severity?: boolean
+    title?: boolean
+    message?: boolean
+    metricDelta?: boolean
+    isRead?: boolean
+    createdAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    audit?: boolean | Alert$auditArgs<ExtArgs>
+  }, ExtArgs["result"]["alert"]>
+
+  export type AlertSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    auditId?: boolean
+    domain?: boolean
+    type?: boolean
+    severity?: boolean
+    title?: boolean
+    message?: boolean
+    metricDelta?: boolean
+    isRead?: boolean
+    createdAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    audit?: boolean | Alert$auditArgs<ExtArgs>
+  }, ExtArgs["result"]["alert"]>
+
+  export type AlertSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    auditId?: boolean
+    domain?: boolean
+    type?: boolean
+    severity?: boolean
+    title?: boolean
+    message?: boolean
+    metricDelta?: boolean
+    isRead?: boolean
+    createdAt?: boolean
+  }
+
+  export type AlertOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "auditId" | "domain" | "type" | "severity" | "title" | "message" | "metricDelta" | "isRead" | "createdAt", ExtArgs["result"]["alert"]>
+  export type AlertInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    audit?: boolean | Alert$auditArgs<ExtArgs>
+  }
+  export type AlertIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    audit?: boolean | Alert$auditArgs<ExtArgs>
+  }
+  export type AlertIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    audit?: boolean | Alert$auditArgs<ExtArgs>
+  }
+
+  export type $AlertPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Alert"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+      audit: Prisma.$AuditPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string
+      auditId: string | null
+      domain: string
+      type: $Enums.AlertType
+      severity: $Enums.AlertSeverity
+      title: string
+      message: string
+      metricDelta: string | null
+      isRead: boolean
+      createdAt: Date
+    }, ExtArgs["result"]["alert"]>
+    composites: {}
+  }
+
+  type AlertGetPayload<S extends boolean | null | undefined | AlertDefaultArgs> = $Result.GetResult<Prisma.$AlertPayload, S>
+
+  type AlertCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<AlertFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: AlertCountAggregateInputType | true
+    }
+
+  export interface AlertDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Alert'], meta: { name: 'Alert' } }
+    /**
+     * Find zero or one Alert that matches the filter.
+     * @param {AlertFindUniqueArgs} args - Arguments to find a Alert
+     * @example
+     * // Get one Alert
+     * const alert = await prisma.alert.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends AlertFindUniqueArgs>(args: SelectSubset<T, AlertFindUniqueArgs<ExtArgs>>): Prisma__AlertClient<$Result.GetResult<Prisma.$AlertPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Alert that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {AlertFindUniqueOrThrowArgs} args - Arguments to find a Alert
+     * @example
+     * // Get one Alert
+     * const alert = await prisma.alert.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends AlertFindUniqueOrThrowArgs>(args: SelectSubset<T, AlertFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AlertClient<$Result.GetResult<Prisma.$AlertPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Alert that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AlertFindFirstArgs} args - Arguments to find a Alert
+     * @example
+     * // Get one Alert
+     * const alert = await prisma.alert.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends AlertFindFirstArgs>(args?: SelectSubset<T, AlertFindFirstArgs<ExtArgs>>): Prisma__AlertClient<$Result.GetResult<Prisma.$AlertPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Alert that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AlertFindFirstOrThrowArgs} args - Arguments to find a Alert
+     * @example
+     * // Get one Alert
+     * const alert = await prisma.alert.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends AlertFindFirstOrThrowArgs>(args?: SelectSubset<T, AlertFindFirstOrThrowArgs<ExtArgs>>): Prisma__AlertClient<$Result.GetResult<Prisma.$AlertPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Alerts that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AlertFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Alerts
+     * const alerts = await prisma.alert.findMany()
+     * 
+     * // Get first 10 Alerts
+     * const alerts = await prisma.alert.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const alertWithIdOnly = await prisma.alert.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends AlertFindManyArgs>(args?: SelectSubset<T, AlertFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AlertPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Alert.
+     * @param {AlertCreateArgs} args - Arguments to create a Alert.
+     * @example
+     * // Create one Alert
+     * const Alert = await prisma.alert.create({
+     *   data: {
+     *     // ... data to create a Alert
+     *   }
+     * })
+     * 
+     */
+    create<T extends AlertCreateArgs>(args: SelectSubset<T, AlertCreateArgs<ExtArgs>>): Prisma__AlertClient<$Result.GetResult<Prisma.$AlertPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Alerts.
+     * @param {AlertCreateManyArgs} args - Arguments to create many Alerts.
+     * @example
+     * // Create many Alerts
+     * const alert = await prisma.alert.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends AlertCreateManyArgs>(args?: SelectSubset<T, AlertCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Alerts and returns the data saved in the database.
+     * @param {AlertCreateManyAndReturnArgs} args - Arguments to create many Alerts.
+     * @example
+     * // Create many Alerts
+     * const alert = await prisma.alert.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Alerts and only return the `id`
+     * const alertWithIdOnly = await prisma.alert.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends AlertCreateManyAndReturnArgs>(args?: SelectSubset<T, AlertCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AlertPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Alert.
+     * @param {AlertDeleteArgs} args - Arguments to delete one Alert.
+     * @example
+     * // Delete one Alert
+     * const Alert = await prisma.alert.delete({
+     *   where: {
+     *     // ... filter to delete one Alert
+     *   }
+     * })
+     * 
+     */
+    delete<T extends AlertDeleteArgs>(args: SelectSubset<T, AlertDeleteArgs<ExtArgs>>): Prisma__AlertClient<$Result.GetResult<Prisma.$AlertPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Alert.
+     * @param {AlertUpdateArgs} args - Arguments to update one Alert.
+     * @example
+     * // Update one Alert
+     * const alert = await prisma.alert.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends AlertUpdateArgs>(args: SelectSubset<T, AlertUpdateArgs<ExtArgs>>): Prisma__AlertClient<$Result.GetResult<Prisma.$AlertPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Alerts.
+     * @param {AlertDeleteManyArgs} args - Arguments to filter Alerts to delete.
+     * @example
+     * // Delete a few Alerts
+     * const { count } = await prisma.alert.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends AlertDeleteManyArgs>(args?: SelectSubset<T, AlertDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Alerts.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AlertUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Alerts
+     * const alert = await prisma.alert.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends AlertUpdateManyArgs>(args: SelectSubset<T, AlertUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Alerts and returns the data updated in the database.
+     * @param {AlertUpdateManyAndReturnArgs} args - Arguments to update many Alerts.
+     * @example
+     * // Update many Alerts
+     * const alert = await prisma.alert.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Alerts and only return the `id`
+     * const alertWithIdOnly = await prisma.alert.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends AlertUpdateManyAndReturnArgs>(args: SelectSubset<T, AlertUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AlertPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Alert.
+     * @param {AlertUpsertArgs} args - Arguments to update or create a Alert.
+     * @example
+     * // Update or create a Alert
+     * const alert = await prisma.alert.upsert({
+     *   create: {
+     *     // ... data to create a Alert
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Alert we want to update
+     *   }
+     * })
+     */
+    upsert<T extends AlertUpsertArgs>(args: SelectSubset<T, AlertUpsertArgs<ExtArgs>>): Prisma__AlertClient<$Result.GetResult<Prisma.$AlertPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Alerts.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AlertCountArgs} args - Arguments to filter Alerts to count.
+     * @example
+     * // Count the number of Alerts
+     * const count = await prisma.alert.count({
+     *   where: {
+     *     // ... the filter for the Alerts we want to count
+     *   }
+     * })
+    **/
+    count<T extends AlertCountArgs>(
+      args?: Subset<T, AlertCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], AlertCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Alert.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AlertAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends AlertAggregateArgs>(args: Subset<T, AlertAggregateArgs>): Prisma.PrismaPromise<GetAlertAggregateType<T>>
+
+    /**
+     * Group by Alert.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AlertGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends AlertGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: AlertGroupByArgs['orderBy'] }
+        : { orderBy?: AlertGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, AlertGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAlertGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Alert model
+   */
+  readonly fields: AlertFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Alert.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__AlertClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    audit<T extends Alert$auditArgs<ExtArgs> = {}>(args?: Subset<T, Alert$auditArgs<ExtArgs>>): Prisma__AuditClient<$Result.GetResult<Prisma.$AuditPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Alert model
+   */
+  interface AlertFieldRefs {
+    readonly id: FieldRef<"Alert", 'String'>
+    readonly userId: FieldRef<"Alert", 'String'>
+    readonly auditId: FieldRef<"Alert", 'String'>
+    readonly domain: FieldRef<"Alert", 'String'>
+    readonly type: FieldRef<"Alert", 'AlertType'>
+    readonly severity: FieldRef<"Alert", 'AlertSeverity'>
+    readonly title: FieldRef<"Alert", 'String'>
+    readonly message: FieldRef<"Alert", 'String'>
+    readonly metricDelta: FieldRef<"Alert", 'String'>
+    readonly isRead: FieldRef<"Alert", 'Boolean'>
+    readonly createdAt: FieldRef<"Alert", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Alert findUnique
+   */
+  export type AlertFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Alert
+     */
+    select?: AlertSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Alert
+     */
+    omit?: AlertOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AlertInclude<ExtArgs> | null
+    /**
+     * Filter, which Alert to fetch.
+     */
+    where: AlertWhereUniqueInput
+  }
+
+  /**
+   * Alert findUniqueOrThrow
+   */
+  export type AlertFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Alert
+     */
+    select?: AlertSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Alert
+     */
+    omit?: AlertOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AlertInclude<ExtArgs> | null
+    /**
+     * Filter, which Alert to fetch.
+     */
+    where: AlertWhereUniqueInput
+  }
+
+  /**
+   * Alert findFirst
+   */
+  export type AlertFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Alert
+     */
+    select?: AlertSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Alert
+     */
+    omit?: AlertOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AlertInclude<ExtArgs> | null
+    /**
+     * Filter, which Alert to fetch.
+     */
+    where?: AlertWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Alerts to fetch.
+     */
+    orderBy?: AlertOrderByWithRelationInput | AlertOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Alerts.
+     */
+    cursor?: AlertWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Alerts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Alerts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Alerts.
+     */
+    distinct?: AlertScalarFieldEnum | AlertScalarFieldEnum[]
+  }
+
+  /**
+   * Alert findFirstOrThrow
+   */
+  export type AlertFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Alert
+     */
+    select?: AlertSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Alert
+     */
+    omit?: AlertOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AlertInclude<ExtArgs> | null
+    /**
+     * Filter, which Alert to fetch.
+     */
+    where?: AlertWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Alerts to fetch.
+     */
+    orderBy?: AlertOrderByWithRelationInput | AlertOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Alerts.
+     */
+    cursor?: AlertWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Alerts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Alerts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Alerts.
+     */
+    distinct?: AlertScalarFieldEnum | AlertScalarFieldEnum[]
+  }
+
+  /**
+   * Alert findMany
+   */
+  export type AlertFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Alert
+     */
+    select?: AlertSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Alert
+     */
+    omit?: AlertOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AlertInclude<ExtArgs> | null
+    /**
+     * Filter, which Alerts to fetch.
+     */
+    where?: AlertWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Alerts to fetch.
+     */
+    orderBy?: AlertOrderByWithRelationInput | AlertOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Alerts.
+     */
+    cursor?: AlertWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Alerts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Alerts.
+     */
+    skip?: number
+    distinct?: AlertScalarFieldEnum | AlertScalarFieldEnum[]
+  }
+
+  /**
+   * Alert create
+   */
+  export type AlertCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Alert
+     */
+    select?: AlertSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Alert
+     */
+    omit?: AlertOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AlertInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Alert.
+     */
+    data: XOR<AlertCreateInput, AlertUncheckedCreateInput>
+  }
+
+  /**
+   * Alert createMany
+   */
+  export type AlertCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Alerts.
+     */
+    data: AlertCreateManyInput | AlertCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Alert createManyAndReturn
+   */
+  export type AlertCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Alert
+     */
+    select?: AlertSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Alert
+     */
+    omit?: AlertOmit<ExtArgs> | null
+    /**
+     * The data used to create many Alerts.
+     */
+    data: AlertCreateManyInput | AlertCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AlertIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Alert update
+   */
+  export type AlertUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Alert
+     */
+    select?: AlertSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Alert
+     */
+    omit?: AlertOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AlertInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Alert.
+     */
+    data: XOR<AlertUpdateInput, AlertUncheckedUpdateInput>
+    /**
+     * Choose, which Alert to update.
+     */
+    where: AlertWhereUniqueInput
+  }
+
+  /**
+   * Alert updateMany
+   */
+  export type AlertUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Alerts.
+     */
+    data: XOR<AlertUpdateManyMutationInput, AlertUncheckedUpdateManyInput>
+    /**
+     * Filter which Alerts to update
+     */
+    where?: AlertWhereInput
+    /**
+     * Limit how many Alerts to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Alert updateManyAndReturn
+   */
+  export type AlertUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Alert
+     */
+    select?: AlertSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Alert
+     */
+    omit?: AlertOmit<ExtArgs> | null
+    /**
+     * The data used to update Alerts.
+     */
+    data: XOR<AlertUpdateManyMutationInput, AlertUncheckedUpdateManyInput>
+    /**
+     * Filter which Alerts to update
+     */
+    where?: AlertWhereInput
+    /**
+     * Limit how many Alerts to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AlertIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Alert upsert
+   */
+  export type AlertUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Alert
+     */
+    select?: AlertSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Alert
+     */
+    omit?: AlertOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AlertInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Alert to update in case it exists.
+     */
+    where: AlertWhereUniqueInput
+    /**
+     * In case the Alert found by the `where` argument doesn't exist, create a new Alert with this data.
+     */
+    create: XOR<AlertCreateInput, AlertUncheckedCreateInput>
+    /**
+     * In case the Alert was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<AlertUpdateInput, AlertUncheckedUpdateInput>
+  }
+
+  /**
+   * Alert delete
+   */
+  export type AlertDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Alert
+     */
+    select?: AlertSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Alert
+     */
+    omit?: AlertOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AlertInclude<ExtArgs> | null
+    /**
+     * Filter which Alert to delete.
+     */
+    where: AlertWhereUniqueInput
+  }
+
+  /**
+   * Alert deleteMany
+   */
+  export type AlertDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Alerts to delete
+     */
+    where?: AlertWhereInput
+    /**
+     * Limit how many Alerts to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Alert.audit
+   */
+  export type Alert$auditArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Audit
+     */
+    select?: AuditSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Audit
+     */
+    omit?: AuditOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AuditInclude<ExtArgs> | null
+    where?: AuditWhereInput
+  }
+
+  /**
+   * Alert without action
+   */
+  export type AlertDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Alert
+     */
+    select?: AlertSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Alert
+     */
+    omit?: AlertOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AlertInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Competitor
+   */
+
+  export type AggregateCompetitor = {
+    _count: CompetitorCountAggregateOutputType | null
+    _min: CompetitorMinAggregateOutputType | null
+    _max: CompetitorMaxAggregateOutputType | null
+  }
+
+  export type CompetitorMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    name: string | null
+    domain: string | null
+    primaryUrl: string | null
+    notes: string | null
+    createdAt: Date | null
+  }
+
+  export type CompetitorMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    name: string | null
+    domain: string | null
+    primaryUrl: string | null
+    notes: string | null
+    createdAt: Date | null
+  }
+
+  export type CompetitorCountAggregateOutputType = {
+    id: number
+    userId: number
+    name: number
+    domain: number
+    primaryUrl: number
+    notes: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type CompetitorMinAggregateInputType = {
+    id?: true
+    userId?: true
+    name?: true
+    domain?: true
+    primaryUrl?: true
+    notes?: true
+    createdAt?: true
+  }
+
+  export type CompetitorMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    name?: true
+    domain?: true
+    primaryUrl?: true
+    notes?: true
+    createdAt?: true
+  }
+
+  export type CompetitorCountAggregateInputType = {
+    id?: true
+    userId?: true
+    name?: true
+    domain?: true
+    primaryUrl?: true
+    notes?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type CompetitorAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Competitor to aggregate.
+     */
+    where?: CompetitorWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Competitors to fetch.
+     */
+    orderBy?: CompetitorOrderByWithRelationInput | CompetitorOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: CompetitorWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Competitors from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Competitors.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Competitors
+    **/
+    _count?: true | CompetitorCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: CompetitorMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: CompetitorMaxAggregateInputType
+  }
+
+  export type GetCompetitorAggregateType<T extends CompetitorAggregateArgs> = {
+        [P in keyof T & keyof AggregateCompetitor]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateCompetitor[P]>
+      : GetScalarType<T[P], AggregateCompetitor[P]>
+  }
+
+
+
+
+  export type CompetitorGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CompetitorWhereInput
+    orderBy?: CompetitorOrderByWithAggregationInput | CompetitorOrderByWithAggregationInput[]
+    by: CompetitorScalarFieldEnum[] | CompetitorScalarFieldEnum
+    having?: CompetitorScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: CompetitorCountAggregateInputType | true
+    _min?: CompetitorMinAggregateInputType
+    _max?: CompetitorMaxAggregateInputType
+  }
+
+  export type CompetitorGroupByOutputType = {
+    id: string
+    userId: string
+    name: string
+    domain: string
+    primaryUrl: string
+    notes: string | null
+    createdAt: Date
+    _count: CompetitorCountAggregateOutputType | null
+    _min: CompetitorMinAggregateOutputType | null
+    _max: CompetitorMaxAggregateOutputType | null
+  }
+
+  type GetCompetitorGroupByPayload<T extends CompetitorGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<CompetitorGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof CompetitorGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], CompetitorGroupByOutputType[P]>
+            : GetScalarType<T[P], CompetitorGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type CompetitorSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    name?: boolean
+    domain?: boolean
+    primaryUrl?: boolean
+    notes?: boolean
+    createdAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["competitor"]>
+
+  export type CompetitorSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    name?: boolean
+    domain?: boolean
+    primaryUrl?: boolean
+    notes?: boolean
+    createdAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["competitor"]>
+
+  export type CompetitorSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    name?: boolean
+    domain?: boolean
+    primaryUrl?: boolean
+    notes?: boolean
+    createdAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["competitor"]>
+
+  export type CompetitorSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    name?: boolean
+    domain?: boolean
+    primaryUrl?: boolean
+    notes?: boolean
+    createdAt?: boolean
+  }
+
+  export type CompetitorOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "name" | "domain" | "primaryUrl" | "notes" | "createdAt", ExtArgs["result"]["competitor"]>
+  export type CompetitorInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type CompetitorIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type CompetitorIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $CompetitorPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Competitor"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string
+      name: string
+      domain: string
+      primaryUrl: string
+      notes: string | null
+      createdAt: Date
+    }, ExtArgs["result"]["competitor"]>
+    composites: {}
+  }
+
+  type CompetitorGetPayload<S extends boolean | null | undefined | CompetitorDefaultArgs> = $Result.GetResult<Prisma.$CompetitorPayload, S>
+
+  type CompetitorCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<CompetitorFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: CompetitorCountAggregateInputType | true
+    }
+
+  export interface CompetitorDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Competitor'], meta: { name: 'Competitor' } }
+    /**
+     * Find zero or one Competitor that matches the filter.
+     * @param {CompetitorFindUniqueArgs} args - Arguments to find a Competitor
+     * @example
+     * // Get one Competitor
+     * const competitor = await prisma.competitor.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends CompetitorFindUniqueArgs>(args: SelectSubset<T, CompetitorFindUniqueArgs<ExtArgs>>): Prisma__CompetitorClient<$Result.GetResult<Prisma.$CompetitorPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Competitor that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {CompetitorFindUniqueOrThrowArgs} args - Arguments to find a Competitor
+     * @example
+     * // Get one Competitor
+     * const competitor = await prisma.competitor.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends CompetitorFindUniqueOrThrowArgs>(args: SelectSubset<T, CompetitorFindUniqueOrThrowArgs<ExtArgs>>): Prisma__CompetitorClient<$Result.GetResult<Prisma.$CompetitorPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Competitor that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CompetitorFindFirstArgs} args - Arguments to find a Competitor
+     * @example
+     * // Get one Competitor
+     * const competitor = await prisma.competitor.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends CompetitorFindFirstArgs>(args?: SelectSubset<T, CompetitorFindFirstArgs<ExtArgs>>): Prisma__CompetitorClient<$Result.GetResult<Prisma.$CompetitorPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Competitor that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CompetitorFindFirstOrThrowArgs} args - Arguments to find a Competitor
+     * @example
+     * // Get one Competitor
+     * const competitor = await prisma.competitor.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends CompetitorFindFirstOrThrowArgs>(args?: SelectSubset<T, CompetitorFindFirstOrThrowArgs<ExtArgs>>): Prisma__CompetitorClient<$Result.GetResult<Prisma.$CompetitorPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Competitors that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CompetitorFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Competitors
+     * const competitors = await prisma.competitor.findMany()
+     * 
+     * // Get first 10 Competitors
+     * const competitors = await prisma.competitor.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const competitorWithIdOnly = await prisma.competitor.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends CompetitorFindManyArgs>(args?: SelectSubset<T, CompetitorFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CompetitorPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Competitor.
+     * @param {CompetitorCreateArgs} args - Arguments to create a Competitor.
+     * @example
+     * // Create one Competitor
+     * const Competitor = await prisma.competitor.create({
+     *   data: {
+     *     // ... data to create a Competitor
+     *   }
+     * })
+     * 
+     */
+    create<T extends CompetitorCreateArgs>(args: SelectSubset<T, CompetitorCreateArgs<ExtArgs>>): Prisma__CompetitorClient<$Result.GetResult<Prisma.$CompetitorPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Competitors.
+     * @param {CompetitorCreateManyArgs} args - Arguments to create many Competitors.
+     * @example
+     * // Create many Competitors
+     * const competitor = await prisma.competitor.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends CompetitorCreateManyArgs>(args?: SelectSubset<T, CompetitorCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Competitors and returns the data saved in the database.
+     * @param {CompetitorCreateManyAndReturnArgs} args - Arguments to create many Competitors.
+     * @example
+     * // Create many Competitors
+     * const competitor = await prisma.competitor.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Competitors and only return the `id`
+     * const competitorWithIdOnly = await prisma.competitor.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends CompetitorCreateManyAndReturnArgs>(args?: SelectSubset<T, CompetitorCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CompetitorPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Competitor.
+     * @param {CompetitorDeleteArgs} args - Arguments to delete one Competitor.
+     * @example
+     * // Delete one Competitor
+     * const Competitor = await prisma.competitor.delete({
+     *   where: {
+     *     // ... filter to delete one Competitor
+     *   }
+     * })
+     * 
+     */
+    delete<T extends CompetitorDeleteArgs>(args: SelectSubset<T, CompetitorDeleteArgs<ExtArgs>>): Prisma__CompetitorClient<$Result.GetResult<Prisma.$CompetitorPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Competitor.
+     * @param {CompetitorUpdateArgs} args - Arguments to update one Competitor.
+     * @example
+     * // Update one Competitor
+     * const competitor = await prisma.competitor.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends CompetitorUpdateArgs>(args: SelectSubset<T, CompetitorUpdateArgs<ExtArgs>>): Prisma__CompetitorClient<$Result.GetResult<Prisma.$CompetitorPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Competitors.
+     * @param {CompetitorDeleteManyArgs} args - Arguments to filter Competitors to delete.
+     * @example
+     * // Delete a few Competitors
+     * const { count } = await prisma.competitor.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends CompetitorDeleteManyArgs>(args?: SelectSubset<T, CompetitorDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Competitors.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CompetitorUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Competitors
+     * const competitor = await prisma.competitor.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends CompetitorUpdateManyArgs>(args: SelectSubset<T, CompetitorUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Competitors and returns the data updated in the database.
+     * @param {CompetitorUpdateManyAndReturnArgs} args - Arguments to update many Competitors.
+     * @example
+     * // Update many Competitors
+     * const competitor = await prisma.competitor.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Competitors and only return the `id`
+     * const competitorWithIdOnly = await prisma.competitor.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends CompetitorUpdateManyAndReturnArgs>(args: SelectSubset<T, CompetitorUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CompetitorPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Competitor.
+     * @param {CompetitorUpsertArgs} args - Arguments to update or create a Competitor.
+     * @example
+     * // Update or create a Competitor
+     * const competitor = await prisma.competitor.upsert({
+     *   create: {
+     *     // ... data to create a Competitor
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Competitor we want to update
+     *   }
+     * })
+     */
+    upsert<T extends CompetitorUpsertArgs>(args: SelectSubset<T, CompetitorUpsertArgs<ExtArgs>>): Prisma__CompetitorClient<$Result.GetResult<Prisma.$CompetitorPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Competitors.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CompetitorCountArgs} args - Arguments to filter Competitors to count.
+     * @example
+     * // Count the number of Competitors
+     * const count = await prisma.competitor.count({
+     *   where: {
+     *     // ... the filter for the Competitors we want to count
+     *   }
+     * })
+    **/
+    count<T extends CompetitorCountArgs>(
+      args?: Subset<T, CompetitorCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], CompetitorCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Competitor.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CompetitorAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends CompetitorAggregateArgs>(args: Subset<T, CompetitorAggregateArgs>): Prisma.PrismaPromise<GetCompetitorAggregateType<T>>
+
+    /**
+     * Group by Competitor.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CompetitorGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends CompetitorGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: CompetitorGroupByArgs['orderBy'] }
+        : { orderBy?: CompetitorGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, CompetitorGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetCompetitorGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Competitor model
+   */
+  readonly fields: CompetitorFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Competitor.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__CompetitorClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Competitor model
+   */
+  interface CompetitorFieldRefs {
+    readonly id: FieldRef<"Competitor", 'String'>
+    readonly userId: FieldRef<"Competitor", 'String'>
+    readonly name: FieldRef<"Competitor", 'String'>
+    readonly domain: FieldRef<"Competitor", 'String'>
+    readonly primaryUrl: FieldRef<"Competitor", 'String'>
+    readonly notes: FieldRef<"Competitor", 'String'>
+    readonly createdAt: FieldRef<"Competitor", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Competitor findUnique
+   */
+  export type CompetitorFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Competitor
+     */
+    select?: CompetitorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Competitor
+     */
+    omit?: CompetitorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CompetitorInclude<ExtArgs> | null
+    /**
+     * Filter, which Competitor to fetch.
+     */
+    where: CompetitorWhereUniqueInput
+  }
+
+  /**
+   * Competitor findUniqueOrThrow
+   */
+  export type CompetitorFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Competitor
+     */
+    select?: CompetitorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Competitor
+     */
+    omit?: CompetitorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CompetitorInclude<ExtArgs> | null
+    /**
+     * Filter, which Competitor to fetch.
+     */
+    where: CompetitorWhereUniqueInput
+  }
+
+  /**
+   * Competitor findFirst
+   */
+  export type CompetitorFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Competitor
+     */
+    select?: CompetitorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Competitor
+     */
+    omit?: CompetitorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CompetitorInclude<ExtArgs> | null
+    /**
+     * Filter, which Competitor to fetch.
+     */
+    where?: CompetitorWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Competitors to fetch.
+     */
+    orderBy?: CompetitorOrderByWithRelationInput | CompetitorOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Competitors.
+     */
+    cursor?: CompetitorWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Competitors from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Competitors.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Competitors.
+     */
+    distinct?: CompetitorScalarFieldEnum | CompetitorScalarFieldEnum[]
+  }
+
+  /**
+   * Competitor findFirstOrThrow
+   */
+  export type CompetitorFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Competitor
+     */
+    select?: CompetitorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Competitor
+     */
+    omit?: CompetitorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CompetitorInclude<ExtArgs> | null
+    /**
+     * Filter, which Competitor to fetch.
+     */
+    where?: CompetitorWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Competitors to fetch.
+     */
+    orderBy?: CompetitorOrderByWithRelationInput | CompetitorOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Competitors.
+     */
+    cursor?: CompetitorWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Competitors from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Competitors.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Competitors.
+     */
+    distinct?: CompetitorScalarFieldEnum | CompetitorScalarFieldEnum[]
+  }
+
+  /**
+   * Competitor findMany
+   */
+  export type CompetitorFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Competitor
+     */
+    select?: CompetitorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Competitor
+     */
+    omit?: CompetitorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CompetitorInclude<ExtArgs> | null
+    /**
+     * Filter, which Competitors to fetch.
+     */
+    where?: CompetitorWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Competitors to fetch.
+     */
+    orderBy?: CompetitorOrderByWithRelationInput | CompetitorOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Competitors.
+     */
+    cursor?: CompetitorWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Competitors from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Competitors.
+     */
+    skip?: number
+    distinct?: CompetitorScalarFieldEnum | CompetitorScalarFieldEnum[]
+  }
+
+  /**
+   * Competitor create
+   */
+  export type CompetitorCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Competitor
+     */
+    select?: CompetitorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Competitor
+     */
+    omit?: CompetitorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CompetitorInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Competitor.
+     */
+    data: XOR<CompetitorCreateInput, CompetitorUncheckedCreateInput>
+  }
+
+  /**
+   * Competitor createMany
+   */
+  export type CompetitorCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Competitors.
+     */
+    data: CompetitorCreateManyInput | CompetitorCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Competitor createManyAndReturn
+   */
+  export type CompetitorCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Competitor
+     */
+    select?: CompetitorSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Competitor
+     */
+    omit?: CompetitorOmit<ExtArgs> | null
+    /**
+     * The data used to create many Competitors.
+     */
+    data: CompetitorCreateManyInput | CompetitorCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CompetitorIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Competitor update
+   */
+  export type CompetitorUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Competitor
+     */
+    select?: CompetitorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Competitor
+     */
+    omit?: CompetitorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CompetitorInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Competitor.
+     */
+    data: XOR<CompetitorUpdateInput, CompetitorUncheckedUpdateInput>
+    /**
+     * Choose, which Competitor to update.
+     */
+    where: CompetitorWhereUniqueInput
+  }
+
+  /**
+   * Competitor updateMany
+   */
+  export type CompetitorUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Competitors.
+     */
+    data: XOR<CompetitorUpdateManyMutationInput, CompetitorUncheckedUpdateManyInput>
+    /**
+     * Filter which Competitors to update
+     */
+    where?: CompetitorWhereInput
+    /**
+     * Limit how many Competitors to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Competitor updateManyAndReturn
+   */
+  export type CompetitorUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Competitor
+     */
+    select?: CompetitorSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Competitor
+     */
+    omit?: CompetitorOmit<ExtArgs> | null
+    /**
+     * The data used to update Competitors.
+     */
+    data: XOR<CompetitorUpdateManyMutationInput, CompetitorUncheckedUpdateManyInput>
+    /**
+     * Filter which Competitors to update
+     */
+    where?: CompetitorWhereInput
+    /**
+     * Limit how many Competitors to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CompetitorIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Competitor upsert
+   */
+  export type CompetitorUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Competitor
+     */
+    select?: CompetitorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Competitor
+     */
+    omit?: CompetitorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CompetitorInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Competitor to update in case it exists.
+     */
+    where: CompetitorWhereUniqueInput
+    /**
+     * In case the Competitor found by the `where` argument doesn't exist, create a new Competitor with this data.
+     */
+    create: XOR<CompetitorCreateInput, CompetitorUncheckedCreateInput>
+    /**
+     * In case the Competitor was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<CompetitorUpdateInput, CompetitorUncheckedUpdateInput>
+  }
+
+  /**
+   * Competitor delete
+   */
+  export type CompetitorDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Competitor
+     */
+    select?: CompetitorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Competitor
+     */
+    omit?: CompetitorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CompetitorInclude<ExtArgs> | null
+    /**
+     * Filter which Competitor to delete.
+     */
+    where: CompetitorWhereUniqueInput
+  }
+
+  /**
+   * Competitor deleteMany
+   */
+  export type CompetitorDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Competitors to delete
+     */
+    where?: CompetitorWhereInput
+    /**
+     * Limit how many Competitors to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Competitor without action
+   */
+  export type CompetitorDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Competitor
+     */
+    select?: CompetitorSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Competitor
+     */
+    omit?: CompetitorOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CompetitorInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -15909,6 +18478,36 @@ export namespace Prisma {
   export type ReportScalarFieldEnum = (typeof ReportScalarFieldEnum)[keyof typeof ReportScalarFieldEnum]
 
 
+  export const AlertScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    auditId: 'auditId',
+    domain: 'domain',
+    type: 'type',
+    severity: 'severity',
+    title: 'title',
+    message: 'message',
+    metricDelta: 'metricDelta',
+    isRead: 'isRead',
+    createdAt: 'createdAt'
+  };
+
+  export type AlertScalarFieldEnum = (typeof AlertScalarFieldEnum)[keyof typeof AlertScalarFieldEnum]
+
+
+  export const CompetitorScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    name: 'name',
+    domain: 'domain',
+    primaryUrl: 'primaryUrl',
+    notes: 'notes',
+    createdAt: 'createdAt'
+  };
+
+  export type CompetitorScalarFieldEnum = (typeof CompetitorScalarFieldEnum)[keyof typeof CompetitorScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
@@ -16107,6 +18706,34 @@ export namespace Prisma {
    */
   export type ListEnumCheckStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CheckStatus[]'>
     
+
+
+  /**
+   * Reference to a field of type 'AlertType'
+   */
+  export type EnumAlertTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AlertType'>
+    
+
+
+  /**
+   * Reference to a field of type 'AlertType[]'
+   */
+  export type ListEnumAlertTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AlertType[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'AlertSeverity'
+   */
+  export type EnumAlertSeverityFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AlertSeverity'>
+    
+
+
+  /**
+   * Reference to a field of type 'AlertSeverity[]'
+   */
+  export type ListEnumAlertSeverityFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AlertSeverity[]'>
+    
   /**
    * Deep Input Types
    */
@@ -16128,6 +18755,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"User"> | Date | string
     websites?: WebsiteListRelationFilter
     audits?: AuditListRelationFilter
+    alerts?: AlertListRelationFilter
+    competitors?: CompetitorListRelationFilter
   }
 
   export type UserOrderByWithRelationInput = {
@@ -16143,6 +18772,8 @@ export namespace Prisma {
     updatedAt?: SortOrder
     websites?: WebsiteOrderByRelationAggregateInput
     audits?: AuditOrderByRelationAggregateInput
+    alerts?: AlertOrderByRelationAggregateInput
+    competitors?: CompetitorOrderByRelationAggregateInput
   }
 
   export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -16161,6 +18792,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"User"> | Date | string
     websites?: WebsiteListRelationFilter
     audits?: AuditListRelationFilter
+    alerts?: AlertListRelationFilter
+    competitors?: CompetitorListRelationFilter
   }, "id" | "email">
 
   export type UserOrderByWithAggregationInput = {
@@ -16308,6 +18941,7 @@ export namespace Prisma {
     accessibilityIssues?: AccessibilityIssueListRelationFilter
     auditHistory?: XOR<AuditHistoryNullableScalarRelationFilter, AuditHistoryWhereInput> | null
     report?: XOR<ReportNullableScalarRelationFilter, ReportWhereInput> | null
+    alerts?: AlertListRelationFilter
   }
 
   export type AuditOrderByWithRelationInput = {
@@ -16348,6 +18982,7 @@ export namespace Prisma {
     accessibilityIssues?: AccessibilityIssueOrderByRelationAggregateInput
     auditHistory?: AuditHistoryOrderByWithRelationInput
     report?: ReportOrderByWithRelationInput
+    alerts?: AlertOrderByRelationAggregateInput
   }
 
   export type AuditWhereUniqueInput = Prisma.AtLeast<{
@@ -16391,6 +19026,7 @@ export namespace Prisma {
     accessibilityIssues?: AccessibilityIssueListRelationFilter
     auditHistory?: XOR<AuditHistoryNullableScalarRelationFilter, AuditHistoryWhereInput> | null
     report?: XOR<ReportNullableScalarRelationFilter, ReportWhereInput> | null
+    alerts?: AlertListRelationFilter
   }, "id">
 
   export type AuditOrderByWithAggregationInput = {
@@ -17266,6 +19902,160 @@ export namespace Prisma {
     createdAt?: DateTimeWithAggregatesFilter<"Report"> | Date | string
   }
 
+  export type AlertWhereInput = {
+    AND?: AlertWhereInput | AlertWhereInput[]
+    OR?: AlertWhereInput[]
+    NOT?: AlertWhereInput | AlertWhereInput[]
+    id?: StringFilter<"Alert"> | string
+    userId?: StringFilter<"Alert"> | string
+    auditId?: StringNullableFilter<"Alert"> | string | null
+    domain?: StringFilter<"Alert"> | string
+    type?: EnumAlertTypeFilter<"Alert"> | $Enums.AlertType
+    severity?: EnumAlertSeverityFilter<"Alert"> | $Enums.AlertSeverity
+    title?: StringFilter<"Alert"> | string
+    message?: StringFilter<"Alert"> | string
+    metricDelta?: StringNullableFilter<"Alert"> | string | null
+    isRead?: BoolFilter<"Alert"> | boolean
+    createdAt?: DateTimeFilter<"Alert"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    audit?: XOR<AuditNullableScalarRelationFilter, AuditWhereInput> | null
+  }
+
+  export type AlertOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    auditId?: SortOrderInput | SortOrder
+    domain?: SortOrder
+    type?: SortOrder
+    severity?: SortOrder
+    title?: SortOrder
+    message?: SortOrder
+    metricDelta?: SortOrderInput | SortOrder
+    isRead?: SortOrder
+    createdAt?: SortOrder
+    user?: UserOrderByWithRelationInput
+    audit?: AuditOrderByWithRelationInput
+  }
+
+  export type AlertWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: AlertWhereInput | AlertWhereInput[]
+    OR?: AlertWhereInput[]
+    NOT?: AlertWhereInput | AlertWhereInput[]
+    userId?: StringFilter<"Alert"> | string
+    auditId?: StringNullableFilter<"Alert"> | string | null
+    domain?: StringFilter<"Alert"> | string
+    type?: EnumAlertTypeFilter<"Alert"> | $Enums.AlertType
+    severity?: EnumAlertSeverityFilter<"Alert"> | $Enums.AlertSeverity
+    title?: StringFilter<"Alert"> | string
+    message?: StringFilter<"Alert"> | string
+    metricDelta?: StringNullableFilter<"Alert"> | string | null
+    isRead?: BoolFilter<"Alert"> | boolean
+    createdAt?: DateTimeFilter<"Alert"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    audit?: XOR<AuditNullableScalarRelationFilter, AuditWhereInput> | null
+  }, "id">
+
+  export type AlertOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    auditId?: SortOrderInput | SortOrder
+    domain?: SortOrder
+    type?: SortOrder
+    severity?: SortOrder
+    title?: SortOrder
+    message?: SortOrder
+    metricDelta?: SortOrderInput | SortOrder
+    isRead?: SortOrder
+    createdAt?: SortOrder
+    _count?: AlertCountOrderByAggregateInput
+    _max?: AlertMaxOrderByAggregateInput
+    _min?: AlertMinOrderByAggregateInput
+  }
+
+  export type AlertScalarWhereWithAggregatesInput = {
+    AND?: AlertScalarWhereWithAggregatesInput | AlertScalarWhereWithAggregatesInput[]
+    OR?: AlertScalarWhereWithAggregatesInput[]
+    NOT?: AlertScalarWhereWithAggregatesInput | AlertScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Alert"> | string
+    userId?: StringWithAggregatesFilter<"Alert"> | string
+    auditId?: StringNullableWithAggregatesFilter<"Alert"> | string | null
+    domain?: StringWithAggregatesFilter<"Alert"> | string
+    type?: EnumAlertTypeWithAggregatesFilter<"Alert"> | $Enums.AlertType
+    severity?: EnumAlertSeverityWithAggregatesFilter<"Alert"> | $Enums.AlertSeverity
+    title?: StringWithAggregatesFilter<"Alert"> | string
+    message?: StringWithAggregatesFilter<"Alert"> | string
+    metricDelta?: StringNullableWithAggregatesFilter<"Alert"> | string | null
+    isRead?: BoolWithAggregatesFilter<"Alert"> | boolean
+    createdAt?: DateTimeWithAggregatesFilter<"Alert"> | Date | string
+  }
+
+  export type CompetitorWhereInput = {
+    AND?: CompetitorWhereInput | CompetitorWhereInput[]
+    OR?: CompetitorWhereInput[]
+    NOT?: CompetitorWhereInput | CompetitorWhereInput[]
+    id?: StringFilter<"Competitor"> | string
+    userId?: StringFilter<"Competitor"> | string
+    name?: StringFilter<"Competitor"> | string
+    domain?: StringFilter<"Competitor"> | string
+    primaryUrl?: StringFilter<"Competitor"> | string
+    notes?: StringNullableFilter<"Competitor"> | string | null
+    createdAt?: DateTimeFilter<"Competitor"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type CompetitorOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    name?: SortOrder
+    domain?: SortOrder
+    primaryUrl?: SortOrder
+    notes?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    user?: UserOrderByWithRelationInput
+  }
+
+  export type CompetitorWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    userId_domain?: CompetitorUserIdDomainCompoundUniqueInput
+    AND?: CompetitorWhereInput | CompetitorWhereInput[]
+    OR?: CompetitorWhereInput[]
+    NOT?: CompetitorWhereInput | CompetitorWhereInput[]
+    userId?: StringFilter<"Competitor"> | string
+    name?: StringFilter<"Competitor"> | string
+    domain?: StringFilter<"Competitor"> | string
+    primaryUrl?: StringFilter<"Competitor"> | string
+    notes?: StringNullableFilter<"Competitor"> | string | null
+    createdAt?: DateTimeFilter<"Competitor"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "id" | "userId_domain">
+
+  export type CompetitorOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    name?: SortOrder
+    domain?: SortOrder
+    primaryUrl?: SortOrder
+    notes?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: CompetitorCountOrderByAggregateInput
+    _max?: CompetitorMaxOrderByAggregateInput
+    _min?: CompetitorMinOrderByAggregateInput
+  }
+
+  export type CompetitorScalarWhereWithAggregatesInput = {
+    AND?: CompetitorScalarWhereWithAggregatesInput | CompetitorScalarWhereWithAggregatesInput[]
+    OR?: CompetitorScalarWhereWithAggregatesInput[]
+    NOT?: CompetitorScalarWhereWithAggregatesInput | CompetitorScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Competitor"> | string
+    userId?: StringWithAggregatesFilter<"Competitor"> | string
+    name?: StringWithAggregatesFilter<"Competitor"> | string
+    domain?: StringWithAggregatesFilter<"Competitor"> | string
+    primaryUrl?: StringWithAggregatesFilter<"Competitor"> | string
+    notes?: StringNullableWithAggregatesFilter<"Competitor"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"Competitor"> | Date | string
+  }
+
   export type UserCreateInput = {
     id?: string
     email: string
@@ -17279,6 +20069,8 @@ export namespace Prisma {
     updatedAt?: Date | string
     websites?: WebsiteCreateNestedManyWithoutUserInput
     audits?: AuditCreateNestedManyWithoutUserInput
+    alerts?: AlertCreateNestedManyWithoutUserInput
+    competitors?: CompetitorCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateInput = {
@@ -17294,6 +20086,8 @@ export namespace Prisma {
     updatedAt?: Date | string
     websites?: WebsiteUncheckedCreateNestedManyWithoutUserInput
     audits?: AuditUncheckedCreateNestedManyWithoutUserInput
+    alerts?: AlertUncheckedCreateNestedManyWithoutUserInput
+    competitors?: CompetitorUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserUpdateInput = {
@@ -17309,6 +20103,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     websites?: WebsiteUpdateManyWithoutUserNestedInput
     audits?: AuditUpdateManyWithoutUserNestedInput
+    alerts?: AlertUpdateManyWithoutUserNestedInput
+    competitors?: CompetitorUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateInput = {
@@ -17324,6 +20120,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     websites?: WebsiteUncheckedUpdateManyWithoutUserNestedInput
     audits?: AuditUncheckedUpdateManyWithoutUserNestedInput
+    alerts?: AlertUncheckedUpdateManyWithoutUserNestedInput
+    competitors?: CompetitorUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateManyInput = {
@@ -17478,6 +20276,7 @@ export namespace Prisma {
     accessibilityIssues?: AccessibilityIssueCreateNestedManyWithoutAuditInput
     auditHistory?: AuditHistoryCreateNestedOneWithoutAuditInput
     report?: ReportCreateNestedOneWithoutAuditInput
+    alerts?: AlertCreateNestedManyWithoutAuditInput
   }
 
   export type AuditUncheckedCreateInput = {
@@ -17516,6 +20315,7 @@ export namespace Prisma {
     accessibilityIssues?: AccessibilityIssueUncheckedCreateNestedManyWithoutAuditInput
     auditHistory?: AuditHistoryUncheckedCreateNestedOneWithoutAuditInput
     report?: ReportUncheckedCreateNestedOneWithoutAuditInput
+    alerts?: AlertUncheckedCreateNestedManyWithoutAuditInput
   }
 
   export type AuditUpdateInput = {
@@ -17554,6 +20354,7 @@ export namespace Prisma {
     accessibilityIssues?: AccessibilityIssueUpdateManyWithoutAuditNestedInput
     auditHistory?: AuditHistoryUpdateOneWithoutAuditNestedInput
     report?: ReportUpdateOneWithoutAuditNestedInput
+    alerts?: AlertUpdateManyWithoutAuditNestedInput
   }
 
   export type AuditUncheckedUpdateInput = {
@@ -17592,6 +20393,7 @@ export namespace Prisma {
     accessibilityIssues?: AccessibilityIssueUncheckedUpdateManyWithoutAuditNestedInput
     auditHistory?: AuditHistoryUncheckedUpdateOneWithoutAuditNestedInput
     report?: ReportUncheckedUpdateOneWithoutAuditNestedInput
+    alerts?: AlertUncheckedUpdateManyWithoutAuditNestedInput
   }
 
   export type AuditCreateManyInput = {
@@ -18607,6 +21409,171 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type AlertCreateInput = {
+    id?: string
+    domain: string
+    type: $Enums.AlertType
+    severity?: $Enums.AlertSeverity
+    title: string
+    message: string
+    metricDelta?: string | null
+    isRead?: boolean
+    createdAt?: Date | string
+    user: UserCreateNestedOneWithoutAlertsInput
+    audit?: AuditCreateNestedOneWithoutAlertsInput
+  }
+
+  export type AlertUncheckedCreateInput = {
+    id?: string
+    userId: string
+    auditId?: string | null
+    domain: string
+    type: $Enums.AlertType
+    severity?: $Enums.AlertSeverity
+    title: string
+    message: string
+    metricDelta?: string | null
+    isRead?: boolean
+    createdAt?: Date | string
+  }
+
+  export type AlertUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    domain?: StringFieldUpdateOperationsInput | string
+    type?: EnumAlertTypeFieldUpdateOperationsInput | $Enums.AlertType
+    severity?: EnumAlertSeverityFieldUpdateOperationsInput | $Enums.AlertSeverity
+    title?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+    metricDelta?: NullableStringFieldUpdateOperationsInput | string | null
+    isRead?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutAlertsNestedInput
+    audit?: AuditUpdateOneWithoutAlertsNestedInput
+  }
+
+  export type AlertUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    auditId?: NullableStringFieldUpdateOperationsInput | string | null
+    domain?: StringFieldUpdateOperationsInput | string
+    type?: EnumAlertTypeFieldUpdateOperationsInput | $Enums.AlertType
+    severity?: EnumAlertSeverityFieldUpdateOperationsInput | $Enums.AlertSeverity
+    title?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+    metricDelta?: NullableStringFieldUpdateOperationsInput | string | null
+    isRead?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AlertCreateManyInput = {
+    id?: string
+    userId: string
+    auditId?: string | null
+    domain: string
+    type: $Enums.AlertType
+    severity?: $Enums.AlertSeverity
+    title: string
+    message: string
+    metricDelta?: string | null
+    isRead?: boolean
+    createdAt?: Date | string
+  }
+
+  export type AlertUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    domain?: StringFieldUpdateOperationsInput | string
+    type?: EnumAlertTypeFieldUpdateOperationsInput | $Enums.AlertType
+    severity?: EnumAlertSeverityFieldUpdateOperationsInput | $Enums.AlertSeverity
+    title?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+    metricDelta?: NullableStringFieldUpdateOperationsInput | string | null
+    isRead?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AlertUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    auditId?: NullableStringFieldUpdateOperationsInput | string | null
+    domain?: StringFieldUpdateOperationsInput | string
+    type?: EnumAlertTypeFieldUpdateOperationsInput | $Enums.AlertType
+    severity?: EnumAlertSeverityFieldUpdateOperationsInput | $Enums.AlertSeverity
+    title?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+    metricDelta?: NullableStringFieldUpdateOperationsInput | string | null
+    isRead?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CompetitorCreateInput = {
+    id?: string
+    name: string
+    domain: string
+    primaryUrl: string
+    notes?: string | null
+    createdAt?: Date | string
+    user: UserCreateNestedOneWithoutCompetitorsInput
+  }
+
+  export type CompetitorUncheckedCreateInput = {
+    id?: string
+    userId: string
+    name: string
+    domain: string
+    primaryUrl: string
+    notes?: string | null
+    createdAt?: Date | string
+  }
+
+  export type CompetitorUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    domain?: StringFieldUpdateOperationsInput | string
+    primaryUrl?: StringFieldUpdateOperationsInput | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutCompetitorsNestedInput
+  }
+
+  export type CompetitorUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    domain?: StringFieldUpdateOperationsInput | string
+    primaryUrl?: StringFieldUpdateOperationsInput | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CompetitorCreateManyInput = {
+    id?: string
+    userId: string
+    name: string
+    domain: string
+    primaryUrl: string
+    notes?: string | null
+    createdAt?: Date | string
+  }
+
+  export type CompetitorUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    domain?: StringFieldUpdateOperationsInput | string
+    primaryUrl?: StringFieldUpdateOperationsInput | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CompetitorUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    domain?: StringFieldUpdateOperationsInput | string
+    primaryUrl?: StringFieldUpdateOperationsInput | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -18660,6 +21627,18 @@ export namespace Prisma {
     none?: AuditWhereInput
   }
 
+  export type AlertListRelationFilter = {
+    every?: AlertWhereInput
+    some?: AlertWhereInput
+    none?: AlertWhereInput
+  }
+
+  export type CompetitorListRelationFilter = {
+    every?: CompetitorWhereInput
+    some?: CompetitorWhereInput
+    none?: CompetitorWhereInput
+  }
+
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
@@ -18670,6 +21649,14 @@ export namespace Prisma {
   }
 
   export type AuditOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type AlertOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type CompetitorOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -19861,6 +22848,122 @@ export namespace Prisma {
     createdAt?: SortOrder
   }
 
+  export type EnumAlertTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.AlertType | EnumAlertTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.AlertType[] | ListEnumAlertTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AlertType[] | ListEnumAlertTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumAlertTypeFilter<$PrismaModel> | $Enums.AlertType
+  }
+
+  export type EnumAlertSeverityFilter<$PrismaModel = never> = {
+    equals?: $Enums.AlertSeverity | EnumAlertSeverityFieldRefInput<$PrismaModel>
+    in?: $Enums.AlertSeverity[] | ListEnumAlertSeverityFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AlertSeverity[] | ListEnumAlertSeverityFieldRefInput<$PrismaModel>
+    not?: NestedEnumAlertSeverityFilter<$PrismaModel> | $Enums.AlertSeverity
+  }
+
+  export type AuditNullableScalarRelationFilter = {
+    is?: AuditWhereInput | null
+    isNot?: AuditWhereInput | null
+  }
+
+  export type AlertCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    auditId?: SortOrder
+    domain?: SortOrder
+    type?: SortOrder
+    severity?: SortOrder
+    title?: SortOrder
+    message?: SortOrder
+    metricDelta?: SortOrder
+    isRead?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type AlertMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    auditId?: SortOrder
+    domain?: SortOrder
+    type?: SortOrder
+    severity?: SortOrder
+    title?: SortOrder
+    message?: SortOrder
+    metricDelta?: SortOrder
+    isRead?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type AlertMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    auditId?: SortOrder
+    domain?: SortOrder
+    type?: SortOrder
+    severity?: SortOrder
+    title?: SortOrder
+    message?: SortOrder
+    metricDelta?: SortOrder
+    isRead?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type EnumAlertTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.AlertType | EnumAlertTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.AlertType[] | ListEnumAlertTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AlertType[] | ListEnumAlertTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumAlertTypeWithAggregatesFilter<$PrismaModel> | $Enums.AlertType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumAlertTypeFilter<$PrismaModel>
+    _max?: NestedEnumAlertTypeFilter<$PrismaModel>
+  }
+
+  export type EnumAlertSeverityWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.AlertSeverity | EnumAlertSeverityFieldRefInput<$PrismaModel>
+    in?: $Enums.AlertSeverity[] | ListEnumAlertSeverityFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AlertSeverity[] | ListEnumAlertSeverityFieldRefInput<$PrismaModel>
+    not?: NestedEnumAlertSeverityWithAggregatesFilter<$PrismaModel> | $Enums.AlertSeverity
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumAlertSeverityFilter<$PrismaModel>
+    _max?: NestedEnumAlertSeverityFilter<$PrismaModel>
+  }
+
+  export type CompetitorUserIdDomainCompoundUniqueInput = {
+    userId: string
+    domain: string
+  }
+
+  export type CompetitorCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    name?: SortOrder
+    domain?: SortOrder
+    primaryUrl?: SortOrder
+    notes?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type CompetitorMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    name?: SortOrder
+    domain?: SortOrder
+    primaryUrl?: SortOrder
+    notes?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type CompetitorMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    name?: SortOrder
+    domain?: SortOrder
+    primaryUrl?: SortOrder
+    notes?: SortOrder
+    createdAt?: SortOrder
+  }
+
   export type WebsiteCreateNestedManyWithoutUserInput = {
     create?: XOR<WebsiteCreateWithoutUserInput, WebsiteUncheckedCreateWithoutUserInput> | WebsiteCreateWithoutUserInput[] | WebsiteUncheckedCreateWithoutUserInput[]
     connectOrCreate?: WebsiteCreateOrConnectWithoutUserInput | WebsiteCreateOrConnectWithoutUserInput[]
@@ -19875,6 +22978,20 @@ export namespace Prisma {
     connect?: AuditWhereUniqueInput | AuditWhereUniqueInput[]
   }
 
+  export type AlertCreateNestedManyWithoutUserInput = {
+    create?: XOR<AlertCreateWithoutUserInput, AlertUncheckedCreateWithoutUserInput> | AlertCreateWithoutUserInput[] | AlertUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: AlertCreateOrConnectWithoutUserInput | AlertCreateOrConnectWithoutUserInput[]
+    createMany?: AlertCreateManyUserInputEnvelope
+    connect?: AlertWhereUniqueInput | AlertWhereUniqueInput[]
+  }
+
+  export type CompetitorCreateNestedManyWithoutUserInput = {
+    create?: XOR<CompetitorCreateWithoutUserInput, CompetitorUncheckedCreateWithoutUserInput> | CompetitorCreateWithoutUserInput[] | CompetitorUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: CompetitorCreateOrConnectWithoutUserInput | CompetitorCreateOrConnectWithoutUserInput[]
+    createMany?: CompetitorCreateManyUserInputEnvelope
+    connect?: CompetitorWhereUniqueInput | CompetitorWhereUniqueInput[]
+  }
+
   export type WebsiteUncheckedCreateNestedManyWithoutUserInput = {
     create?: XOR<WebsiteCreateWithoutUserInput, WebsiteUncheckedCreateWithoutUserInput> | WebsiteCreateWithoutUserInput[] | WebsiteUncheckedCreateWithoutUserInput[]
     connectOrCreate?: WebsiteCreateOrConnectWithoutUserInput | WebsiteCreateOrConnectWithoutUserInput[]
@@ -19887,6 +23004,20 @@ export namespace Prisma {
     connectOrCreate?: AuditCreateOrConnectWithoutUserInput | AuditCreateOrConnectWithoutUserInput[]
     createMany?: AuditCreateManyUserInputEnvelope
     connect?: AuditWhereUniqueInput | AuditWhereUniqueInput[]
+  }
+
+  export type AlertUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<AlertCreateWithoutUserInput, AlertUncheckedCreateWithoutUserInput> | AlertCreateWithoutUserInput[] | AlertUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: AlertCreateOrConnectWithoutUserInput | AlertCreateOrConnectWithoutUserInput[]
+    createMany?: AlertCreateManyUserInputEnvelope
+    connect?: AlertWhereUniqueInput | AlertWhereUniqueInput[]
+  }
+
+  export type CompetitorUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<CompetitorCreateWithoutUserInput, CompetitorUncheckedCreateWithoutUserInput> | CompetitorCreateWithoutUserInput[] | CompetitorUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: CompetitorCreateOrConnectWithoutUserInput | CompetitorCreateOrConnectWithoutUserInput[]
+    createMany?: CompetitorCreateManyUserInputEnvelope
+    connect?: CompetitorWhereUniqueInput | CompetitorWhereUniqueInput[]
   }
 
   export type StringFieldUpdateOperationsInput = {
@@ -19929,6 +23060,34 @@ export namespace Prisma {
     deleteMany?: AuditScalarWhereInput | AuditScalarWhereInput[]
   }
 
+  export type AlertUpdateManyWithoutUserNestedInput = {
+    create?: XOR<AlertCreateWithoutUserInput, AlertUncheckedCreateWithoutUserInput> | AlertCreateWithoutUserInput[] | AlertUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: AlertCreateOrConnectWithoutUserInput | AlertCreateOrConnectWithoutUserInput[]
+    upsert?: AlertUpsertWithWhereUniqueWithoutUserInput | AlertUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: AlertCreateManyUserInputEnvelope
+    set?: AlertWhereUniqueInput | AlertWhereUniqueInput[]
+    disconnect?: AlertWhereUniqueInput | AlertWhereUniqueInput[]
+    delete?: AlertWhereUniqueInput | AlertWhereUniqueInput[]
+    connect?: AlertWhereUniqueInput | AlertWhereUniqueInput[]
+    update?: AlertUpdateWithWhereUniqueWithoutUserInput | AlertUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: AlertUpdateManyWithWhereWithoutUserInput | AlertUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: AlertScalarWhereInput | AlertScalarWhereInput[]
+  }
+
+  export type CompetitorUpdateManyWithoutUserNestedInput = {
+    create?: XOR<CompetitorCreateWithoutUserInput, CompetitorUncheckedCreateWithoutUserInput> | CompetitorCreateWithoutUserInput[] | CompetitorUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: CompetitorCreateOrConnectWithoutUserInput | CompetitorCreateOrConnectWithoutUserInput[]
+    upsert?: CompetitorUpsertWithWhereUniqueWithoutUserInput | CompetitorUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: CompetitorCreateManyUserInputEnvelope
+    set?: CompetitorWhereUniqueInput | CompetitorWhereUniqueInput[]
+    disconnect?: CompetitorWhereUniqueInput | CompetitorWhereUniqueInput[]
+    delete?: CompetitorWhereUniqueInput | CompetitorWhereUniqueInput[]
+    connect?: CompetitorWhereUniqueInput | CompetitorWhereUniqueInput[]
+    update?: CompetitorUpdateWithWhereUniqueWithoutUserInput | CompetitorUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: CompetitorUpdateManyWithWhereWithoutUserInput | CompetitorUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: CompetitorScalarWhereInput | CompetitorScalarWhereInput[]
+  }
+
   export type WebsiteUncheckedUpdateManyWithoutUserNestedInput = {
     create?: XOR<WebsiteCreateWithoutUserInput, WebsiteUncheckedCreateWithoutUserInput> | WebsiteCreateWithoutUserInput[] | WebsiteUncheckedCreateWithoutUserInput[]
     connectOrCreate?: WebsiteCreateOrConnectWithoutUserInput | WebsiteCreateOrConnectWithoutUserInput[]
@@ -19955,6 +23114,34 @@ export namespace Prisma {
     update?: AuditUpdateWithWhereUniqueWithoutUserInput | AuditUpdateWithWhereUniqueWithoutUserInput[]
     updateMany?: AuditUpdateManyWithWhereWithoutUserInput | AuditUpdateManyWithWhereWithoutUserInput[]
     deleteMany?: AuditScalarWhereInput | AuditScalarWhereInput[]
+  }
+
+  export type AlertUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<AlertCreateWithoutUserInput, AlertUncheckedCreateWithoutUserInput> | AlertCreateWithoutUserInput[] | AlertUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: AlertCreateOrConnectWithoutUserInput | AlertCreateOrConnectWithoutUserInput[]
+    upsert?: AlertUpsertWithWhereUniqueWithoutUserInput | AlertUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: AlertCreateManyUserInputEnvelope
+    set?: AlertWhereUniqueInput | AlertWhereUniqueInput[]
+    disconnect?: AlertWhereUniqueInput | AlertWhereUniqueInput[]
+    delete?: AlertWhereUniqueInput | AlertWhereUniqueInput[]
+    connect?: AlertWhereUniqueInput | AlertWhereUniqueInput[]
+    update?: AlertUpdateWithWhereUniqueWithoutUserInput | AlertUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: AlertUpdateManyWithWhereWithoutUserInput | AlertUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: AlertScalarWhereInput | AlertScalarWhereInput[]
+  }
+
+  export type CompetitorUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<CompetitorCreateWithoutUserInput, CompetitorUncheckedCreateWithoutUserInput> | CompetitorCreateWithoutUserInput[] | CompetitorUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: CompetitorCreateOrConnectWithoutUserInput | CompetitorCreateOrConnectWithoutUserInput[]
+    upsert?: CompetitorUpsertWithWhereUniqueWithoutUserInput | CompetitorUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: CompetitorCreateManyUserInputEnvelope
+    set?: CompetitorWhereUniqueInput | CompetitorWhereUniqueInput[]
+    disconnect?: CompetitorWhereUniqueInput | CompetitorWhereUniqueInput[]
+    delete?: CompetitorWhereUniqueInput | CompetitorWhereUniqueInput[]
+    connect?: CompetitorWhereUniqueInput | CompetitorWhereUniqueInput[]
+    update?: CompetitorUpdateWithWhereUniqueWithoutUserInput | CompetitorUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: CompetitorUpdateManyWithWhereWithoutUserInput | CompetitorUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: CompetitorScalarWhereInput | CompetitorScalarWhereInput[]
   }
 
   export type UserCreateNestedOneWithoutWebsitesInput = {
@@ -20121,6 +23308,13 @@ export namespace Prisma {
     connect?: ReportWhereUniqueInput
   }
 
+  export type AlertCreateNestedManyWithoutAuditInput = {
+    create?: XOR<AlertCreateWithoutAuditInput, AlertUncheckedCreateWithoutAuditInput> | AlertCreateWithoutAuditInput[] | AlertUncheckedCreateWithoutAuditInput[]
+    connectOrCreate?: AlertCreateOrConnectWithoutAuditInput | AlertCreateOrConnectWithoutAuditInput[]
+    createMany?: AlertCreateManyAuditInputEnvelope
+    connect?: AlertWhereUniqueInput | AlertWhereUniqueInput[]
+  }
+
   export type CrawledPageUncheckedCreateNestedManyWithoutAuditInput = {
     create?: XOR<CrawledPageCreateWithoutAuditInput, CrawledPageUncheckedCreateWithoutAuditInput> | CrawledPageCreateWithoutAuditInput[] | CrawledPageUncheckedCreateWithoutAuditInput[]
     connectOrCreate?: CrawledPageCreateOrConnectWithoutAuditInput | CrawledPageCreateOrConnectWithoutAuditInput[]
@@ -20173,6 +23367,13 @@ export namespace Prisma {
     create?: XOR<ReportCreateWithoutAuditInput, ReportUncheckedCreateWithoutAuditInput>
     connectOrCreate?: ReportCreateOrConnectWithoutAuditInput
     connect?: ReportWhereUniqueInput
+  }
+
+  export type AlertUncheckedCreateNestedManyWithoutAuditInput = {
+    create?: XOR<AlertCreateWithoutAuditInput, AlertUncheckedCreateWithoutAuditInput> | AlertCreateWithoutAuditInput[] | AlertUncheckedCreateWithoutAuditInput[]
+    connectOrCreate?: AlertCreateOrConnectWithoutAuditInput | AlertCreateOrConnectWithoutAuditInput[]
+    createMany?: AlertCreateManyAuditInputEnvelope
+    connect?: AlertWhereUniqueInput | AlertWhereUniqueInput[]
   }
 
   export type EnumAuditStatusFieldUpdateOperationsInput = {
@@ -20327,6 +23528,20 @@ export namespace Prisma {
     update?: XOR<XOR<ReportUpdateToOneWithWhereWithoutAuditInput, ReportUpdateWithoutAuditInput>, ReportUncheckedUpdateWithoutAuditInput>
   }
 
+  export type AlertUpdateManyWithoutAuditNestedInput = {
+    create?: XOR<AlertCreateWithoutAuditInput, AlertUncheckedCreateWithoutAuditInput> | AlertCreateWithoutAuditInput[] | AlertUncheckedCreateWithoutAuditInput[]
+    connectOrCreate?: AlertCreateOrConnectWithoutAuditInput | AlertCreateOrConnectWithoutAuditInput[]
+    upsert?: AlertUpsertWithWhereUniqueWithoutAuditInput | AlertUpsertWithWhereUniqueWithoutAuditInput[]
+    createMany?: AlertCreateManyAuditInputEnvelope
+    set?: AlertWhereUniqueInput | AlertWhereUniqueInput[]
+    disconnect?: AlertWhereUniqueInput | AlertWhereUniqueInput[]
+    delete?: AlertWhereUniqueInput | AlertWhereUniqueInput[]
+    connect?: AlertWhereUniqueInput | AlertWhereUniqueInput[]
+    update?: AlertUpdateWithWhereUniqueWithoutAuditInput | AlertUpdateWithWhereUniqueWithoutAuditInput[]
+    updateMany?: AlertUpdateManyWithWhereWithoutAuditInput | AlertUpdateManyWithWhereWithoutAuditInput[]
+    deleteMany?: AlertScalarWhereInput | AlertScalarWhereInput[]
+  }
+
   export type CrawledPageUncheckedUpdateManyWithoutAuditNestedInput = {
     create?: XOR<CrawledPageCreateWithoutAuditInput, CrawledPageUncheckedCreateWithoutAuditInput> | CrawledPageCreateWithoutAuditInput[] | CrawledPageUncheckedCreateWithoutAuditInput[]
     connectOrCreate?: CrawledPageCreateOrConnectWithoutAuditInput | CrawledPageCreateOrConnectWithoutAuditInput[]
@@ -20429,6 +23644,20 @@ export namespace Prisma {
     delete?: ReportWhereInput | boolean
     connect?: ReportWhereUniqueInput
     update?: XOR<XOR<ReportUpdateToOneWithWhereWithoutAuditInput, ReportUpdateWithoutAuditInput>, ReportUncheckedUpdateWithoutAuditInput>
+  }
+
+  export type AlertUncheckedUpdateManyWithoutAuditNestedInput = {
+    create?: XOR<AlertCreateWithoutAuditInput, AlertUncheckedCreateWithoutAuditInput> | AlertCreateWithoutAuditInput[] | AlertUncheckedCreateWithoutAuditInput[]
+    connectOrCreate?: AlertCreateOrConnectWithoutAuditInput | AlertCreateOrConnectWithoutAuditInput[]
+    upsert?: AlertUpsertWithWhereUniqueWithoutAuditInput | AlertUpsertWithWhereUniqueWithoutAuditInput[]
+    createMany?: AlertCreateManyAuditInputEnvelope
+    set?: AlertWhereUniqueInput | AlertWhereUniqueInput[]
+    disconnect?: AlertWhereUniqueInput | AlertWhereUniqueInput[]
+    delete?: AlertWhereUniqueInput | AlertWhereUniqueInput[]
+    connect?: AlertWhereUniqueInput | AlertWhereUniqueInput[]
+    update?: AlertUpdateWithWhereUniqueWithoutAuditInput | AlertUpdateWithWhereUniqueWithoutAuditInput[]
+    updateMany?: AlertUpdateManyWithWhereWithoutAuditInput | AlertUpdateManyWithWhereWithoutAuditInput[]
+    deleteMany?: AlertScalarWhereInput | AlertScalarWhereInput[]
   }
 
   export type CrawledPageCreateh1TagsInput = {
@@ -20654,6 +23883,58 @@ export namespace Prisma {
     upsert?: AuditUpsertWithoutReportInput
     connect?: AuditWhereUniqueInput
     update?: XOR<XOR<AuditUpdateToOneWithWhereWithoutReportInput, AuditUpdateWithoutReportInput>, AuditUncheckedUpdateWithoutReportInput>
+  }
+
+  export type UserCreateNestedOneWithoutAlertsInput = {
+    create?: XOR<UserCreateWithoutAlertsInput, UserUncheckedCreateWithoutAlertsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutAlertsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type AuditCreateNestedOneWithoutAlertsInput = {
+    create?: XOR<AuditCreateWithoutAlertsInput, AuditUncheckedCreateWithoutAlertsInput>
+    connectOrCreate?: AuditCreateOrConnectWithoutAlertsInput
+    connect?: AuditWhereUniqueInput
+  }
+
+  export type EnumAlertTypeFieldUpdateOperationsInput = {
+    set?: $Enums.AlertType
+  }
+
+  export type EnumAlertSeverityFieldUpdateOperationsInput = {
+    set?: $Enums.AlertSeverity
+  }
+
+  export type UserUpdateOneRequiredWithoutAlertsNestedInput = {
+    create?: XOR<UserCreateWithoutAlertsInput, UserUncheckedCreateWithoutAlertsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutAlertsInput
+    upsert?: UserUpsertWithoutAlertsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutAlertsInput, UserUpdateWithoutAlertsInput>, UserUncheckedUpdateWithoutAlertsInput>
+  }
+
+  export type AuditUpdateOneWithoutAlertsNestedInput = {
+    create?: XOR<AuditCreateWithoutAlertsInput, AuditUncheckedCreateWithoutAlertsInput>
+    connectOrCreate?: AuditCreateOrConnectWithoutAlertsInput
+    upsert?: AuditUpsertWithoutAlertsInput
+    disconnect?: AuditWhereInput | boolean
+    delete?: AuditWhereInput | boolean
+    connect?: AuditWhereUniqueInput
+    update?: XOR<XOR<AuditUpdateToOneWithWhereWithoutAlertsInput, AuditUpdateWithoutAlertsInput>, AuditUncheckedUpdateWithoutAlertsInput>
+  }
+
+  export type UserCreateNestedOneWithoutCompetitorsInput = {
+    create?: XOR<UserCreateWithoutCompetitorsInput, UserUncheckedCreateWithoutCompetitorsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutCompetitorsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type UserUpdateOneRequiredWithoutCompetitorsNestedInput = {
+    create?: XOR<UserCreateWithoutCompetitorsInput, UserUncheckedCreateWithoutCompetitorsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutCompetitorsInput
+    upsert?: UserUpsertWithoutCompetitorsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutCompetitorsInput, UserUpdateWithoutCompetitorsInput>, UserUncheckedUpdateWithoutCompetitorsInput>
   }
 
   export type NestedStringFilter<$PrismaModel = never> = {
@@ -21033,6 +24314,40 @@ export namespace Prisma {
     _max?: NestedFloatFilter<$PrismaModel>
   }
 
+  export type NestedEnumAlertTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.AlertType | EnumAlertTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.AlertType[] | ListEnumAlertTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AlertType[] | ListEnumAlertTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumAlertTypeFilter<$PrismaModel> | $Enums.AlertType
+  }
+
+  export type NestedEnumAlertSeverityFilter<$PrismaModel = never> = {
+    equals?: $Enums.AlertSeverity | EnumAlertSeverityFieldRefInput<$PrismaModel>
+    in?: $Enums.AlertSeverity[] | ListEnumAlertSeverityFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AlertSeverity[] | ListEnumAlertSeverityFieldRefInput<$PrismaModel>
+    not?: NestedEnumAlertSeverityFilter<$PrismaModel> | $Enums.AlertSeverity
+  }
+
+  export type NestedEnumAlertTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.AlertType | EnumAlertTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.AlertType[] | ListEnumAlertTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AlertType[] | ListEnumAlertTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumAlertTypeWithAggregatesFilter<$PrismaModel> | $Enums.AlertType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumAlertTypeFilter<$PrismaModel>
+    _max?: NestedEnumAlertTypeFilter<$PrismaModel>
+  }
+
+  export type NestedEnumAlertSeverityWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.AlertSeverity | EnumAlertSeverityFieldRefInput<$PrismaModel>
+    in?: $Enums.AlertSeverity[] | ListEnumAlertSeverityFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AlertSeverity[] | ListEnumAlertSeverityFieldRefInput<$PrismaModel>
+    not?: NestedEnumAlertSeverityWithAggregatesFilter<$PrismaModel> | $Enums.AlertSeverity
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumAlertSeverityFilter<$PrismaModel>
+    _max?: NestedEnumAlertSeverityFilter<$PrismaModel>
+  }
+
   export type WebsiteCreateWithoutUserInput = {
     id?: string
     domain: string
@@ -21100,6 +24415,7 @@ export namespace Prisma {
     accessibilityIssues?: AccessibilityIssueCreateNestedManyWithoutAuditInput
     auditHistory?: AuditHistoryCreateNestedOneWithoutAuditInput
     report?: ReportCreateNestedOneWithoutAuditInput
+    alerts?: AlertCreateNestedManyWithoutAuditInput
   }
 
   export type AuditUncheckedCreateWithoutUserInput = {
@@ -21137,6 +24453,7 @@ export namespace Prisma {
     accessibilityIssues?: AccessibilityIssueUncheckedCreateNestedManyWithoutAuditInput
     auditHistory?: AuditHistoryUncheckedCreateNestedOneWithoutAuditInput
     report?: ReportUncheckedCreateNestedOneWithoutAuditInput
+    alerts?: AlertUncheckedCreateNestedManyWithoutAuditInput
   }
 
   export type AuditCreateOrConnectWithoutUserInput = {
@@ -21146,6 +24463,70 @@ export namespace Prisma {
 
   export type AuditCreateManyUserInputEnvelope = {
     data: AuditCreateManyUserInput | AuditCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type AlertCreateWithoutUserInput = {
+    id?: string
+    domain: string
+    type: $Enums.AlertType
+    severity?: $Enums.AlertSeverity
+    title: string
+    message: string
+    metricDelta?: string | null
+    isRead?: boolean
+    createdAt?: Date | string
+    audit?: AuditCreateNestedOneWithoutAlertsInput
+  }
+
+  export type AlertUncheckedCreateWithoutUserInput = {
+    id?: string
+    auditId?: string | null
+    domain: string
+    type: $Enums.AlertType
+    severity?: $Enums.AlertSeverity
+    title: string
+    message: string
+    metricDelta?: string | null
+    isRead?: boolean
+    createdAt?: Date | string
+  }
+
+  export type AlertCreateOrConnectWithoutUserInput = {
+    where: AlertWhereUniqueInput
+    create: XOR<AlertCreateWithoutUserInput, AlertUncheckedCreateWithoutUserInput>
+  }
+
+  export type AlertCreateManyUserInputEnvelope = {
+    data: AlertCreateManyUserInput | AlertCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type CompetitorCreateWithoutUserInput = {
+    id?: string
+    name: string
+    domain: string
+    primaryUrl: string
+    notes?: string | null
+    createdAt?: Date | string
+  }
+
+  export type CompetitorUncheckedCreateWithoutUserInput = {
+    id?: string
+    name: string
+    domain: string
+    primaryUrl: string
+    notes?: string | null
+    createdAt?: Date | string
+  }
+
+  export type CompetitorCreateOrConnectWithoutUserInput = {
+    where: CompetitorWhereUniqueInput
+    create: XOR<CompetitorCreateWithoutUserInput, CompetitorUncheckedCreateWithoutUserInput>
+  }
+
+  export type CompetitorCreateManyUserInputEnvelope = {
+    data: CompetitorCreateManyUserInput | CompetitorCreateManyUserInput[]
     skipDuplicates?: boolean
   }
 
@@ -21227,6 +24608,68 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"Audit"> | Date | string
   }
 
+  export type AlertUpsertWithWhereUniqueWithoutUserInput = {
+    where: AlertWhereUniqueInput
+    update: XOR<AlertUpdateWithoutUserInput, AlertUncheckedUpdateWithoutUserInput>
+    create: XOR<AlertCreateWithoutUserInput, AlertUncheckedCreateWithoutUserInput>
+  }
+
+  export type AlertUpdateWithWhereUniqueWithoutUserInput = {
+    where: AlertWhereUniqueInput
+    data: XOR<AlertUpdateWithoutUserInput, AlertUncheckedUpdateWithoutUserInput>
+  }
+
+  export type AlertUpdateManyWithWhereWithoutUserInput = {
+    where: AlertScalarWhereInput
+    data: XOR<AlertUpdateManyMutationInput, AlertUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type AlertScalarWhereInput = {
+    AND?: AlertScalarWhereInput | AlertScalarWhereInput[]
+    OR?: AlertScalarWhereInput[]
+    NOT?: AlertScalarWhereInput | AlertScalarWhereInput[]
+    id?: StringFilter<"Alert"> | string
+    userId?: StringFilter<"Alert"> | string
+    auditId?: StringNullableFilter<"Alert"> | string | null
+    domain?: StringFilter<"Alert"> | string
+    type?: EnumAlertTypeFilter<"Alert"> | $Enums.AlertType
+    severity?: EnumAlertSeverityFilter<"Alert"> | $Enums.AlertSeverity
+    title?: StringFilter<"Alert"> | string
+    message?: StringFilter<"Alert"> | string
+    metricDelta?: StringNullableFilter<"Alert"> | string | null
+    isRead?: BoolFilter<"Alert"> | boolean
+    createdAt?: DateTimeFilter<"Alert"> | Date | string
+  }
+
+  export type CompetitorUpsertWithWhereUniqueWithoutUserInput = {
+    where: CompetitorWhereUniqueInput
+    update: XOR<CompetitorUpdateWithoutUserInput, CompetitorUncheckedUpdateWithoutUserInput>
+    create: XOR<CompetitorCreateWithoutUserInput, CompetitorUncheckedCreateWithoutUserInput>
+  }
+
+  export type CompetitorUpdateWithWhereUniqueWithoutUserInput = {
+    where: CompetitorWhereUniqueInput
+    data: XOR<CompetitorUpdateWithoutUserInput, CompetitorUncheckedUpdateWithoutUserInput>
+  }
+
+  export type CompetitorUpdateManyWithWhereWithoutUserInput = {
+    where: CompetitorScalarWhereInput
+    data: XOR<CompetitorUpdateManyMutationInput, CompetitorUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type CompetitorScalarWhereInput = {
+    AND?: CompetitorScalarWhereInput | CompetitorScalarWhereInput[]
+    OR?: CompetitorScalarWhereInput[]
+    NOT?: CompetitorScalarWhereInput | CompetitorScalarWhereInput[]
+    id?: StringFilter<"Competitor"> | string
+    userId?: StringFilter<"Competitor"> | string
+    name?: StringFilter<"Competitor"> | string
+    domain?: StringFilter<"Competitor"> | string
+    primaryUrl?: StringFilter<"Competitor"> | string
+    notes?: StringNullableFilter<"Competitor"> | string | null
+    createdAt?: DateTimeFilter<"Competitor"> | Date | string
+  }
+
   export type UserCreateWithoutWebsitesInput = {
     id?: string
     email: string
@@ -21239,6 +24682,8 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     audits?: AuditCreateNestedManyWithoutUserInput
+    alerts?: AlertCreateNestedManyWithoutUserInput
+    competitors?: CompetitorCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutWebsitesInput = {
@@ -21253,6 +24698,8 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     audits?: AuditUncheckedCreateNestedManyWithoutUserInput
+    alerts?: AlertUncheckedCreateNestedManyWithoutUserInput
+    competitors?: CompetitorUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutWebsitesInput = {
@@ -21295,6 +24742,7 @@ export namespace Prisma {
     accessibilityIssues?: AccessibilityIssueCreateNestedManyWithoutAuditInput
     auditHistory?: AuditHistoryCreateNestedOneWithoutAuditInput
     report?: ReportCreateNestedOneWithoutAuditInput
+    alerts?: AlertCreateNestedManyWithoutAuditInput
   }
 
   export type AuditUncheckedCreateWithoutWebsiteInput = {
@@ -21332,6 +24780,7 @@ export namespace Prisma {
     accessibilityIssues?: AccessibilityIssueUncheckedCreateNestedManyWithoutAuditInput
     auditHistory?: AuditHistoryUncheckedCreateNestedOneWithoutAuditInput
     report?: ReportUncheckedCreateNestedOneWithoutAuditInput
+    alerts?: AlertUncheckedCreateNestedManyWithoutAuditInput
   }
 
   export type AuditCreateOrConnectWithoutWebsiteInput = {
@@ -21405,6 +24854,8 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     audits?: AuditUpdateManyWithoutUserNestedInput
+    alerts?: AlertUpdateManyWithoutUserNestedInput
+    competitors?: CompetitorUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutWebsitesInput = {
@@ -21419,6 +24870,8 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     audits?: AuditUncheckedUpdateManyWithoutUserNestedInput
+    alerts?: AlertUncheckedUpdateManyWithoutUserNestedInput
+    competitors?: CompetitorUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type AuditUpsertWithWhereUniqueWithoutWebsiteInput = {
@@ -21483,6 +24936,8 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     websites?: WebsiteCreateNestedManyWithoutUserInput
+    alerts?: AlertCreateNestedManyWithoutUserInput
+    competitors?: CompetitorCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutAuditsInput = {
@@ -21497,6 +24952,8 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     websites?: WebsiteUncheckedCreateNestedManyWithoutUserInput
+    alerts?: AlertUncheckedCreateNestedManyWithoutUserInput
+    competitors?: CompetitorUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutAuditsInput = {
@@ -21853,6 +25310,42 @@ export namespace Prisma {
     create: XOR<ReportCreateWithoutAuditInput, ReportUncheckedCreateWithoutAuditInput>
   }
 
+  export type AlertCreateWithoutAuditInput = {
+    id?: string
+    domain: string
+    type: $Enums.AlertType
+    severity?: $Enums.AlertSeverity
+    title: string
+    message: string
+    metricDelta?: string | null
+    isRead?: boolean
+    createdAt?: Date | string
+    user: UserCreateNestedOneWithoutAlertsInput
+  }
+
+  export type AlertUncheckedCreateWithoutAuditInput = {
+    id?: string
+    userId: string
+    domain: string
+    type: $Enums.AlertType
+    severity?: $Enums.AlertSeverity
+    title: string
+    message: string
+    metricDelta?: string | null
+    isRead?: boolean
+    createdAt?: Date | string
+  }
+
+  export type AlertCreateOrConnectWithoutAuditInput = {
+    where: AlertWhereUniqueInput
+    create: XOR<AlertCreateWithoutAuditInput, AlertUncheckedCreateWithoutAuditInput>
+  }
+
+  export type AlertCreateManyAuditInputEnvelope = {
+    data: AlertCreateManyAuditInput | AlertCreateManyAuditInput[]
+    skipDuplicates?: boolean
+  }
+
   export type UserUpsertWithoutAuditsInput = {
     update: XOR<UserUpdateWithoutAuditsInput, UserUncheckedUpdateWithoutAuditsInput>
     create: XOR<UserCreateWithoutAuditsInput, UserUncheckedCreateWithoutAuditsInput>
@@ -21876,6 +25369,8 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     websites?: WebsiteUpdateManyWithoutUserNestedInput
+    alerts?: AlertUpdateManyWithoutUserNestedInput
+    competitors?: CompetitorUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAuditsInput = {
@@ -21890,6 +25385,8 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     websites?: WebsiteUncheckedUpdateManyWithoutUserNestedInput
+    alerts?: AlertUncheckedUpdateManyWithoutUserNestedInput
+    competitors?: CompetitorUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type WebsiteUpsertWithoutAuditsInput = {
@@ -22215,6 +25712,22 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type AlertUpsertWithWhereUniqueWithoutAuditInput = {
+    where: AlertWhereUniqueInput
+    update: XOR<AlertUpdateWithoutAuditInput, AlertUncheckedUpdateWithoutAuditInput>
+    create: XOR<AlertCreateWithoutAuditInput, AlertUncheckedCreateWithoutAuditInput>
+  }
+
+  export type AlertUpdateWithWhereUniqueWithoutAuditInput = {
+    where: AlertWhereUniqueInput
+    data: XOR<AlertUpdateWithoutAuditInput, AlertUncheckedUpdateWithoutAuditInput>
+  }
+
+  export type AlertUpdateManyWithWhereWithoutAuditInput = {
+    where: AlertScalarWhereInput
+    data: XOR<AlertUpdateManyMutationInput, AlertUncheckedUpdateManyWithoutAuditInput>
+  }
+
   export type AuditCreateWithoutCrawledPagesInput = {
     id?: string
     targetUrl: string
@@ -22250,6 +25763,7 @@ export namespace Prisma {
     accessibilityIssues?: AccessibilityIssueCreateNestedManyWithoutAuditInput
     auditHistory?: AuditHistoryCreateNestedOneWithoutAuditInput
     report?: ReportCreateNestedOneWithoutAuditInput
+    alerts?: AlertCreateNestedManyWithoutAuditInput
   }
 
   export type AuditUncheckedCreateWithoutCrawledPagesInput = {
@@ -22287,6 +25801,7 @@ export namespace Prisma {
     accessibilityIssues?: AccessibilityIssueUncheckedCreateNestedManyWithoutAuditInput
     auditHistory?: AuditHistoryUncheckedCreateNestedOneWithoutAuditInput
     report?: ReportUncheckedCreateNestedOneWithoutAuditInput
+    alerts?: AlertUncheckedCreateNestedManyWithoutAuditInput
   }
 
   export type AuditCreateOrConnectWithoutCrawledPagesInput = {
@@ -22380,6 +25895,7 @@ export namespace Prisma {
     accessibilityIssues?: AccessibilityIssueUpdateManyWithoutAuditNestedInput
     auditHistory?: AuditHistoryUpdateOneWithoutAuditNestedInput
     report?: ReportUpdateOneWithoutAuditNestedInput
+    alerts?: AlertUpdateManyWithoutAuditNestedInput
   }
 
   export type AuditUncheckedUpdateWithoutCrawledPagesInput = {
@@ -22417,6 +25933,7 @@ export namespace Prisma {
     accessibilityIssues?: AccessibilityIssueUncheckedUpdateManyWithoutAuditNestedInput
     auditHistory?: AuditHistoryUncheckedUpdateOneWithoutAuditNestedInput
     report?: ReportUncheckedUpdateOneWithoutAuditNestedInput
+    alerts?: AlertUncheckedUpdateManyWithoutAuditNestedInput
   }
 
   export type SEOIssueUpsertWithWhereUniqueWithoutCrawledPageInput = {
@@ -22470,6 +25987,7 @@ export namespace Prisma {
     accessibilityIssues?: AccessibilityIssueCreateNestedManyWithoutAuditInput
     auditHistory?: AuditHistoryCreateNestedOneWithoutAuditInput
     report?: ReportCreateNestedOneWithoutAuditInput
+    alerts?: AlertCreateNestedManyWithoutAuditInput
   }
 
   export type AuditUncheckedCreateWithoutSeoIssuesInput = {
@@ -22507,6 +26025,7 @@ export namespace Prisma {
     accessibilityIssues?: AccessibilityIssueUncheckedCreateNestedManyWithoutAuditInput
     auditHistory?: AuditHistoryUncheckedCreateNestedOneWithoutAuditInput
     report?: ReportUncheckedCreateNestedOneWithoutAuditInput
+    alerts?: AlertUncheckedCreateNestedManyWithoutAuditInput
   }
 
   export type AuditCreateOrConnectWithoutSeoIssuesInput = {
@@ -22623,6 +26142,7 @@ export namespace Prisma {
     accessibilityIssues?: AccessibilityIssueUpdateManyWithoutAuditNestedInput
     auditHistory?: AuditHistoryUpdateOneWithoutAuditNestedInput
     report?: ReportUpdateOneWithoutAuditNestedInput
+    alerts?: AlertUpdateManyWithoutAuditNestedInput
   }
 
   export type AuditUncheckedUpdateWithoutSeoIssuesInput = {
@@ -22660,6 +26180,7 @@ export namespace Prisma {
     accessibilityIssues?: AccessibilityIssueUncheckedUpdateManyWithoutAuditNestedInput
     auditHistory?: AuditHistoryUncheckedUpdateOneWithoutAuditNestedInput
     report?: ReportUncheckedUpdateOneWithoutAuditNestedInput
+    alerts?: AlertUncheckedUpdateManyWithoutAuditNestedInput
   }
 
   export type CrawledPageUpsertWithoutSeoIssuesInput = {
@@ -22766,6 +26287,7 @@ export namespace Prisma {
     accessibilityIssues?: AccessibilityIssueCreateNestedManyWithoutAuditInput
     auditHistory?: AuditHistoryCreateNestedOneWithoutAuditInput
     report?: ReportCreateNestedOneWithoutAuditInput
+    alerts?: AlertCreateNestedManyWithoutAuditInput
   }
 
   export type AuditUncheckedCreateWithoutBrokenLinksInput = {
@@ -22803,6 +26325,7 @@ export namespace Prisma {
     accessibilityIssues?: AccessibilityIssueUncheckedCreateNestedManyWithoutAuditInput
     auditHistory?: AuditHistoryUncheckedCreateNestedOneWithoutAuditInput
     report?: ReportUncheckedCreateNestedOneWithoutAuditInput
+    alerts?: AlertUncheckedCreateNestedManyWithoutAuditInput
   }
 
   export type AuditCreateOrConnectWithoutBrokenLinksInput = {
@@ -22856,6 +26379,7 @@ export namespace Prisma {
     accessibilityIssues?: AccessibilityIssueUpdateManyWithoutAuditNestedInput
     auditHistory?: AuditHistoryUpdateOneWithoutAuditNestedInput
     report?: ReportUpdateOneWithoutAuditNestedInput
+    alerts?: AlertUpdateManyWithoutAuditNestedInput
   }
 
   export type AuditUncheckedUpdateWithoutBrokenLinksInput = {
@@ -22893,6 +26417,7 @@ export namespace Prisma {
     accessibilityIssues?: AccessibilityIssueUncheckedUpdateManyWithoutAuditNestedInput
     auditHistory?: AuditHistoryUncheckedUpdateOneWithoutAuditNestedInput
     report?: ReportUncheckedUpdateOneWithoutAuditNestedInput
+    alerts?: AlertUncheckedUpdateManyWithoutAuditNestedInput
   }
 
   export type AuditCreateWithoutPerformanceResultsInput = {
@@ -22930,6 +26455,7 @@ export namespace Prisma {
     accessibilityIssues?: AccessibilityIssueCreateNestedManyWithoutAuditInput
     auditHistory?: AuditHistoryCreateNestedOneWithoutAuditInput
     report?: ReportCreateNestedOneWithoutAuditInput
+    alerts?: AlertCreateNestedManyWithoutAuditInput
   }
 
   export type AuditUncheckedCreateWithoutPerformanceResultsInput = {
@@ -22967,6 +26493,7 @@ export namespace Prisma {
     accessibilityIssues?: AccessibilityIssueUncheckedCreateNestedManyWithoutAuditInput
     auditHistory?: AuditHistoryUncheckedCreateNestedOneWithoutAuditInput
     report?: ReportUncheckedCreateNestedOneWithoutAuditInput
+    alerts?: AlertUncheckedCreateNestedManyWithoutAuditInput
   }
 
   export type AuditCreateOrConnectWithoutPerformanceResultsInput = {
@@ -23020,6 +26547,7 @@ export namespace Prisma {
     accessibilityIssues?: AccessibilityIssueUpdateManyWithoutAuditNestedInput
     auditHistory?: AuditHistoryUpdateOneWithoutAuditNestedInput
     report?: ReportUpdateOneWithoutAuditNestedInput
+    alerts?: AlertUpdateManyWithoutAuditNestedInput
   }
 
   export type AuditUncheckedUpdateWithoutPerformanceResultsInput = {
@@ -23057,6 +26585,7 @@ export namespace Prisma {
     accessibilityIssues?: AccessibilityIssueUncheckedUpdateManyWithoutAuditNestedInput
     auditHistory?: AuditHistoryUncheckedUpdateOneWithoutAuditNestedInput
     report?: ReportUncheckedUpdateOneWithoutAuditNestedInput
+    alerts?: AlertUncheckedUpdateManyWithoutAuditNestedInput
   }
 
   export type AuditCreateWithoutTechnicalSeoResultsInput = {
@@ -23094,6 +26623,7 @@ export namespace Prisma {
     accessibilityIssues?: AccessibilityIssueCreateNestedManyWithoutAuditInput
     auditHistory?: AuditHistoryCreateNestedOneWithoutAuditInput
     report?: ReportCreateNestedOneWithoutAuditInput
+    alerts?: AlertCreateNestedManyWithoutAuditInput
   }
 
   export type AuditUncheckedCreateWithoutTechnicalSeoResultsInput = {
@@ -23131,6 +26661,7 @@ export namespace Prisma {
     accessibilityIssues?: AccessibilityIssueUncheckedCreateNestedManyWithoutAuditInput
     auditHistory?: AuditHistoryUncheckedCreateNestedOneWithoutAuditInput
     report?: ReportUncheckedCreateNestedOneWithoutAuditInput
+    alerts?: AlertUncheckedCreateNestedManyWithoutAuditInput
   }
 
   export type AuditCreateOrConnectWithoutTechnicalSeoResultsInput = {
@@ -23184,6 +26715,7 @@ export namespace Prisma {
     accessibilityIssues?: AccessibilityIssueUpdateManyWithoutAuditNestedInput
     auditHistory?: AuditHistoryUpdateOneWithoutAuditNestedInput
     report?: ReportUpdateOneWithoutAuditNestedInput
+    alerts?: AlertUpdateManyWithoutAuditNestedInput
   }
 
   export type AuditUncheckedUpdateWithoutTechnicalSeoResultsInput = {
@@ -23221,6 +26753,7 @@ export namespace Prisma {
     accessibilityIssues?: AccessibilityIssueUncheckedUpdateManyWithoutAuditNestedInput
     auditHistory?: AuditHistoryUncheckedUpdateOneWithoutAuditNestedInput
     report?: ReportUncheckedUpdateOneWithoutAuditNestedInput
+    alerts?: AlertUncheckedUpdateManyWithoutAuditNestedInput
   }
 
   export type AuditCreateWithoutAccessibilityIssuesInput = {
@@ -23258,6 +26791,7 @@ export namespace Prisma {
     technicalSeoResults?: TechnicalSEOResultCreateNestedManyWithoutAuditInput
     auditHistory?: AuditHistoryCreateNestedOneWithoutAuditInput
     report?: ReportCreateNestedOneWithoutAuditInput
+    alerts?: AlertCreateNestedManyWithoutAuditInput
   }
 
   export type AuditUncheckedCreateWithoutAccessibilityIssuesInput = {
@@ -23295,6 +26829,7 @@ export namespace Prisma {
     technicalSeoResults?: TechnicalSEOResultUncheckedCreateNestedManyWithoutAuditInput
     auditHistory?: AuditHistoryUncheckedCreateNestedOneWithoutAuditInput
     report?: ReportUncheckedCreateNestedOneWithoutAuditInput
+    alerts?: AlertUncheckedCreateNestedManyWithoutAuditInput
   }
 
   export type AuditCreateOrConnectWithoutAccessibilityIssuesInput = {
@@ -23348,6 +26883,7 @@ export namespace Prisma {
     technicalSeoResults?: TechnicalSEOResultUpdateManyWithoutAuditNestedInput
     auditHistory?: AuditHistoryUpdateOneWithoutAuditNestedInput
     report?: ReportUpdateOneWithoutAuditNestedInput
+    alerts?: AlertUpdateManyWithoutAuditNestedInput
   }
 
   export type AuditUncheckedUpdateWithoutAccessibilityIssuesInput = {
@@ -23385,6 +26921,7 @@ export namespace Prisma {
     technicalSeoResults?: TechnicalSEOResultUncheckedUpdateManyWithoutAuditNestedInput
     auditHistory?: AuditHistoryUncheckedUpdateOneWithoutAuditNestedInput
     report?: ReportUncheckedUpdateOneWithoutAuditNestedInput
+    alerts?: AlertUncheckedUpdateManyWithoutAuditNestedInput
   }
 
   export type WebsiteCreateWithoutAuditHistoriesInput = {
@@ -23449,6 +26986,7 @@ export namespace Prisma {
     technicalSeoResults?: TechnicalSEOResultCreateNestedManyWithoutAuditInput
     accessibilityIssues?: AccessibilityIssueCreateNestedManyWithoutAuditInput
     report?: ReportCreateNestedOneWithoutAuditInput
+    alerts?: AlertCreateNestedManyWithoutAuditInput
   }
 
   export type AuditUncheckedCreateWithoutAuditHistoryInput = {
@@ -23486,6 +27024,7 @@ export namespace Prisma {
     technicalSeoResults?: TechnicalSEOResultUncheckedCreateNestedManyWithoutAuditInput
     accessibilityIssues?: AccessibilityIssueUncheckedCreateNestedManyWithoutAuditInput
     report?: ReportUncheckedCreateNestedOneWithoutAuditInput
+    alerts?: AlertUncheckedCreateNestedManyWithoutAuditInput
   }
 
   export type AuditCreateOrConnectWithoutAuditHistoryInput = {
@@ -23572,6 +27111,7 @@ export namespace Prisma {
     technicalSeoResults?: TechnicalSEOResultUpdateManyWithoutAuditNestedInput
     accessibilityIssues?: AccessibilityIssueUpdateManyWithoutAuditNestedInput
     report?: ReportUpdateOneWithoutAuditNestedInput
+    alerts?: AlertUpdateManyWithoutAuditNestedInput
   }
 
   export type AuditUncheckedUpdateWithoutAuditHistoryInput = {
@@ -23609,6 +27149,7 @@ export namespace Prisma {
     technicalSeoResults?: TechnicalSEOResultUncheckedUpdateManyWithoutAuditNestedInput
     accessibilityIssues?: AccessibilityIssueUncheckedUpdateManyWithoutAuditNestedInput
     report?: ReportUncheckedUpdateOneWithoutAuditNestedInput
+    alerts?: AlertUncheckedUpdateManyWithoutAuditNestedInput
   }
 
   export type AuditCreateWithoutReportInput = {
@@ -23646,6 +27187,7 @@ export namespace Prisma {
     technicalSeoResults?: TechnicalSEOResultCreateNestedManyWithoutAuditInput
     accessibilityIssues?: AccessibilityIssueCreateNestedManyWithoutAuditInput
     auditHistory?: AuditHistoryCreateNestedOneWithoutAuditInput
+    alerts?: AlertCreateNestedManyWithoutAuditInput
   }
 
   export type AuditUncheckedCreateWithoutReportInput = {
@@ -23683,6 +27225,7 @@ export namespace Prisma {
     technicalSeoResults?: TechnicalSEOResultUncheckedCreateNestedManyWithoutAuditInput
     accessibilityIssues?: AccessibilityIssueUncheckedCreateNestedManyWithoutAuditInput
     auditHistory?: AuditHistoryUncheckedCreateNestedOneWithoutAuditInput
+    alerts?: AlertUncheckedCreateNestedManyWithoutAuditInput
   }
 
   export type AuditCreateOrConnectWithoutReportInput = {
@@ -23736,6 +27279,7 @@ export namespace Prisma {
     technicalSeoResults?: TechnicalSEOResultUpdateManyWithoutAuditNestedInput
     accessibilityIssues?: AccessibilityIssueUpdateManyWithoutAuditNestedInput
     auditHistory?: AuditHistoryUpdateOneWithoutAuditNestedInput
+    alerts?: AlertUpdateManyWithoutAuditNestedInput
   }
 
   export type AuditUncheckedUpdateWithoutReportInput = {
@@ -23773,6 +27317,335 @@ export namespace Prisma {
     technicalSeoResults?: TechnicalSEOResultUncheckedUpdateManyWithoutAuditNestedInput
     accessibilityIssues?: AccessibilityIssueUncheckedUpdateManyWithoutAuditNestedInput
     auditHistory?: AuditHistoryUncheckedUpdateOneWithoutAuditNestedInput
+    alerts?: AlertUncheckedUpdateManyWithoutAuditNestedInput
+  }
+
+  export type UserCreateWithoutAlertsInput = {
+    id?: string
+    email: string
+    passwordHash: string
+    fullName: string
+    companyName?: string | null
+    agencyLogoUrl?: string | null
+    brandPrimaryColor?: string
+    reportFooterText?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    websites?: WebsiteCreateNestedManyWithoutUserInput
+    audits?: AuditCreateNestedManyWithoutUserInput
+    competitors?: CompetitorCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutAlertsInput = {
+    id?: string
+    email: string
+    passwordHash: string
+    fullName: string
+    companyName?: string | null
+    agencyLogoUrl?: string | null
+    brandPrimaryColor?: string
+    reportFooterText?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    websites?: WebsiteUncheckedCreateNestedManyWithoutUserInput
+    audits?: AuditUncheckedCreateNestedManyWithoutUserInput
+    competitors?: CompetitorUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutAlertsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutAlertsInput, UserUncheckedCreateWithoutAlertsInput>
+  }
+
+  export type AuditCreateWithoutAlertsInput = {
+    id?: string
+    targetUrl: string
+    status?: $Enums.AuditStatus
+    progress?: number
+    currentStage?: string
+    errorMessage?: string | null
+    maxPages?: number
+    maxDepth?: number
+    pagesDiscovered?: number
+    pagesCrawled?: number
+    crawlDurationMs?: number | null
+    overallScore?: number | null
+    seoScore?: number | null
+    performanceScore?: number | null
+    technicalSeoScore?: number | null
+    accessibilityScore?: number | null
+    linkHealthScore?: number | null
+    criticalIssuesCount?: number
+    highIssuesCount?: number
+    mediumIssuesCount?: number
+    lowIssuesCount?: number
+    startedAt?: Date | string | null
+    completedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutAuditsInput
+    website: WebsiteCreateNestedOneWithoutAuditsInput
+    crawledPages?: CrawledPageCreateNestedManyWithoutAuditInput
+    seoIssues?: SEOIssueCreateNestedManyWithoutAuditInput
+    brokenLinks?: BrokenLinkCreateNestedManyWithoutAuditInput
+    performanceResults?: PerformanceResultCreateNestedManyWithoutAuditInput
+    technicalSeoResults?: TechnicalSEOResultCreateNestedManyWithoutAuditInput
+    accessibilityIssues?: AccessibilityIssueCreateNestedManyWithoutAuditInput
+    auditHistory?: AuditHistoryCreateNestedOneWithoutAuditInput
+    report?: ReportCreateNestedOneWithoutAuditInput
+  }
+
+  export type AuditUncheckedCreateWithoutAlertsInput = {
+    id?: string
+    userId: string
+    websiteId: string
+    targetUrl: string
+    status?: $Enums.AuditStatus
+    progress?: number
+    currentStage?: string
+    errorMessage?: string | null
+    maxPages?: number
+    maxDepth?: number
+    pagesDiscovered?: number
+    pagesCrawled?: number
+    crawlDurationMs?: number | null
+    overallScore?: number | null
+    seoScore?: number | null
+    performanceScore?: number | null
+    technicalSeoScore?: number | null
+    accessibilityScore?: number | null
+    linkHealthScore?: number | null
+    criticalIssuesCount?: number
+    highIssuesCount?: number
+    mediumIssuesCount?: number
+    lowIssuesCount?: number
+    startedAt?: Date | string | null
+    completedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    crawledPages?: CrawledPageUncheckedCreateNestedManyWithoutAuditInput
+    seoIssues?: SEOIssueUncheckedCreateNestedManyWithoutAuditInput
+    brokenLinks?: BrokenLinkUncheckedCreateNestedManyWithoutAuditInput
+    performanceResults?: PerformanceResultUncheckedCreateNestedManyWithoutAuditInput
+    technicalSeoResults?: TechnicalSEOResultUncheckedCreateNestedManyWithoutAuditInput
+    accessibilityIssues?: AccessibilityIssueUncheckedCreateNestedManyWithoutAuditInput
+    auditHistory?: AuditHistoryUncheckedCreateNestedOneWithoutAuditInput
+    report?: ReportUncheckedCreateNestedOneWithoutAuditInput
+  }
+
+  export type AuditCreateOrConnectWithoutAlertsInput = {
+    where: AuditWhereUniqueInput
+    create: XOR<AuditCreateWithoutAlertsInput, AuditUncheckedCreateWithoutAlertsInput>
+  }
+
+  export type UserUpsertWithoutAlertsInput = {
+    update: XOR<UserUpdateWithoutAlertsInput, UserUncheckedUpdateWithoutAlertsInput>
+    create: XOR<UserCreateWithoutAlertsInput, UserUncheckedCreateWithoutAlertsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutAlertsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutAlertsInput, UserUncheckedUpdateWithoutAlertsInput>
+  }
+
+  export type UserUpdateWithoutAlertsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    passwordHash?: StringFieldUpdateOperationsInput | string
+    fullName?: StringFieldUpdateOperationsInput | string
+    companyName?: NullableStringFieldUpdateOperationsInput | string | null
+    agencyLogoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    brandPrimaryColor?: StringFieldUpdateOperationsInput | string
+    reportFooterText?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    websites?: WebsiteUpdateManyWithoutUserNestedInput
+    audits?: AuditUpdateManyWithoutUserNestedInput
+    competitors?: CompetitorUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutAlertsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    passwordHash?: StringFieldUpdateOperationsInput | string
+    fullName?: StringFieldUpdateOperationsInput | string
+    companyName?: NullableStringFieldUpdateOperationsInput | string | null
+    agencyLogoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    brandPrimaryColor?: StringFieldUpdateOperationsInput | string
+    reportFooterText?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    websites?: WebsiteUncheckedUpdateManyWithoutUserNestedInput
+    audits?: AuditUncheckedUpdateManyWithoutUserNestedInput
+    competitors?: CompetitorUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type AuditUpsertWithoutAlertsInput = {
+    update: XOR<AuditUpdateWithoutAlertsInput, AuditUncheckedUpdateWithoutAlertsInput>
+    create: XOR<AuditCreateWithoutAlertsInput, AuditUncheckedCreateWithoutAlertsInput>
+    where?: AuditWhereInput
+  }
+
+  export type AuditUpdateToOneWithWhereWithoutAlertsInput = {
+    where?: AuditWhereInput
+    data: XOR<AuditUpdateWithoutAlertsInput, AuditUncheckedUpdateWithoutAlertsInput>
+  }
+
+  export type AuditUpdateWithoutAlertsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    targetUrl?: StringFieldUpdateOperationsInput | string
+    status?: EnumAuditStatusFieldUpdateOperationsInput | $Enums.AuditStatus
+    progress?: IntFieldUpdateOperationsInput | number
+    currentStage?: StringFieldUpdateOperationsInput | string
+    errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    maxPages?: IntFieldUpdateOperationsInput | number
+    maxDepth?: IntFieldUpdateOperationsInput | number
+    pagesDiscovered?: IntFieldUpdateOperationsInput | number
+    pagesCrawled?: IntFieldUpdateOperationsInput | number
+    crawlDurationMs?: NullableIntFieldUpdateOperationsInput | number | null
+    overallScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    seoScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    performanceScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    technicalSeoScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    accessibilityScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    linkHealthScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    criticalIssuesCount?: IntFieldUpdateOperationsInput | number
+    highIssuesCount?: IntFieldUpdateOperationsInput | number
+    mediumIssuesCount?: IntFieldUpdateOperationsInput | number
+    lowIssuesCount?: IntFieldUpdateOperationsInput | number
+    startedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutAuditsNestedInput
+    website?: WebsiteUpdateOneRequiredWithoutAuditsNestedInput
+    crawledPages?: CrawledPageUpdateManyWithoutAuditNestedInput
+    seoIssues?: SEOIssueUpdateManyWithoutAuditNestedInput
+    brokenLinks?: BrokenLinkUpdateManyWithoutAuditNestedInput
+    performanceResults?: PerformanceResultUpdateManyWithoutAuditNestedInput
+    technicalSeoResults?: TechnicalSEOResultUpdateManyWithoutAuditNestedInput
+    accessibilityIssues?: AccessibilityIssueUpdateManyWithoutAuditNestedInput
+    auditHistory?: AuditHistoryUpdateOneWithoutAuditNestedInput
+    report?: ReportUpdateOneWithoutAuditNestedInput
+  }
+
+  export type AuditUncheckedUpdateWithoutAlertsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    websiteId?: StringFieldUpdateOperationsInput | string
+    targetUrl?: StringFieldUpdateOperationsInput | string
+    status?: EnumAuditStatusFieldUpdateOperationsInput | $Enums.AuditStatus
+    progress?: IntFieldUpdateOperationsInput | number
+    currentStage?: StringFieldUpdateOperationsInput | string
+    errorMessage?: NullableStringFieldUpdateOperationsInput | string | null
+    maxPages?: IntFieldUpdateOperationsInput | number
+    maxDepth?: IntFieldUpdateOperationsInput | number
+    pagesDiscovered?: IntFieldUpdateOperationsInput | number
+    pagesCrawled?: IntFieldUpdateOperationsInput | number
+    crawlDurationMs?: NullableIntFieldUpdateOperationsInput | number | null
+    overallScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    seoScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    performanceScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    technicalSeoScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    accessibilityScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    linkHealthScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    criticalIssuesCount?: IntFieldUpdateOperationsInput | number
+    highIssuesCount?: IntFieldUpdateOperationsInput | number
+    mediumIssuesCount?: IntFieldUpdateOperationsInput | number
+    lowIssuesCount?: IntFieldUpdateOperationsInput | number
+    startedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    crawledPages?: CrawledPageUncheckedUpdateManyWithoutAuditNestedInput
+    seoIssues?: SEOIssueUncheckedUpdateManyWithoutAuditNestedInput
+    brokenLinks?: BrokenLinkUncheckedUpdateManyWithoutAuditNestedInput
+    performanceResults?: PerformanceResultUncheckedUpdateManyWithoutAuditNestedInput
+    technicalSeoResults?: TechnicalSEOResultUncheckedUpdateManyWithoutAuditNestedInput
+    accessibilityIssues?: AccessibilityIssueUncheckedUpdateManyWithoutAuditNestedInput
+    auditHistory?: AuditHistoryUncheckedUpdateOneWithoutAuditNestedInput
+    report?: ReportUncheckedUpdateOneWithoutAuditNestedInput
+  }
+
+  export type UserCreateWithoutCompetitorsInput = {
+    id?: string
+    email: string
+    passwordHash: string
+    fullName: string
+    companyName?: string | null
+    agencyLogoUrl?: string | null
+    brandPrimaryColor?: string
+    reportFooterText?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    websites?: WebsiteCreateNestedManyWithoutUserInput
+    audits?: AuditCreateNestedManyWithoutUserInput
+    alerts?: AlertCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutCompetitorsInput = {
+    id?: string
+    email: string
+    passwordHash: string
+    fullName: string
+    companyName?: string | null
+    agencyLogoUrl?: string | null
+    brandPrimaryColor?: string
+    reportFooterText?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    websites?: WebsiteUncheckedCreateNestedManyWithoutUserInput
+    audits?: AuditUncheckedCreateNestedManyWithoutUserInput
+    alerts?: AlertUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutCompetitorsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutCompetitorsInput, UserUncheckedCreateWithoutCompetitorsInput>
+  }
+
+  export type UserUpsertWithoutCompetitorsInput = {
+    update: XOR<UserUpdateWithoutCompetitorsInput, UserUncheckedUpdateWithoutCompetitorsInput>
+    create: XOR<UserCreateWithoutCompetitorsInput, UserUncheckedCreateWithoutCompetitorsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutCompetitorsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutCompetitorsInput, UserUncheckedUpdateWithoutCompetitorsInput>
+  }
+
+  export type UserUpdateWithoutCompetitorsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    passwordHash?: StringFieldUpdateOperationsInput | string
+    fullName?: StringFieldUpdateOperationsInput | string
+    companyName?: NullableStringFieldUpdateOperationsInput | string | null
+    agencyLogoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    brandPrimaryColor?: StringFieldUpdateOperationsInput | string
+    reportFooterText?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    websites?: WebsiteUpdateManyWithoutUserNestedInput
+    audits?: AuditUpdateManyWithoutUserNestedInput
+    alerts?: AlertUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutCompetitorsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    passwordHash?: StringFieldUpdateOperationsInput | string
+    fullName?: StringFieldUpdateOperationsInput | string
+    companyName?: NullableStringFieldUpdateOperationsInput | string | null
+    agencyLogoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    brandPrimaryColor?: StringFieldUpdateOperationsInput | string
+    reportFooterText?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    websites?: WebsiteUncheckedUpdateManyWithoutUserNestedInput
+    audits?: AuditUncheckedUpdateManyWithoutUserNestedInput
+    alerts?: AlertUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type WebsiteCreateManyUserInput = {
@@ -23811,6 +27684,28 @@ export namespace Prisma {
     completedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+  }
+
+  export type AlertCreateManyUserInput = {
+    id?: string
+    auditId?: string | null
+    domain: string
+    type: $Enums.AlertType
+    severity?: $Enums.AlertSeverity
+    title: string
+    message: string
+    metricDelta?: string | null
+    isRead?: boolean
+    createdAt?: Date | string
+  }
+
+  export type CompetitorCreateManyUserInput = {
+    id?: string
+    name: string
+    domain: string
+    primaryUrl: string
+    notes?: string | null
+    createdAt?: Date | string
   }
 
   export type WebsiteUpdateWithoutUserInput = {
@@ -23879,6 +27774,7 @@ export namespace Prisma {
     accessibilityIssues?: AccessibilityIssueUpdateManyWithoutAuditNestedInput
     auditHistory?: AuditHistoryUpdateOneWithoutAuditNestedInput
     report?: ReportUpdateOneWithoutAuditNestedInput
+    alerts?: AlertUpdateManyWithoutAuditNestedInput
   }
 
   export type AuditUncheckedUpdateWithoutUserInput = {
@@ -23916,6 +27812,7 @@ export namespace Prisma {
     accessibilityIssues?: AccessibilityIssueUncheckedUpdateManyWithoutAuditNestedInput
     auditHistory?: AuditHistoryUncheckedUpdateOneWithoutAuditNestedInput
     report?: ReportUncheckedUpdateOneWithoutAuditNestedInput
+    alerts?: AlertUncheckedUpdateManyWithoutAuditNestedInput
   }
 
   export type AuditUncheckedUpdateManyWithoutUserInput = {
@@ -23945,6 +27842,72 @@ export namespace Prisma {
     completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AlertUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    domain?: StringFieldUpdateOperationsInput | string
+    type?: EnumAlertTypeFieldUpdateOperationsInput | $Enums.AlertType
+    severity?: EnumAlertSeverityFieldUpdateOperationsInput | $Enums.AlertSeverity
+    title?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+    metricDelta?: NullableStringFieldUpdateOperationsInput | string | null
+    isRead?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    audit?: AuditUpdateOneWithoutAlertsNestedInput
+  }
+
+  export type AlertUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    auditId?: NullableStringFieldUpdateOperationsInput | string | null
+    domain?: StringFieldUpdateOperationsInput | string
+    type?: EnumAlertTypeFieldUpdateOperationsInput | $Enums.AlertType
+    severity?: EnumAlertSeverityFieldUpdateOperationsInput | $Enums.AlertSeverity
+    title?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+    metricDelta?: NullableStringFieldUpdateOperationsInput | string | null
+    isRead?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AlertUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    auditId?: NullableStringFieldUpdateOperationsInput | string | null
+    domain?: StringFieldUpdateOperationsInput | string
+    type?: EnumAlertTypeFieldUpdateOperationsInput | $Enums.AlertType
+    severity?: EnumAlertSeverityFieldUpdateOperationsInput | $Enums.AlertSeverity
+    title?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+    metricDelta?: NullableStringFieldUpdateOperationsInput | string | null
+    isRead?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CompetitorUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    domain?: StringFieldUpdateOperationsInput | string
+    primaryUrl?: StringFieldUpdateOperationsInput | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CompetitorUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    domain?: StringFieldUpdateOperationsInput | string
+    primaryUrl?: StringFieldUpdateOperationsInput | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CompetitorUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    domain?: StringFieldUpdateOperationsInput | string
+    primaryUrl?: StringFieldUpdateOperationsInput | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type AuditCreateManyWebsiteInput = {
@@ -24025,6 +27988,7 @@ export namespace Prisma {
     accessibilityIssues?: AccessibilityIssueUpdateManyWithoutAuditNestedInput
     auditHistory?: AuditHistoryUpdateOneWithoutAuditNestedInput
     report?: ReportUpdateOneWithoutAuditNestedInput
+    alerts?: AlertUpdateManyWithoutAuditNestedInput
   }
 
   export type AuditUncheckedUpdateWithoutWebsiteInput = {
@@ -24062,6 +28026,7 @@ export namespace Prisma {
     accessibilityIssues?: AccessibilityIssueUncheckedUpdateManyWithoutAuditNestedInput
     auditHistory?: AuditHistoryUncheckedUpdateOneWithoutAuditNestedInput
     report?: ReportUncheckedUpdateOneWithoutAuditNestedInput
+    alerts?: AlertUncheckedUpdateManyWithoutAuditNestedInput
   }
 
   export type AuditUncheckedUpdateManyWithoutWebsiteInput = {
@@ -24234,6 +28199,19 @@ export namespace Prisma {
     affectedElements: JsonNullValueInput | InputJsonValue
     nodesCount?: number
     recommendation: string
+    createdAt?: Date | string
+  }
+
+  export type AlertCreateManyAuditInput = {
+    id?: string
+    userId: string
+    domain: string
+    type: $Enums.AlertType
+    severity?: $Enums.AlertSeverity
+    title: string
+    message: string
+    metricDelta?: string | null
+    isRead?: boolean
     createdAt?: Date | string
   }
 
@@ -24542,6 +28520,45 @@ export namespace Prisma {
     affectedElements?: JsonNullValueInput | InputJsonValue
     nodesCount?: IntFieldUpdateOperationsInput | number
     recommendation?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AlertUpdateWithoutAuditInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    domain?: StringFieldUpdateOperationsInput | string
+    type?: EnumAlertTypeFieldUpdateOperationsInput | $Enums.AlertType
+    severity?: EnumAlertSeverityFieldUpdateOperationsInput | $Enums.AlertSeverity
+    title?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+    metricDelta?: NullableStringFieldUpdateOperationsInput | string | null
+    isRead?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutAlertsNestedInput
+  }
+
+  export type AlertUncheckedUpdateWithoutAuditInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    domain?: StringFieldUpdateOperationsInput | string
+    type?: EnumAlertTypeFieldUpdateOperationsInput | $Enums.AlertType
+    severity?: EnumAlertSeverityFieldUpdateOperationsInput | $Enums.AlertSeverity
+    title?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+    metricDelta?: NullableStringFieldUpdateOperationsInput | string | null
+    isRead?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AlertUncheckedUpdateManyWithoutAuditInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    domain?: StringFieldUpdateOperationsInput | string
+    type?: EnumAlertTypeFieldUpdateOperationsInput | $Enums.AlertType
+    severity?: EnumAlertSeverityFieldUpdateOperationsInput | $Enums.AlertSeverity
+    title?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+    metricDelta?: NullableStringFieldUpdateOperationsInput | string | null
+    isRead?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
