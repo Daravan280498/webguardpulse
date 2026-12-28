@@ -18,7 +18,7 @@ import { AuditHistoryPage } from './pages/AuditHistoryPage';
 import { ReportPage } from './pages/ReportPage';
 import { SharedReportPage } from './pages/SharedReportPage';
 import { SettingsPage } from './pages/SettingsPage';
-import  AlertsPage  from './pages/AlertsPage'
+import AlertsPage from './pages/AlertsPage';
 import CompetitorsPage from './pages/CompetitorsPage';
 
 export function App() {
@@ -30,9 +30,6 @@ export function App() {
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/shared-report/:shareToken" element={<SharedReportPage />} />
-          <Route path="alerts" element={<AlertsPage/>} />
-          <Route path="competitors" element={<CompetitorsPage />} />
-          
 
           <Route
             path="/dashboard"
@@ -52,8 +49,9 @@ export function App() {
             <Route path="images" element={<ImageOptimizerPage />} />
             <Route path="history" element={<AuditHistoryPage />} />
             <Route path="reports" element={<ReportPage />} />
+            <Route path="alerts" element={<AlertsPage />} />
+            <Route path="competitors" element={<CompetitorsPage />} />
             <Route path="settings" element={<SettingsPage />} />
-            
           </Route>
 
           <Route path="*" element={<Navigate to="/" replace />} />
