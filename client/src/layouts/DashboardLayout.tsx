@@ -20,6 +20,7 @@ import {
   Bell,
   Users,
    FileSearch,
+   Plug,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { BRANDING } from '../config/branding';
@@ -40,6 +41,7 @@ const NAV_ITEMS = [
   { label: 'Alerts', path: '/dashboard/alerts', icon: Bell },
   { label: 'Competitors', path: '/dashboard/competitors', icon: Users },
   { label: 'Content Explorer', path: '/dashboard/content-explorer', icon: FileSearch },
+  { label: 'Integrations', path: '/dashboard/integrations', icon: Plug }
 ];
 
 export const DashboardLayout: React.FC = () => {

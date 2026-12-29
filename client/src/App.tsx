@@ -21,6 +21,8 @@ import { SettingsPage } from './pages/SettingsPage';
 import AlertsPage from './pages/AlertsPage';
 import CompetitorsPage from './pages/CompetitorsPage';
 import ContentExplorerPage from './pages/ContentExplorerPage';
+import IntegrationsPage from './pages/IntegrationsPage';
+
 export function App() {
   return (
     <AuthProvider>
@@ -30,6 +32,7 @@ export function App() {
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/shared-report/:shareToken" element={<SharedReportPage />} />
+            <Route path="integrations" element={<IntegrationsPage/>} />
 
           <Route
             path="/dashboard"
