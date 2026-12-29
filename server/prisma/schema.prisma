@@ -52,10 +52,11 @@ model User {
   createdAt         DateTime @default(now())
   updatedAt         DateTime @updatedAt
 
-  websites    Website[]
-  audits      Audit[]
-  alerts      Alert[]
-  competitors Competitor[]
+  websites            Website[]
+  audits              Audit[]
+  alerts              Alert[]
+  competitors         Competitor[]
+  webhookIntegrations WebhookIntegration[]
 
   @@index([email])
 }
@@ -349,5 +350,25 @@ model Competitor {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@unique([userId, domain])
+  @@index([userId, createdAt])
+}
+
+enum WebhookProvider {
+  SLACK
+  DISCORD
+  CUSTOM
+}
+
+model WebhookIntegration {
+  id        String          @id @default(uuid())
+  userId    String
+  name      String
+  provider  WebhookProvider @default(SLACK)
+  url       String
+  isActive  Boolean         @default(true)
+  createdAt DateTime        @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
   @@index([userId, createdAt])
 }

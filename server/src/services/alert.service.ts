@@ -1,6 +1,7 @@
 import { AlertSeverity, AlertType } from '../generated/prisma';
 import { prisma } from '../config/prisma';
 
+
 function getDomain(rawUrl: string): string {
   try {
     return new URL(rawUrl).hostname.replace(/^www\./, '');

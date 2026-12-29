@@ -78,6 +78,11 @@ export type Alert = $Result.DefaultSelection<Prisma.$AlertPayload>
  * 
  */
 export type Competitor = $Result.DefaultSelection<Prisma.$CompetitorPayload>
+/**
+ * Model WebhookIntegration
+ * 
+ */
+export type WebhookIntegration = $Result.DefaultSelection<Prisma.$WebhookIntegrationPayload>
 
 /**
  * Enums
@@ -150,6 +155,15 @@ export const AlertType: {
 
 export type AlertType = (typeof AlertType)[keyof typeof AlertType]
 
+
+export const WebhookProvider: {
+  SLACK: 'SLACK',
+  DISCORD: 'DISCORD',
+  CUSTOM: 'CUSTOM'
+};
+
+export type WebhookProvider = (typeof WebhookProvider)[keyof typeof WebhookProvider]
+
 }
 
 export type AuditStatus = $Enums.AuditStatus
@@ -179,6 +193,10 @@ export const AlertSeverity: typeof $Enums.AlertSeverity
 export type AlertType = $Enums.AlertType
 
 export const AlertType: typeof $Enums.AlertType
+
+export type WebhookProvider = $Enums.WebhookProvider
+
+export const WebhookProvider: typeof $Enums.WebhookProvider
 
 /**
  * ##  Prisma Client ʲˢ
@@ -427,6 +445,16 @@ export class PrismaClient<
     * ```
     */
   get competitor(): Prisma.CompetitorDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.webhookIntegration`: Exposes CRUD operations for the **WebhookIntegration** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more WebhookIntegrations
+    * const webhookIntegrations = await prisma.webhookIntegration.findMany()
+    * ```
+    */
+  get webhookIntegration(): Prisma.WebhookIntegrationDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -880,7 +908,8 @@ export namespace Prisma {
     AuditHistory: 'AuditHistory',
     Report: 'Report',
     Alert: 'Alert',
-    Competitor: 'Competitor'
+    Competitor: 'Competitor',
+    WebhookIntegration: 'WebhookIntegration'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -899,7 +928,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "website" | "audit" | "crawledPage" | "sEOIssue" | "brokenLink" | "performanceResult" | "technicalSEOResult" | "accessibilityIssue" | "auditHistory" | "report" | "alert" | "competitor"
+      modelProps: "user" | "website" | "audit" | "crawledPage" | "sEOIssue" | "brokenLink" | "performanceResult" | "technicalSEOResult" | "accessibilityIssue" | "auditHistory" | "report" | "alert" | "competitor" | "webhookIntegration"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1865,6 +1894,80 @@ export namespace Prisma {
           }
         }
       }
+      WebhookIntegration: {
+        payload: Prisma.$WebhookIntegrationPayload<ExtArgs>
+        fields: Prisma.WebhookIntegrationFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.WebhookIntegrationFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WebhookIntegrationPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.WebhookIntegrationFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WebhookIntegrationPayload>
+          }
+          findFirst: {
+            args: Prisma.WebhookIntegrationFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WebhookIntegrationPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.WebhookIntegrationFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WebhookIntegrationPayload>
+          }
+          findMany: {
+            args: Prisma.WebhookIntegrationFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WebhookIntegrationPayload>[]
+          }
+          create: {
+            args: Prisma.WebhookIntegrationCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WebhookIntegrationPayload>
+          }
+          createMany: {
+            args: Prisma.WebhookIntegrationCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.WebhookIntegrationCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WebhookIntegrationPayload>[]
+          }
+          delete: {
+            args: Prisma.WebhookIntegrationDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WebhookIntegrationPayload>
+          }
+          update: {
+            args: Prisma.WebhookIntegrationUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WebhookIntegrationPayload>
+          }
+          deleteMany: {
+            args: Prisma.WebhookIntegrationDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.WebhookIntegrationUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.WebhookIntegrationUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WebhookIntegrationPayload>[]
+          }
+          upsert: {
+            args: Prisma.WebhookIntegrationUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WebhookIntegrationPayload>
+          }
+          aggregate: {
+            args: Prisma.WebhookIntegrationAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateWebhookIntegration>
+          }
+          groupBy: {
+            args: Prisma.WebhookIntegrationGroupByArgs<ExtArgs>
+            result: $Utils.Optional<WebhookIntegrationGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.WebhookIntegrationCountArgs<ExtArgs>
+            result: $Utils.Optional<WebhookIntegrationCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -1974,6 +2077,7 @@ export namespace Prisma {
     report?: ReportOmit
     alert?: AlertOmit
     competitor?: CompetitorOmit
+    webhookIntegration?: WebhookIntegrationOmit
   }
 
   /* Types for Logging */
@@ -2058,6 +2162,7 @@ export namespace Prisma {
     audits: number
     alerts: number
     competitors: number
+    webhookIntegrations: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -2065,6 +2170,7 @@ export namespace Prisma {
     audits?: boolean | UserCountOutputTypeCountAuditsArgs
     alerts?: boolean | UserCountOutputTypeCountAlertsArgs
     competitors?: boolean | UserCountOutputTypeCountCompetitorsArgs
+    webhookIntegrations?: boolean | UserCountOutputTypeCountWebhookIntegrationsArgs
   }
 
   // Custom InputTypes
@@ -2104,6 +2210,13 @@ export namespace Prisma {
    */
   export type UserCountOutputTypeCountCompetitorsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: CompetitorWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountWebhookIntegrationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: WebhookIntegrationWhereInput
   }
 
 
@@ -2475,6 +2588,7 @@ export namespace Prisma {
     audits?: boolean | User$auditsArgs<ExtArgs>
     alerts?: boolean | User$alertsArgs<ExtArgs>
     competitors?: boolean | User$competitorsArgs<ExtArgs>
+    webhookIntegrations?: boolean | User$webhookIntegrationsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -2523,6 +2637,7 @@ export namespace Prisma {
     audits?: boolean | User$auditsArgs<ExtArgs>
     alerts?: boolean | User$alertsArgs<ExtArgs>
     competitors?: boolean | User$competitorsArgs<ExtArgs>
+    webhookIntegrations?: boolean | User$webhookIntegrationsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -2535,6 +2650,7 @@ export namespace Prisma {
       audits: Prisma.$AuditPayload<ExtArgs>[]
       alerts: Prisma.$AlertPayload<ExtArgs>[]
       competitors: Prisma.$CompetitorPayload<ExtArgs>[]
+      webhookIntegrations: Prisma.$WebhookIntegrationPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -2945,6 +3061,7 @@ export namespace Prisma {
     audits<T extends User$auditsArgs<ExtArgs> = {}>(args?: Subset<T, User$auditsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AuditPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     alerts<T extends User$alertsArgs<ExtArgs> = {}>(args?: Subset<T, User$alertsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AlertPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     competitors<T extends User$competitorsArgs<ExtArgs> = {}>(args?: Subset<T, User$competitorsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CompetitorPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    webhookIntegrations<T extends User$webhookIntegrationsArgs<ExtArgs> = {}>(args?: Subset<T, User$webhookIntegrationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WebhookIntegrationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3465,6 +3582,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: CompetitorScalarFieldEnum | CompetitorScalarFieldEnum[]
+  }
+
+  /**
+   * User.webhookIntegrations
+   */
+  export type User$webhookIntegrationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WebhookIntegration
+     */
+    select?: WebhookIntegrationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WebhookIntegration
+     */
+    omit?: WebhookIntegrationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WebhookIntegrationInclude<ExtArgs> | null
+    where?: WebhookIntegrationWhereInput
+    orderBy?: WebhookIntegrationOrderByWithRelationInput | WebhookIntegrationOrderByWithRelationInput[]
+    cursor?: WebhookIntegrationWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: WebhookIntegrationScalarFieldEnum | WebhookIntegrationScalarFieldEnum[]
   }
 
   /**
@@ -18246,6 +18387,1090 @@ export namespace Prisma {
 
 
   /**
+   * Model WebhookIntegration
+   */
+
+  export type AggregateWebhookIntegration = {
+    _count: WebhookIntegrationCountAggregateOutputType | null
+    _min: WebhookIntegrationMinAggregateOutputType | null
+    _max: WebhookIntegrationMaxAggregateOutputType | null
+  }
+
+  export type WebhookIntegrationMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    name: string | null
+    provider: $Enums.WebhookProvider | null
+    url: string | null
+    isActive: boolean | null
+    createdAt: Date | null
+  }
+
+  export type WebhookIntegrationMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    name: string | null
+    provider: $Enums.WebhookProvider | null
+    url: string | null
+    isActive: boolean | null
+    createdAt: Date | null
+  }
+
+  export type WebhookIntegrationCountAggregateOutputType = {
+    id: number
+    userId: number
+    name: number
+    provider: number
+    url: number
+    isActive: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type WebhookIntegrationMinAggregateInputType = {
+    id?: true
+    userId?: true
+    name?: true
+    provider?: true
+    url?: true
+    isActive?: true
+    createdAt?: true
+  }
+
+  export type WebhookIntegrationMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    name?: true
+    provider?: true
+    url?: true
+    isActive?: true
+    createdAt?: true
+  }
+
+  export type WebhookIntegrationCountAggregateInputType = {
+    id?: true
+    userId?: true
+    name?: true
+    provider?: true
+    url?: true
+    isActive?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type WebhookIntegrationAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which WebhookIntegration to aggregate.
+     */
+    where?: WebhookIntegrationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of WebhookIntegrations to fetch.
+     */
+    orderBy?: WebhookIntegrationOrderByWithRelationInput | WebhookIntegrationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: WebhookIntegrationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` WebhookIntegrations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` WebhookIntegrations.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned WebhookIntegrations
+    **/
+    _count?: true | WebhookIntegrationCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: WebhookIntegrationMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: WebhookIntegrationMaxAggregateInputType
+  }
+
+  export type GetWebhookIntegrationAggregateType<T extends WebhookIntegrationAggregateArgs> = {
+        [P in keyof T & keyof AggregateWebhookIntegration]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateWebhookIntegration[P]>
+      : GetScalarType<T[P], AggregateWebhookIntegration[P]>
+  }
+
+
+
+
+  export type WebhookIntegrationGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: WebhookIntegrationWhereInput
+    orderBy?: WebhookIntegrationOrderByWithAggregationInput | WebhookIntegrationOrderByWithAggregationInput[]
+    by: WebhookIntegrationScalarFieldEnum[] | WebhookIntegrationScalarFieldEnum
+    having?: WebhookIntegrationScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: WebhookIntegrationCountAggregateInputType | true
+    _min?: WebhookIntegrationMinAggregateInputType
+    _max?: WebhookIntegrationMaxAggregateInputType
+  }
+
+  export type WebhookIntegrationGroupByOutputType = {
+    id: string
+    userId: string
+    name: string
+    provider: $Enums.WebhookProvider
+    url: string
+    isActive: boolean
+    createdAt: Date
+    _count: WebhookIntegrationCountAggregateOutputType | null
+    _min: WebhookIntegrationMinAggregateOutputType | null
+    _max: WebhookIntegrationMaxAggregateOutputType | null
+  }
+
+  type GetWebhookIntegrationGroupByPayload<T extends WebhookIntegrationGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<WebhookIntegrationGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof WebhookIntegrationGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], WebhookIntegrationGroupByOutputType[P]>
+            : GetScalarType<T[P], WebhookIntegrationGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type WebhookIntegrationSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    name?: boolean
+    provider?: boolean
+    url?: boolean
+    isActive?: boolean
+    createdAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["webhookIntegration"]>
+
+  export type WebhookIntegrationSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    name?: boolean
+    provider?: boolean
+    url?: boolean
+    isActive?: boolean
+    createdAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["webhookIntegration"]>
+
+  export type WebhookIntegrationSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    name?: boolean
+    provider?: boolean
+    url?: boolean
+    isActive?: boolean
+    createdAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["webhookIntegration"]>
+
+  export type WebhookIntegrationSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    name?: boolean
+    provider?: boolean
+    url?: boolean
+    isActive?: boolean
+    createdAt?: boolean
+  }
+
+  export type WebhookIntegrationOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "name" | "provider" | "url" | "isActive" | "createdAt", ExtArgs["result"]["webhookIntegration"]>
+  export type WebhookIntegrationInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type WebhookIntegrationIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type WebhookIntegrationIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $WebhookIntegrationPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "WebhookIntegration"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string
+      name: string
+      provider: $Enums.WebhookProvider
+      url: string
+      isActive: boolean
+      createdAt: Date
+    }, ExtArgs["result"]["webhookIntegration"]>
+    composites: {}
+  }
+
+  type WebhookIntegrationGetPayload<S extends boolean | null | undefined | WebhookIntegrationDefaultArgs> = $Result.GetResult<Prisma.$WebhookIntegrationPayload, S>
+
+  type WebhookIntegrationCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<WebhookIntegrationFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: WebhookIntegrationCountAggregateInputType | true
+    }
+
+  export interface WebhookIntegrationDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['WebhookIntegration'], meta: { name: 'WebhookIntegration' } }
+    /**
+     * Find zero or one WebhookIntegration that matches the filter.
+     * @param {WebhookIntegrationFindUniqueArgs} args - Arguments to find a WebhookIntegration
+     * @example
+     * // Get one WebhookIntegration
+     * const webhookIntegration = await prisma.webhookIntegration.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends WebhookIntegrationFindUniqueArgs>(args: SelectSubset<T, WebhookIntegrationFindUniqueArgs<ExtArgs>>): Prisma__WebhookIntegrationClient<$Result.GetResult<Prisma.$WebhookIntegrationPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one WebhookIntegration that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {WebhookIntegrationFindUniqueOrThrowArgs} args - Arguments to find a WebhookIntegration
+     * @example
+     * // Get one WebhookIntegration
+     * const webhookIntegration = await prisma.webhookIntegration.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends WebhookIntegrationFindUniqueOrThrowArgs>(args: SelectSubset<T, WebhookIntegrationFindUniqueOrThrowArgs<ExtArgs>>): Prisma__WebhookIntegrationClient<$Result.GetResult<Prisma.$WebhookIntegrationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first WebhookIntegration that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WebhookIntegrationFindFirstArgs} args - Arguments to find a WebhookIntegration
+     * @example
+     * // Get one WebhookIntegration
+     * const webhookIntegration = await prisma.webhookIntegration.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends WebhookIntegrationFindFirstArgs>(args?: SelectSubset<T, WebhookIntegrationFindFirstArgs<ExtArgs>>): Prisma__WebhookIntegrationClient<$Result.GetResult<Prisma.$WebhookIntegrationPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first WebhookIntegration that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WebhookIntegrationFindFirstOrThrowArgs} args - Arguments to find a WebhookIntegration
+     * @example
+     * // Get one WebhookIntegration
+     * const webhookIntegration = await prisma.webhookIntegration.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends WebhookIntegrationFindFirstOrThrowArgs>(args?: SelectSubset<T, WebhookIntegrationFindFirstOrThrowArgs<ExtArgs>>): Prisma__WebhookIntegrationClient<$Result.GetResult<Prisma.$WebhookIntegrationPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more WebhookIntegrations that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WebhookIntegrationFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all WebhookIntegrations
+     * const webhookIntegrations = await prisma.webhookIntegration.findMany()
+     * 
+     * // Get first 10 WebhookIntegrations
+     * const webhookIntegrations = await prisma.webhookIntegration.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const webhookIntegrationWithIdOnly = await prisma.webhookIntegration.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends WebhookIntegrationFindManyArgs>(args?: SelectSubset<T, WebhookIntegrationFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WebhookIntegrationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a WebhookIntegration.
+     * @param {WebhookIntegrationCreateArgs} args - Arguments to create a WebhookIntegration.
+     * @example
+     * // Create one WebhookIntegration
+     * const WebhookIntegration = await prisma.webhookIntegration.create({
+     *   data: {
+     *     // ... data to create a WebhookIntegration
+     *   }
+     * })
+     * 
+     */
+    create<T extends WebhookIntegrationCreateArgs>(args: SelectSubset<T, WebhookIntegrationCreateArgs<ExtArgs>>): Prisma__WebhookIntegrationClient<$Result.GetResult<Prisma.$WebhookIntegrationPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many WebhookIntegrations.
+     * @param {WebhookIntegrationCreateManyArgs} args - Arguments to create many WebhookIntegrations.
+     * @example
+     * // Create many WebhookIntegrations
+     * const webhookIntegration = await prisma.webhookIntegration.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends WebhookIntegrationCreateManyArgs>(args?: SelectSubset<T, WebhookIntegrationCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many WebhookIntegrations and returns the data saved in the database.
+     * @param {WebhookIntegrationCreateManyAndReturnArgs} args - Arguments to create many WebhookIntegrations.
+     * @example
+     * // Create many WebhookIntegrations
+     * const webhookIntegration = await prisma.webhookIntegration.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many WebhookIntegrations and only return the `id`
+     * const webhookIntegrationWithIdOnly = await prisma.webhookIntegration.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends WebhookIntegrationCreateManyAndReturnArgs>(args?: SelectSubset<T, WebhookIntegrationCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WebhookIntegrationPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a WebhookIntegration.
+     * @param {WebhookIntegrationDeleteArgs} args - Arguments to delete one WebhookIntegration.
+     * @example
+     * // Delete one WebhookIntegration
+     * const WebhookIntegration = await prisma.webhookIntegration.delete({
+     *   where: {
+     *     // ... filter to delete one WebhookIntegration
+     *   }
+     * })
+     * 
+     */
+    delete<T extends WebhookIntegrationDeleteArgs>(args: SelectSubset<T, WebhookIntegrationDeleteArgs<ExtArgs>>): Prisma__WebhookIntegrationClient<$Result.GetResult<Prisma.$WebhookIntegrationPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one WebhookIntegration.
+     * @param {WebhookIntegrationUpdateArgs} args - Arguments to update one WebhookIntegration.
+     * @example
+     * // Update one WebhookIntegration
+     * const webhookIntegration = await prisma.webhookIntegration.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends WebhookIntegrationUpdateArgs>(args: SelectSubset<T, WebhookIntegrationUpdateArgs<ExtArgs>>): Prisma__WebhookIntegrationClient<$Result.GetResult<Prisma.$WebhookIntegrationPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more WebhookIntegrations.
+     * @param {WebhookIntegrationDeleteManyArgs} args - Arguments to filter WebhookIntegrations to delete.
+     * @example
+     * // Delete a few WebhookIntegrations
+     * const { count } = await prisma.webhookIntegration.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends WebhookIntegrationDeleteManyArgs>(args?: SelectSubset<T, WebhookIntegrationDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more WebhookIntegrations.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WebhookIntegrationUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many WebhookIntegrations
+     * const webhookIntegration = await prisma.webhookIntegration.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends WebhookIntegrationUpdateManyArgs>(args: SelectSubset<T, WebhookIntegrationUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more WebhookIntegrations and returns the data updated in the database.
+     * @param {WebhookIntegrationUpdateManyAndReturnArgs} args - Arguments to update many WebhookIntegrations.
+     * @example
+     * // Update many WebhookIntegrations
+     * const webhookIntegration = await prisma.webhookIntegration.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more WebhookIntegrations and only return the `id`
+     * const webhookIntegrationWithIdOnly = await prisma.webhookIntegration.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends WebhookIntegrationUpdateManyAndReturnArgs>(args: SelectSubset<T, WebhookIntegrationUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WebhookIntegrationPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one WebhookIntegration.
+     * @param {WebhookIntegrationUpsertArgs} args - Arguments to update or create a WebhookIntegration.
+     * @example
+     * // Update or create a WebhookIntegration
+     * const webhookIntegration = await prisma.webhookIntegration.upsert({
+     *   create: {
+     *     // ... data to create a WebhookIntegration
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the WebhookIntegration we want to update
+     *   }
+     * })
+     */
+    upsert<T extends WebhookIntegrationUpsertArgs>(args: SelectSubset<T, WebhookIntegrationUpsertArgs<ExtArgs>>): Prisma__WebhookIntegrationClient<$Result.GetResult<Prisma.$WebhookIntegrationPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of WebhookIntegrations.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WebhookIntegrationCountArgs} args - Arguments to filter WebhookIntegrations to count.
+     * @example
+     * // Count the number of WebhookIntegrations
+     * const count = await prisma.webhookIntegration.count({
+     *   where: {
+     *     // ... the filter for the WebhookIntegrations we want to count
+     *   }
+     * })
+    **/
+    count<T extends WebhookIntegrationCountArgs>(
+      args?: Subset<T, WebhookIntegrationCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], WebhookIntegrationCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a WebhookIntegration.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WebhookIntegrationAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends WebhookIntegrationAggregateArgs>(args: Subset<T, WebhookIntegrationAggregateArgs>): Prisma.PrismaPromise<GetWebhookIntegrationAggregateType<T>>
+
+    /**
+     * Group by WebhookIntegration.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WebhookIntegrationGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends WebhookIntegrationGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: WebhookIntegrationGroupByArgs['orderBy'] }
+        : { orderBy?: WebhookIntegrationGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, WebhookIntegrationGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetWebhookIntegrationGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the WebhookIntegration model
+   */
+  readonly fields: WebhookIntegrationFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for WebhookIntegration.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__WebhookIntegrationClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the WebhookIntegration model
+   */
+  interface WebhookIntegrationFieldRefs {
+    readonly id: FieldRef<"WebhookIntegration", 'String'>
+    readonly userId: FieldRef<"WebhookIntegration", 'String'>
+    readonly name: FieldRef<"WebhookIntegration", 'String'>
+    readonly provider: FieldRef<"WebhookIntegration", 'WebhookProvider'>
+    readonly url: FieldRef<"WebhookIntegration", 'String'>
+    readonly isActive: FieldRef<"WebhookIntegration", 'Boolean'>
+    readonly createdAt: FieldRef<"WebhookIntegration", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * WebhookIntegration findUnique
+   */
+  export type WebhookIntegrationFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WebhookIntegration
+     */
+    select?: WebhookIntegrationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WebhookIntegration
+     */
+    omit?: WebhookIntegrationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WebhookIntegrationInclude<ExtArgs> | null
+    /**
+     * Filter, which WebhookIntegration to fetch.
+     */
+    where: WebhookIntegrationWhereUniqueInput
+  }
+
+  /**
+   * WebhookIntegration findUniqueOrThrow
+   */
+  export type WebhookIntegrationFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WebhookIntegration
+     */
+    select?: WebhookIntegrationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WebhookIntegration
+     */
+    omit?: WebhookIntegrationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WebhookIntegrationInclude<ExtArgs> | null
+    /**
+     * Filter, which WebhookIntegration to fetch.
+     */
+    where: WebhookIntegrationWhereUniqueInput
+  }
+
+  /**
+   * WebhookIntegration findFirst
+   */
+  export type WebhookIntegrationFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WebhookIntegration
+     */
+    select?: WebhookIntegrationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WebhookIntegration
+     */
+    omit?: WebhookIntegrationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WebhookIntegrationInclude<ExtArgs> | null
+    /**
+     * Filter, which WebhookIntegration to fetch.
+     */
+    where?: WebhookIntegrationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of WebhookIntegrations to fetch.
+     */
+    orderBy?: WebhookIntegrationOrderByWithRelationInput | WebhookIntegrationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for WebhookIntegrations.
+     */
+    cursor?: WebhookIntegrationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` WebhookIntegrations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` WebhookIntegrations.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of WebhookIntegrations.
+     */
+    distinct?: WebhookIntegrationScalarFieldEnum | WebhookIntegrationScalarFieldEnum[]
+  }
+
+  /**
+   * WebhookIntegration findFirstOrThrow
+   */
+  export type WebhookIntegrationFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WebhookIntegration
+     */
+    select?: WebhookIntegrationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WebhookIntegration
+     */
+    omit?: WebhookIntegrationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WebhookIntegrationInclude<ExtArgs> | null
+    /**
+     * Filter, which WebhookIntegration to fetch.
+     */
+    where?: WebhookIntegrationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of WebhookIntegrations to fetch.
+     */
+    orderBy?: WebhookIntegrationOrderByWithRelationInput | WebhookIntegrationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for WebhookIntegrations.
+     */
+    cursor?: WebhookIntegrationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` WebhookIntegrations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` WebhookIntegrations.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of WebhookIntegrations.
+     */
+    distinct?: WebhookIntegrationScalarFieldEnum | WebhookIntegrationScalarFieldEnum[]
+  }
+
+  /**
+   * WebhookIntegration findMany
+   */
+  export type WebhookIntegrationFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WebhookIntegration
+     */
+    select?: WebhookIntegrationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WebhookIntegration
+     */
+    omit?: WebhookIntegrationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WebhookIntegrationInclude<ExtArgs> | null
+    /**
+     * Filter, which WebhookIntegrations to fetch.
+     */
+    where?: WebhookIntegrationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of WebhookIntegrations to fetch.
+     */
+    orderBy?: WebhookIntegrationOrderByWithRelationInput | WebhookIntegrationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing WebhookIntegrations.
+     */
+    cursor?: WebhookIntegrationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` WebhookIntegrations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` WebhookIntegrations.
+     */
+    skip?: number
+    distinct?: WebhookIntegrationScalarFieldEnum | WebhookIntegrationScalarFieldEnum[]
+  }
+
+  /**
+   * WebhookIntegration create
+   */
+  export type WebhookIntegrationCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WebhookIntegration
+     */
+    select?: WebhookIntegrationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WebhookIntegration
+     */
+    omit?: WebhookIntegrationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WebhookIntegrationInclude<ExtArgs> | null
+    /**
+     * The data needed to create a WebhookIntegration.
+     */
+    data: XOR<WebhookIntegrationCreateInput, WebhookIntegrationUncheckedCreateInput>
+  }
+
+  /**
+   * WebhookIntegration createMany
+   */
+  export type WebhookIntegrationCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many WebhookIntegrations.
+     */
+    data: WebhookIntegrationCreateManyInput | WebhookIntegrationCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * WebhookIntegration createManyAndReturn
+   */
+  export type WebhookIntegrationCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WebhookIntegration
+     */
+    select?: WebhookIntegrationSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the WebhookIntegration
+     */
+    omit?: WebhookIntegrationOmit<ExtArgs> | null
+    /**
+     * The data used to create many WebhookIntegrations.
+     */
+    data: WebhookIntegrationCreateManyInput | WebhookIntegrationCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WebhookIntegrationIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * WebhookIntegration update
+   */
+  export type WebhookIntegrationUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WebhookIntegration
+     */
+    select?: WebhookIntegrationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WebhookIntegration
+     */
+    omit?: WebhookIntegrationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WebhookIntegrationInclude<ExtArgs> | null
+    /**
+     * The data needed to update a WebhookIntegration.
+     */
+    data: XOR<WebhookIntegrationUpdateInput, WebhookIntegrationUncheckedUpdateInput>
+    /**
+     * Choose, which WebhookIntegration to update.
+     */
+    where: WebhookIntegrationWhereUniqueInput
+  }
+
+  /**
+   * WebhookIntegration updateMany
+   */
+  export type WebhookIntegrationUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update WebhookIntegrations.
+     */
+    data: XOR<WebhookIntegrationUpdateManyMutationInput, WebhookIntegrationUncheckedUpdateManyInput>
+    /**
+     * Filter which WebhookIntegrations to update
+     */
+    where?: WebhookIntegrationWhereInput
+    /**
+     * Limit how many WebhookIntegrations to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * WebhookIntegration updateManyAndReturn
+   */
+  export type WebhookIntegrationUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WebhookIntegration
+     */
+    select?: WebhookIntegrationSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the WebhookIntegration
+     */
+    omit?: WebhookIntegrationOmit<ExtArgs> | null
+    /**
+     * The data used to update WebhookIntegrations.
+     */
+    data: XOR<WebhookIntegrationUpdateManyMutationInput, WebhookIntegrationUncheckedUpdateManyInput>
+    /**
+     * Filter which WebhookIntegrations to update
+     */
+    where?: WebhookIntegrationWhereInput
+    /**
+     * Limit how many WebhookIntegrations to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WebhookIntegrationIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * WebhookIntegration upsert
+   */
+  export type WebhookIntegrationUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WebhookIntegration
+     */
+    select?: WebhookIntegrationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WebhookIntegration
+     */
+    omit?: WebhookIntegrationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WebhookIntegrationInclude<ExtArgs> | null
+    /**
+     * The filter to search for the WebhookIntegration to update in case it exists.
+     */
+    where: WebhookIntegrationWhereUniqueInput
+    /**
+     * In case the WebhookIntegration found by the `where` argument doesn't exist, create a new WebhookIntegration with this data.
+     */
+    create: XOR<WebhookIntegrationCreateInput, WebhookIntegrationUncheckedCreateInput>
+    /**
+     * In case the WebhookIntegration was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<WebhookIntegrationUpdateInput, WebhookIntegrationUncheckedUpdateInput>
+  }
+
+  /**
+   * WebhookIntegration delete
+   */
+  export type WebhookIntegrationDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WebhookIntegration
+     */
+    select?: WebhookIntegrationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WebhookIntegration
+     */
+    omit?: WebhookIntegrationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WebhookIntegrationInclude<ExtArgs> | null
+    /**
+     * Filter which WebhookIntegration to delete.
+     */
+    where: WebhookIntegrationWhereUniqueInput
+  }
+
+  /**
+   * WebhookIntegration deleteMany
+   */
+  export type WebhookIntegrationDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which WebhookIntegrations to delete
+     */
+    where?: WebhookIntegrationWhereInput
+    /**
+     * Limit how many WebhookIntegrations to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * WebhookIntegration without action
+   */
+  export type WebhookIntegrationDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WebhookIntegration
+     */
+    select?: WebhookIntegrationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WebhookIntegration
+     */
+    omit?: WebhookIntegrationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WebhookIntegrationInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -18508,6 +19733,19 @@ export namespace Prisma {
   export type CompetitorScalarFieldEnum = (typeof CompetitorScalarFieldEnum)[keyof typeof CompetitorScalarFieldEnum]
 
 
+  export const WebhookIntegrationScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    name: 'name',
+    provider: 'provider',
+    url: 'url',
+    isActive: 'isActive',
+    createdAt: 'createdAt'
+  };
+
+  export type WebhookIntegrationScalarFieldEnum = (typeof WebhookIntegrationScalarFieldEnum)[keyof typeof WebhookIntegrationScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
@@ -18734,6 +19972,20 @@ export namespace Prisma {
    */
   export type ListEnumAlertSeverityFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AlertSeverity[]'>
     
+
+
+  /**
+   * Reference to a field of type 'WebhookProvider'
+   */
+  export type EnumWebhookProviderFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'WebhookProvider'>
+    
+
+
+  /**
+   * Reference to a field of type 'WebhookProvider[]'
+   */
+  export type ListEnumWebhookProviderFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'WebhookProvider[]'>
+    
   /**
    * Deep Input Types
    */
@@ -18757,6 +20009,7 @@ export namespace Prisma {
     audits?: AuditListRelationFilter
     alerts?: AlertListRelationFilter
     competitors?: CompetitorListRelationFilter
+    webhookIntegrations?: WebhookIntegrationListRelationFilter
   }
 
   export type UserOrderByWithRelationInput = {
@@ -18774,6 +20027,7 @@ export namespace Prisma {
     audits?: AuditOrderByRelationAggregateInput
     alerts?: AlertOrderByRelationAggregateInput
     competitors?: CompetitorOrderByRelationAggregateInput
+    webhookIntegrations?: WebhookIntegrationOrderByRelationAggregateInput
   }
 
   export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -18794,6 +20048,7 @@ export namespace Prisma {
     audits?: AuditListRelationFilter
     alerts?: AlertListRelationFilter
     competitors?: CompetitorListRelationFilter
+    webhookIntegrations?: WebhookIntegrationListRelationFilter
   }, "id" | "email">
 
   export type UserOrderByWithAggregationInput = {
@@ -20056,6 +21311,71 @@ export namespace Prisma {
     createdAt?: DateTimeWithAggregatesFilter<"Competitor"> | Date | string
   }
 
+  export type WebhookIntegrationWhereInput = {
+    AND?: WebhookIntegrationWhereInput | WebhookIntegrationWhereInput[]
+    OR?: WebhookIntegrationWhereInput[]
+    NOT?: WebhookIntegrationWhereInput | WebhookIntegrationWhereInput[]
+    id?: StringFilter<"WebhookIntegration"> | string
+    userId?: StringFilter<"WebhookIntegration"> | string
+    name?: StringFilter<"WebhookIntegration"> | string
+    provider?: EnumWebhookProviderFilter<"WebhookIntegration"> | $Enums.WebhookProvider
+    url?: StringFilter<"WebhookIntegration"> | string
+    isActive?: BoolFilter<"WebhookIntegration"> | boolean
+    createdAt?: DateTimeFilter<"WebhookIntegration"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type WebhookIntegrationOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    name?: SortOrder
+    provider?: SortOrder
+    url?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    user?: UserOrderByWithRelationInput
+  }
+
+  export type WebhookIntegrationWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: WebhookIntegrationWhereInput | WebhookIntegrationWhereInput[]
+    OR?: WebhookIntegrationWhereInput[]
+    NOT?: WebhookIntegrationWhereInput | WebhookIntegrationWhereInput[]
+    userId?: StringFilter<"WebhookIntegration"> | string
+    name?: StringFilter<"WebhookIntegration"> | string
+    provider?: EnumWebhookProviderFilter<"WebhookIntegration"> | $Enums.WebhookProvider
+    url?: StringFilter<"WebhookIntegration"> | string
+    isActive?: BoolFilter<"WebhookIntegration"> | boolean
+    createdAt?: DateTimeFilter<"WebhookIntegration"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "id">
+
+  export type WebhookIntegrationOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    name?: SortOrder
+    provider?: SortOrder
+    url?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    _count?: WebhookIntegrationCountOrderByAggregateInput
+    _max?: WebhookIntegrationMaxOrderByAggregateInput
+    _min?: WebhookIntegrationMinOrderByAggregateInput
+  }
+
+  export type WebhookIntegrationScalarWhereWithAggregatesInput = {
+    AND?: WebhookIntegrationScalarWhereWithAggregatesInput | WebhookIntegrationScalarWhereWithAggregatesInput[]
+    OR?: WebhookIntegrationScalarWhereWithAggregatesInput[]
+    NOT?: WebhookIntegrationScalarWhereWithAggregatesInput | WebhookIntegrationScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"WebhookIntegration"> | string
+    userId?: StringWithAggregatesFilter<"WebhookIntegration"> | string
+    name?: StringWithAggregatesFilter<"WebhookIntegration"> | string
+    provider?: EnumWebhookProviderWithAggregatesFilter<"WebhookIntegration"> | $Enums.WebhookProvider
+    url?: StringWithAggregatesFilter<"WebhookIntegration"> | string
+    isActive?: BoolWithAggregatesFilter<"WebhookIntegration"> | boolean
+    createdAt?: DateTimeWithAggregatesFilter<"WebhookIntegration"> | Date | string
+  }
+
   export type UserCreateInput = {
     id?: string
     email: string
@@ -20071,6 +21391,7 @@ export namespace Prisma {
     audits?: AuditCreateNestedManyWithoutUserInput
     alerts?: AlertCreateNestedManyWithoutUserInput
     competitors?: CompetitorCreateNestedManyWithoutUserInput
+    webhookIntegrations?: WebhookIntegrationCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateInput = {
@@ -20088,6 +21409,7 @@ export namespace Prisma {
     audits?: AuditUncheckedCreateNestedManyWithoutUserInput
     alerts?: AlertUncheckedCreateNestedManyWithoutUserInput
     competitors?: CompetitorUncheckedCreateNestedManyWithoutUserInput
+    webhookIntegrations?: WebhookIntegrationUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserUpdateInput = {
@@ -20105,6 +21427,7 @@ export namespace Prisma {
     audits?: AuditUpdateManyWithoutUserNestedInput
     alerts?: AlertUpdateManyWithoutUserNestedInput
     competitors?: CompetitorUpdateManyWithoutUserNestedInput
+    webhookIntegrations?: WebhookIntegrationUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateInput = {
@@ -20122,6 +21445,7 @@ export namespace Prisma {
     audits?: AuditUncheckedUpdateManyWithoutUserNestedInput
     alerts?: AlertUncheckedUpdateManyWithoutUserNestedInput
     competitors?: CompetitorUncheckedUpdateManyWithoutUserNestedInput
+    webhookIntegrations?: WebhookIntegrationUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateManyInput = {
@@ -21574,6 +22898,75 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type WebhookIntegrationCreateInput = {
+    id?: string
+    name: string
+    provider?: $Enums.WebhookProvider
+    url: string
+    isActive?: boolean
+    createdAt?: Date | string
+    user: UserCreateNestedOneWithoutWebhookIntegrationsInput
+  }
+
+  export type WebhookIntegrationUncheckedCreateInput = {
+    id?: string
+    userId: string
+    name: string
+    provider?: $Enums.WebhookProvider
+    url: string
+    isActive?: boolean
+    createdAt?: Date | string
+  }
+
+  export type WebhookIntegrationUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    provider?: EnumWebhookProviderFieldUpdateOperationsInput | $Enums.WebhookProvider
+    url?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutWebhookIntegrationsNestedInput
+  }
+
+  export type WebhookIntegrationUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    provider?: EnumWebhookProviderFieldUpdateOperationsInput | $Enums.WebhookProvider
+    url?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WebhookIntegrationCreateManyInput = {
+    id?: string
+    userId: string
+    name: string
+    provider?: $Enums.WebhookProvider
+    url: string
+    isActive?: boolean
+    createdAt?: Date | string
+  }
+
+  export type WebhookIntegrationUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    provider?: EnumWebhookProviderFieldUpdateOperationsInput | $Enums.WebhookProvider
+    url?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WebhookIntegrationUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    provider?: EnumWebhookProviderFieldUpdateOperationsInput | $Enums.WebhookProvider
+    url?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -21639,6 +23032,12 @@ export namespace Prisma {
     none?: CompetitorWhereInput
   }
 
+  export type WebhookIntegrationListRelationFilter = {
+    every?: WebhookIntegrationWhereInput
+    some?: WebhookIntegrationWhereInput
+    none?: WebhookIntegrationWhereInput
+  }
+
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
@@ -21657,6 +23056,10 @@ export namespace Prisma {
   }
 
   export type CompetitorOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type WebhookIntegrationOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -22964,6 +24367,53 @@ export namespace Prisma {
     createdAt?: SortOrder
   }
 
+  export type EnumWebhookProviderFilter<$PrismaModel = never> = {
+    equals?: $Enums.WebhookProvider | EnumWebhookProviderFieldRefInput<$PrismaModel>
+    in?: $Enums.WebhookProvider[] | ListEnumWebhookProviderFieldRefInput<$PrismaModel>
+    notIn?: $Enums.WebhookProvider[] | ListEnumWebhookProviderFieldRefInput<$PrismaModel>
+    not?: NestedEnumWebhookProviderFilter<$PrismaModel> | $Enums.WebhookProvider
+  }
+
+  export type WebhookIntegrationCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    name?: SortOrder
+    provider?: SortOrder
+    url?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type WebhookIntegrationMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    name?: SortOrder
+    provider?: SortOrder
+    url?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type WebhookIntegrationMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    name?: SortOrder
+    provider?: SortOrder
+    url?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type EnumWebhookProviderWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.WebhookProvider | EnumWebhookProviderFieldRefInput<$PrismaModel>
+    in?: $Enums.WebhookProvider[] | ListEnumWebhookProviderFieldRefInput<$PrismaModel>
+    notIn?: $Enums.WebhookProvider[] | ListEnumWebhookProviderFieldRefInput<$PrismaModel>
+    not?: NestedEnumWebhookProviderWithAggregatesFilter<$PrismaModel> | $Enums.WebhookProvider
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumWebhookProviderFilter<$PrismaModel>
+    _max?: NestedEnumWebhookProviderFilter<$PrismaModel>
+  }
+
   export type WebsiteCreateNestedManyWithoutUserInput = {
     create?: XOR<WebsiteCreateWithoutUserInput, WebsiteUncheckedCreateWithoutUserInput> | WebsiteCreateWithoutUserInput[] | WebsiteUncheckedCreateWithoutUserInput[]
     connectOrCreate?: WebsiteCreateOrConnectWithoutUserInput | WebsiteCreateOrConnectWithoutUserInput[]
@@ -22992,6 +24442,13 @@ export namespace Prisma {
     connect?: CompetitorWhereUniqueInput | CompetitorWhereUniqueInput[]
   }
 
+  export type WebhookIntegrationCreateNestedManyWithoutUserInput = {
+    create?: XOR<WebhookIntegrationCreateWithoutUserInput, WebhookIntegrationUncheckedCreateWithoutUserInput> | WebhookIntegrationCreateWithoutUserInput[] | WebhookIntegrationUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: WebhookIntegrationCreateOrConnectWithoutUserInput | WebhookIntegrationCreateOrConnectWithoutUserInput[]
+    createMany?: WebhookIntegrationCreateManyUserInputEnvelope
+    connect?: WebhookIntegrationWhereUniqueInput | WebhookIntegrationWhereUniqueInput[]
+  }
+
   export type WebsiteUncheckedCreateNestedManyWithoutUserInput = {
     create?: XOR<WebsiteCreateWithoutUserInput, WebsiteUncheckedCreateWithoutUserInput> | WebsiteCreateWithoutUserInput[] | WebsiteUncheckedCreateWithoutUserInput[]
     connectOrCreate?: WebsiteCreateOrConnectWithoutUserInput | WebsiteCreateOrConnectWithoutUserInput[]
@@ -23018,6 +24475,13 @@ export namespace Prisma {
     connectOrCreate?: CompetitorCreateOrConnectWithoutUserInput | CompetitorCreateOrConnectWithoutUserInput[]
     createMany?: CompetitorCreateManyUserInputEnvelope
     connect?: CompetitorWhereUniqueInput | CompetitorWhereUniqueInput[]
+  }
+
+  export type WebhookIntegrationUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<WebhookIntegrationCreateWithoutUserInput, WebhookIntegrationUncheckedCreateWithoutUserInput> | WebhookIntegrationCreateWithoutUserInput[] | WebhookIntegrationUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: WebhookIntegrationCreateOrConnectWithoutUserInput | WebhookIntegrationCreateOrConnectWithoutUserInput[]
+    createMany?: WebhookIntegrationCreateManyUserInputEnvelope
+    connect?: WebhookIntegrationWhereUniqueInput | WebhookIntegrationWhereUniqueInput[]
   }
 
   export type StringFieldUpdateOperationsInput = {
@@ -23088,6 +24552,20 @@ export namespace Prisma {
     deleteMany?: CompetitorScalarWhereInput | CompetitorScalarWhereInput[]
   }
 
+  export type WebhookIntegrationUpdateManyWithoutUserNestedInput = {
+    create?: XOR<WebhookIntegrationCreateWithoutUserInput, WebhookIntegrationUncheckedCreateWithoutUserInput> | WebhookIntegrationCreateWithoutUserInput[] | WebhookIntegrationUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: WebhookIntegrationCreateOrConnectWithoutUserInput | WebhookIntegrationCreateOrConnectWithoutUserInput[]
+    upsert?: WebhookIntegrationUpsertWithWhereUniqueWithoutUserInput | WebhookIntegrationUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: WebhookIntegrationCreateManyUserInputEnvelope
+    set?: WebhookIntegrationWhereUniqueInput | WebhookIntegrationWhereUniqueInput[]
+    disconnect?: WebhookIntegrationWhereUniqueInput | WebhookIntegrationWhereUniqueInput[]
+    delete?: WebhookIntegrationWhereUniqueInput | WebhookIntegrationWhereUniqueInput[]
+    connect?: WebhookIntegrationWhereUniqueInput | WebhookIntegrationWhereUniqueInput[]
+    update?: WebhookIntegrationUpdateWithWhereUniqueWithoutUserInput | WebhookIntegrationUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: WebhookIntegrationUpdateManyWithWhereWithoutUserInput | WebhookIntegrationUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: WebhookIntegrationScalarWhereInput | WebhookIntegrationScalarWhereInput[]
+  }
+
   export type WebsiteUncheckedUpdateManyWithoutUserNestedInput = {
     create?: XOR<WebsiteCreateWithoutUserInput, WebsiteUncheckedCreateWithoutUserInput> | WebsiteCreateWithoutUserInput[] | WebsiteUncheckedCreateWithoutUserInput[]
     connectOrCreate?: WebsiteCreateOrConnectWithoutUserInput | WebsiteCreateOrConnectWithoutUserInput[]
@@ -23142,6 +24620,20 @@ export namespace Prisma {
     update?: CompetitorUpdateWithWhereUniqueWithoutUserInput | CompetitorUpdateWithWhereUniqueWithoutUserInput[]
     updateMany?: CompetitorUpdateManyWithWhereWithoutUserInput | CompetitorUpdateManyWithWhereWithoutUserInput[]
     deleteMany?: CompetitorScalarWhereInput | CompetitorScalarWhereInput[]
+  }
+
+  export type WebhookIntegrationUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<WebhookIntegrationCreateWithoutUserInput, WebhookIntegrationUncheckedCreateWithoutUserInput> | WebhookIntegrationCreateWithoutUserInput[] | WebhookIntegrationUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: WebhookIntegrationCreateOrConnectWithoutUserInput | WebhookIntegrationCreateOrConnectWithoutUserInput[]
+    upsert?: WebhookIntegrationUpsertWithWhereUniqueWithoutUserInput | WebhookIntegrationUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: WebhookIntegrationCreateManyUserInputEnvelope
+    set?: WebhookIntegrationWhereUniqueInput | WebhookIntegrationWhereUniqueInput[]
+    disconnect?: WebhookIntegrationWhereUniqueInput | WebhookIntegrationWhereUniqueInput[]
+    delete?: WebhookIntegrationWhereUniqueInput | WebhookIntegrationWhereUniqueInput[]
+    connect?: WebhookIntegrationWhereUniqueInput | WebhookIntegrationWhereUniqueInput[]
+    update?: WebhookIntegrationUpdateWithWhereUniqueWithoutUserInput | WebhookIntegrationUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: WebhookIntegrationUpdateManyWithWhereWithoutUserInput | WebhookIntegrationUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: WebhookIntegrationScalarWhereInput | WebhookIntegrationScalarWhereInput[]
   }
 
   export type UserCreateNestedOneWithoutWebsitesInput = {
@@ -23937,6 +25429,24 @@ export namespace Prisma {
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutCompetitorsInput, UserUpdateWithoutCompetitorsInput>, UserUncheckedUpdateWithoutCompetitorsInput>
   }
 
+  export type UserCreateNestedOneWithoutWebhookIntegrationsInput = {
+    create?: XOR<UserCreateWithoutWebhookIntegrationsInput, UserUncheckedCreateWithoutWebhookIntegrationsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutWebhookIntegrationsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type EnumWebhookProviderFieldUpdateOperationsInput = {
+    set?: $Enums.WebhookProvider
+  }
+
+  export type UserUpdateOneRequiredWithoutWebhookIntegrationsNestedInput = {
+    create?: XOR<UserCreateWithoutWebhookIntegrationsInput, UserUncheckedCreateWithoutWebhookIntegrationsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutWebhookIntegrationsInput
+    upsert?: UserUpsertWithoutWebhookIntegrationsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutWebhookIntegrationsInput, UserUpdateWithoutWebhookIntegrationsInput>, UserUncheckedUpdateWithoutWebhookIntegrationsInput>
+  }
+
   export type NestedStringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -24348,6 +25858,23 @@ export namespace Prisma {
     _max?: NestedEnumAlertSeverityFilter<$PrismaModel>
   }
 
+  export type NestedEnumWebhookProviderFilter<$PrismaModel = never> = {
+    equals?: $Enums.WebhookProvider | EnumWebhookProviderFieldRefInput<$PrismaModel>
+    in?: $Enums.WebhookProvider[] | ListEnumWebhookProviderFieldRefInput<$PrismaModel>
+    notIn?: $Enums.WebhookProvider[] | ListEnumWebhookProviderFieldRefInput<$PrismaModel>
+    not?: NestedEnumWebhookProviderFilter<$PrismaModel> | $Enums.WebhookProvider
+  }
+
+  export type NestedEnumWebhookProviderWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.WebhookProvider | EnumWebhookProviderFieldRefInput<$PrismaModel>
+    in?: $Enums.WebhookProvider[] | ListEnumWebhookProviderFieldRefInput<$PrismaModel>
+    notIn?: $Enums.WebhookProvider[] | ListEnumWebhookProviderFieldRefInput<$PrismaModel>
+    not?: NestedEnumWebhookProviderWithAggregatesFilter<$PrismaModel> | $Enums.WebhookProvider
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumWebhookProviderFilter<$PrismaModel>
+    _max?: NestedEnumWebhookProviderFilter<$PrismaModel>
+  }
+
   export type WebsiteCreateWithoutUserInput = {
     id?: string
     domain: string
@@ -24530,6 +26057,34 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type WebhookIntegrationCreateWithoutUserInput = {
+    id?: string
+    name: string
+    provider?: $Enums.WebhookProvider
+    url: string
+    isActive?: boolean
+    createdAt?: Date | string
+  }
+
+  export type WebhookIntegrationUncheckedCreateWithoutUserInput = {
+    id?: string
+    name: string
+    provider?: $Enums.WebhookProvider
+    url: string
+    isActive?: boolean
+    createdAt?: Date | string
+  }
+
+  export type WebhookIntegrationCreateOrConnectWithoutUserInput = {
+    where: WebhookIntegrationWhereUniqueInput
+    create: XOR<WebhookIntegrationCreateWithoutUserInput, WebhookIntegrationUncheckedCreateWithoutUserInput>
+  }
+
+  export type WebhookIntegrationCreateManyUserInputEnvelope = {
+    data: WebhookIntegrationCreateManyUserInput | WebhookIntegrationCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
   export type WebsiteUpsertWithWhereUniqueWithoutUserInput = {
     where: WebsiteWhereUniqueInput
     update: XOR<WebsiteUpdateWithoutUserInput, WebsiteUncheckedUpdateWithoutUserInput>
@@ -24670,6 +26225,35 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"Competitor"> | Date | string
   }
 
+  export type WebhookIntegrationUpsertWithWhereUniqueWithoutUserInput = {
+    where: WebhookIntegrationWhereUniqueInput
+    update: XOR<WebhookIntegrationUpdateWithoutUserInput, WebhookIntegrationUncheckedUpdateWithoutUserInput>
+    create: XOR<WebhookIntegrationCreateWithoutUserInput, WebhookIntegrationUncheckedCreateWithoutUserInput>
+  }
+
+  export type WebhookIntegrationUpdateWithWhereUniqueWithoutUserInput = {
+    where: WebhookIntegrationWhereUniqueInput
+    data: XOR<WebhookIntegrationUpdateWithoutUserInput, WebhookIntegrationUncheckedUpdateWithoutUserInput>
+  }
+
+  export type WebhookIntegrationUpdateManyWithWhereWithoutUserInput = {
+    where: WebhookIntegrationScalarWhereInput
+    data: XOR<WebhookIntegrationUpdateManyMutationInput, WebhookIntegrationUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type WebhookIntegrationScalarWhereInput = {
+    AND?: WebhookIntegrationScalarWhereInput | WebhookIntegrationScalarWhereInput[]
+    OR?: WebhookIntegrationScalarWhereInput[]
+    NOT?: WebhookIntegrationScalarWhereInput | WebhookIntegrationScalarWhereInput[]
+    id?: StringFilter<"WebhookIntegration"> | string
+    userId?: StringFilter<"WebhookIntegration"> | string
+    name?: StringFilter<"WebhookIntegration"> | string
+    provider?: EnumWebhookProviderFilter<"WebhookIntegration"> | $Enums.WebhookProvider
+    url?: StringFilter<"WebhookIntegration"> | string
+    isActive?: BoolFilter<"WebhookIntegration"> | boolean
+    createdAt?: DateTimeFilter<"WebhookIntegration"> | Date | string
+  }
+
   export type UserCreateWithoutWebsitesInput = {
     id?: string
     email: string
@@ -24684,6 +26268,7 @@ export namespace Prisma {
     audits?: AuditCreateNestedManyWithoutUserInput
     alerts?: AlertCreateNestedManyWithoutUserInput
     competitors?: CompetitorCreateNestedManyWithoutUserInput
+    webhookIntegrations?: WebhookIntegrationCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutWebsitesInput = {
@@ -24700,6 +26285,7 @@ export namespace Prisma {
     audits?: AuditUncheckedCreateNestedManyWithoutUserInput
     alerts?: AlertUncheckedCreateNestedManyWithoutUserInput
     competitors?: CompetitorUncheckedCreateNestedManyWithoutUserInput
+    webhookIntegrations?: WebhookIntegrationUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutWebsitesInput = {
@@ -24856,6 +26442,7 @@ export namespace Prisma {
     audits?: AuditUpdateManyWithoutUserNestedInput
     alerts?: AlertUpdateManyWithoutUserNestedInput
     competitors?: CompetitorUpdateManyWithoutUserNestedInput
+    webhookIntegrations?: WebhookIntegrationUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutWebsitesInput = {
@@ -24872,6 +26459,7 @@ export namespace Prisma {
     audits?: AuditUncheckedUpdateManyWithoutUserNestedInput
     alerts?: AlertUncheckedUpdateManyWithoutUserNestedInput
     competitors?: CompetitorUncheckedUpdateManyWithoutUserNestedInput
+    webhookIntegrations?: WebhookIntegrationUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type AuditUpsertWithWhereUniqueWithoutWebsiteInput = {
@@ -24938,6 +26526,7 @@ export namespace Prisma {
     websites?: WebsiteCreateNestedManyWithoutUserInput
     alerts?: AlertCreateNestedManyWithoutUserInput
     competitors?: CompetitorCreateNestedManyWithoutUserInput
+    webhookIntegrations?: WebhookIntegrationCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutAuditsInput = {
@@ -24954,6 +26543,7 @@ export namespace Prisma {
     websites?: WebsiteUncheckedCreateNestedManyWithoutUserInput
     alerts?: AlertUncheckedCreateNestedManyWithoutUserInput
     competitors?: CompetitorUncheckedCreateNestedManyWithoutUserInput
+    webhookIntegrations?: WebhookIntegrationUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutAuditsInput = {
@@ -25371,6 +26961,7 @@ export namespace Prisma {
     websites?: WebsiteUpdateManyWithoutUserNestedInput
     alerts?: AlertUpdateManyWithoutUserNestedInput
     competitors?: CompetitorUpdateManyWithoutUserNestedInput
+    webhookIntegrations?: WebhookIntegrationUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAuditsInput = {
@@ -25387,6 +26978,7 @@ export namespace Prisma {
     websites?: WebsiteUncheckedUpdateManyWithoutUserNestedInput
     alerts?: AlertUncheckedUpdateManyWithoutUserNestedInput
     competitors?: CompetitorUncheckedUpdateManyWithoutUserNestedInput
+    webhookIntegrations?: WebhookIntegrationUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type WebsiteUpsertWithoutAuditsInput = {
@@ -27334,6 +28926,7 @@ export namespace Prisma {
     websites?: WebsiteCreateNestedManyWithoutUserInput
     audits?: AuditCreateNestedManyWithoutUserInput
     competitors?: CompetitorCreateNestedManyWithoutUserInput
+    webhookIntegrations?: WebhookIntegrationCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutAlertsInput = {
@@ -27350,6 +28943,7 @@ export namespace Prisma {
     websites?: WebsiteUncheckedCreateNestedManyWithoutUserInput
     audits?: AuditUncheckedCreateNestedManyWithoutUserInput
     competitors?: CompetitorUncheckedCreateNestedManyWithoutUserInput
+    webhookIntegrations?: WebhookIntegrationUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutAlertsInput = {
@@ -27463,6 +29057,7 @@ export namespace Prisma {
     websites?: WebsiteUpdateManyWithoutUserNestedInput
     audits?: AuditUpdateManyWithoutUserNestedInput
     competitors?: CompetitorUpdateManyWithoutUserNestedInput
+    webhookIntegrations?: WebhookIntegrationUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAlertsInput = {
@@ -27479,6 +29074,7 @@ export namespace Prisma {
     websites?: WebsiteUncheckedUpdateManyWithoutUserNestedInput
     audits?: AuditUncheckedUpdateManyWithoutUserNestedInput
     competitors?: CompetitorUncheckedUpdateManyWithoutUserNestedInput
+    webhookIntegrations?: WebhookIntegrationUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type AuditUpsertWithoutAlertsInput = {
@@ -27582,6 +29178,7 @@ export namespace Prisma {
     websites?: WebsiteCreateNestedManyWithoutUserInput
     audits?: AuditCreateNestedManyWithoutUserInput
     alerts?: AlertCreateNestedManyWithoutUserInput
+    webhookIntegrations?: WebhookIntegrationCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutCompetitorsInput = {
@@ -27598,6 +29195,7 @@ export namespace Prisma {
     websites?: WebsiteUncheckedCreateNestedManyWithoutUserInput
     audits?: AuditUncheckedCreateNestedManyWithoutUserInput
     alerts?: AlertUncheckedCreateNestedManyWithoutUserInput
+    webhookIntegrations?: WebhookIntegrationUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutCompetitorsInput = {
@@ -27630,6 +29228,7 @@ export namespace Prisma {
     websites?: WebsiteUpdateManyWithoutUserNestedInput
     audits?: AuditUpdateManyWithoutUserNestedInput
     alerts?: AlertUpdateManyWithoutUserNestedInput
+    webhookIntegrations?: WebhookIntegrationUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCompetitorsInput = {
@@ -27646,6 +29245,91 @@ export namespace Prisma {
     websites?: WebsiteUncheckedUpdateManyWithoutUserNestedInput
     audits?: AuditUncheckedUpdateManyWithoutUserNestedInput
     alerts?: AlertUncheckedUpdateManyWithoutUserNestedInput
+    webhookIntegrations?: WebhookIntegrationUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserCreateWithoutWebhookIntegrationsInput = {
+    id?: string
+    email: string
+    passwordHash: string
+    fullName: string
+    companyName?: string | null
+    agencyLogoUrl?: string | null
+    brandPrimaryColor?: string
+    reportFooterText?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    websites?: WebsiteCreateNestedManyWithoutUserInput
+    audits?: AuditCreateNestedManyWithoutUserInput
+    alerts?: AlertCreateNestedManyWithoutUserInput
+    competitors?: CompetitorCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutWebhookIntegrationsInput = {
+    id?: string
+    email: string
+    passwordHash: string
+    fullName: string
+    companyName?: string | null
+    agencyLogoUrl?: string | null
+    brandPrimaryColor?: string
+    reportFooterText?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    websites?: WebsiteUncheckedCreateNestedManyWithoutUserInput
+    audits?: AuditUncheckedCreateNestedManyWithoutUserInput
+    alerts?: AlertUncheckedCreateNestedManyWithoutUserInput
+    competitors?: CompetitorUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutWebhookIntegrationsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutWebhookIntegrationsInput, UserUncheckedCreateWithoutWebhookIntegrationsInput>
+  }
+
+  export type UserUpsertWithoutWebhookIntegrationsInput = {
+    update: XOR<UserUpdateWithoutWebhookIntegrationsInput, UserUncheckedUpdateWithoutWebhookIntegrationsInput>
+    create: XOR<UserCreateWithoutWebhookIntegrationsInput, UserUncheckedCreateWithoutWebhookIntegrationsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutWebhookIntegrationsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutWebhookIntegrationsInput, UserUncheckedUpdateWithoutWebhookIntegrationsInput>
+  }
+
+  export type UserUpdateWithoutWebhookIntegrationsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    passwordHash?: StringFieldUpdateOperationsInput | string
+    fullName?: StringFieldUpdateOperationsInput | string
+    companyName?: NullableStringFieldUpdateOperationsInput | string | null
+    agencyLogoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    brandPrimaryColor?: StringFieldUpdateOperationsInput | string
+    reportFooterText?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    websites?: WebsiteUpdateManyWithoutUserNestedInput
+    audits?: AuditUpdateManyWithoutUserNestedInput
+    alerts?: AlertUpdateManyWithoutUserNestedInput
+    competitors?: CompetitorUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutWebhookIntegrationsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    passwordHash?: StringFieldUpdateOperationsInput | string
+    fullName?: StringFieldUpdateOperationsInput | string
+    companyName?: NullableStringFieldUpdateOperationsInput | string | null
+    agencyLogoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    brandPrimaryColor?: StringFieldUpdateOperationsInput | string
+    reportFooterText?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    websites?: WebsiteUncheckedUpdateManyWithoutUserNestedInput
+    audits?: AuditUncheckedUpdateManyWithoutUserNestedInput
+    alerts?: AlertUncheckedUpdateManyWithoutUserNestedInput
+    competitors?: CompetitorUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type WebsiteCreateManyUserInput = {
@@ -27705,6 +29389,15 @@ export namespace Prisma {
     domain: string
     primaryUrl: string
     notes?: string | null
+    createdAt?: Date | string
+  }
+
+  export type WebhookIntegrationCreateManyUserInput = {
+    id?: string
+    name: string
+    provider?: $Enums.WebhookProvider
+    url: string
+    isActive?: boolean
     createdAt?: Date | string
   }
 
@@ -27907,6 +29600,33 @@ export namespace Prisma {
     domain?: StringFieldUpdateOperationsInput | string
     primaryUrl?: StringFieldUpdateOperationsInput | string
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WebhookIntegrationUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    provider?: EnumWebhookProviderFieldUpdateOperationsInput | $Enums.WebhookProvider
+    url?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WebhookIntegrationUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    provider?: EnumWebhookProviderFieldUpdateOperationsInput | $Enums.WebhookProvider
+    url?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WebhookIntegrationUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    provider?: EnumWebhookProviderFieldUpdateOperationsInput | $Enums.WebhookProvider
+    url?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 

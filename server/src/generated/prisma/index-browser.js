@@ -331,6 +331,16 @@ exports.Prisma.CompetitorScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
+exports.Prisma.WebhookIntegrationScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  name: 'name',
+  provider: 'provider',
+  url: 'url',
+  isActive: 'isActive',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -407,6 +417,12 @@ exports.AlertSeverity = exports.$Enums.AlertSeverity = {
   INFO: 'INFO'
 };
 
+exports.WebhookProvider = exports.$Enums.WebhookProvider = {
+  SLACK: 'SLACK',
+  DISCORD: 'DISCORD',
+  CUSTOM: 'CUSTOM'
+};
+
 exports.Prisma.ModelName = {
   User: 'User',
   Website: 'Website',
@@ -420,7 +436,8 @@ exports.Prisma.ModelName = {
   AuditHistory: 'AuditHistory',
   Report: 'Report',
   Alert: 'Alert',
-  Competitor: 'Competitor'
+  Competitor: 'Competitor',
+  WebhookIntegration: 'WebhookIntegration'
 };
 
 /**

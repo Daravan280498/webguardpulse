@@ -14,6 +14,7 @@ import { globalErrorHandler } from './middleware/error.middleware';
 import alertRoutes from './routes/alert.routes';
 import competitorRoutes from './routes/competitor.routes';
 import contentRoutes from './routes/content.routes';
+import integrationRoutes from './routes/integration.routes';
 
 const app = express();
 
@@ -41,6 +42,7 @@ app.use('/api/ai', aiRoutes);
 app.use('/api/alerts', alertRoutes);
 app.use('/api/competitors', competitorRoutes);
 app.use('/api/content', contentRoutes);
+app.use('/api/integrations', integrationRoutes);
 
 // Serve built React frontend in production
 const clientDistPath = path.resolve(__dirname, '../../client/dist');
