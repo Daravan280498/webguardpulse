@@ -20,7 +20,7 @@ import { SharedReportPage } from './pages/SharedReportPage';
 import { SettingsPage } from './pages/SettingsPage';
 import AlertsPage from './pages/AlertsPage';
 import CompetitorsPage from './pages/CompetitorsPage';
-
+import ContentExplorerPage from './pages/ContentExplorerPage';
 export function App() {
   return (
     <AuthProvider>
@@ -51,6 +51,7 @@ export function App() {
             <Route path="reports" element={<ReportPage />} />
             <Route path="alerts" element={<AlertsPage />} />
             <Route path="competitors" element={<CompetitorsPage />} />
+            <Route path="content-explorer" element={<ContentExplorerPage />} />
             <Route path="settings" element={<SettingsPage />} />
           </Route>
 
