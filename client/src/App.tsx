@@ -32,7 +32,7 @@ export function App() {
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/shared-report/:shareToken" element={<SharedReportPage />} />
-            <Route path="integrations" element={<IntegrationsPage/>} />
+
 
           <Route
             path="/dashboard"
@@ -55,6 +55,7 @@ export function App() {
             <Route path="alerts" element={<AlertsPage />} />
             <Route path="competitors" element={<CompetitorsPage />} />
             <Route path="content-explorer" element={<ContentExplorerPage />} />
+             <Route path="integrations" element={<IntegrationsPage/>} />
             <Route path="settings" element={<SettingsPage />} />
           </Route>
 
